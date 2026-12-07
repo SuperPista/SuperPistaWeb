@@ -19,7 +19,7 @@ function LandingTabuleiroB() {
     <>
       <Seo
         titulo="Super Pista | Presente Personalizado com Mini Cidade em 3D"
-        descricao="Dê uma cidade inteira com o nome da criança impresso em MDF e Realidade Aumentada 3D no celular. Frete grátis para todo o Brasil."
+        descricao="Dê uma cidade inteira com o nome da criança impresso em MDF e Realidade Aumentada 3D no celular (app para Android; Apple em breve). Frete grátis para todo o Brasil."
         caminho="/tabuleirob"
         indexar={false}
       />

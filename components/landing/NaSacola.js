@@ -16,7 +16,7 @@ const ITENS = [
   {
     quantidade: "App",
     descricao:
-      "código de ativação no pedido para usar o aplicativo em até 2 dispositivos permanentes",
+      "código de ativação no pedido para usar o aplicativo em até 2 dispositivos Android permanentes (versão para Apple em breve)",
   },
   {
     quantidade: "Grátis",

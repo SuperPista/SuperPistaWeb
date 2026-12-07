@@ -12,6 +12,7 @@ import { LINK_SACOLA, linkDoProduto } from "components/loja/links.js";
 import CampoDoNome from "components/nome/CampoDoNome.js";
 import Medalhao from "components/nome/Medalhao.js";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
+import AvisoDoApp from "components/loja/AvisoDoApp.js";
 
 // A coluna da compra na página do produto: nome, preço, o aplicativo quando o
 // produto vem com ele, o nome da criança quando o produto aceita, a quantidade
@@ -69,14 +70,17 @@ function Compra({ produto, compacto = false }) {
           <span className={estilos.appDestaqueTexto}>
             <strong>Vem com o aplicativo de Realidade Aumentada</strong>
             <span>
-              Ative em até 2 aparelhos permanentes com o código de ativação do
-              pedido. Funciona offline após ativado, e outros aparelhos podem
-              testar grátis por 3 dias.
+              Disponível no momento apenas para Android na Google Play Store
+              (versão para Apple em breve). Ative em até 2 aparelhos permanentes
+              com o código do pedido; funciona offline após ativado e outros
+              aparelhos Android podem testar grátis por 3 dias.
             </span>
             <span className={estilos.appDestaqueLink}>Ver como funciona</span>
           </span>
         </a>
       )}
+
+      {produto.comAplicativo && <AvisoDoApp variante="amarelo" compacto />}
 
       {produto.aceitaNome && !produto.emBreve && (
         <div className={estilos.nomeCaixa}>

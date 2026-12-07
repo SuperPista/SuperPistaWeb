@@ -7,6 +7,7 @@ import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 import { LINK_SACOLA } from "components/loja/links.js";
+import AvisoDoApp from "components/loja/AvisoDoApp.js";
 
 // Fim da landing e o único ponto dela que sai da página: o botão põe o
 // tabuleiro na sacola, com o nome escrito na dobra da personalização, e leva
@@ -41,9 +42,11 @@ function Oferta() {
         <h2 className={estilos.h2}>Imagine essa cara quando a sacola chegar</h2>
         <p className={estilos.lead}>
           As quatro peças de MDF, a sacola reforçada, o acesso ao aplicativo de
-          Realidade Aumentada e o nome da criança impresso na cidade, sem custo
-          a mais.
+          Realidade Aumentada (disponível para Android; versão para Apple em
+          breve) e o nome da criança impresso na cidade, sem custo a mais.
         </p>
+
+        <AvisoDoApp variante="escuro" className={estilos.ofertaAviso} />
 
         <p className={estilos.preco}>
           <span className={`${estilos.precoAntes} ${estilos.dado}`}>

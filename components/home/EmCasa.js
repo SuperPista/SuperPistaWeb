@@ -30,9 +30,10 @@ function EmCasa() {
             Brinquedo de sempre, celular quando quiser
           </h2>
           <p className={landing.corpo}>
-            O celular é opcional. Sem ele, o Super Pista continua sendo uma
-            pista de carrinhos e uma cidade para ocupar com os brinquedos da
-            casa. Indicado a partir de 4 anos.
+            O celular é opcional (aplicativo disponível apenas para Android no
+            momento; versão para Apple em breve). Sem ele, o Super Pista
+            continua sendo uma pista de carrinhos e uma cidade para ocupar com
+            os brinquedos da casa. Indicado a partir de 4 anos.
           </p>
         </div>
 

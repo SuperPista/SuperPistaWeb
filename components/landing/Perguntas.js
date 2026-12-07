@@ -46,7 +46,7 @@ export const PERGUNTAS = [
   {
     pergunta: "Em quantos aparelhos posso usar o aplicativo?",
     resposta:
-      "O código de ativação do seu pedido (disponível em Minha conta) permite ativar o aplicativo em até 2 dispositivos permanentes (por exemplo, no celular e no tablet da família). Além disso, qualquer outro aparelho pode baixar o app e usar por até 3 dias grátis — uma opção excelente para quando um amigo vier brincar em casa e quiser testar a Realidade Aumentada com o seu tabuleiro.",
+      "O código de ativação do seu pedido (disponível em Minha conta) permite ativar o aplicativo em até 2 dispositivos Android permanentes (por exemplo, no celular e no tablet da família; a versão para Apple ainda não está disponível e chegará em breve). Além disso, qualquer outro aparelho Android compatível pode baixar o app e usar por até 3 dias grátis — uma opção excelente para quando um amigo vier brincar em casa e quiser testar a Realidade Aumentada com o seu tabuleiro.",
   },
   {
     pergunta: "O que fazer se eu perder ou trocar de celular ou tablet?",
@@ -56,17 +56,17 @@ export const PERGUNTAS = [
   {
     pergunta: "Como ativo o aplicativo?",
     resposta:
-      "Baixe o app Super Pista na Play Store ou na App Store. Você pode testar grátis por 3 dias em qualquer aparelho. Após a confirmação do pagamento, enviamos o código de ativação para o e-mail informado na compra. Ele também fica disponível no seu pedido e em Minha conta. Para liberar o acesso definitivo em até 2 dispositivos, faça login no aplicativo e digite esse código.",
+      "Baixe o app Super Pista na Google Play Store — no momento disponível apenas para Android (a versão para Apple ainda não está disponível e chegará em breve). Você pode testar grátis por 3 dias em aparelhos Android compatíveis. Após a confirmação do pagamento, enviamos o código de ativação para o e-mail informado na compra. Ele também fica disponível no seu pedido e em Minha conta. Para liberar o acesso definitivo em até 2 dispositivos, faça login no aplicativo e digite esse código.",
   },
   {
     pergunta: "Funciona no meu celular?",
     resposta:
-      "O aplicativo Super Pista está na Play Store e na App Store e funciona em celular e tablet. Antes de comprar, confira na loja de aplicativos se o seu aparelho é compatível.",
+      "No momento, o aplicativo Super Pista está disponível apenas para Android na Google Play Store (celular e tablet). A versão para Apple (iOS / App Store) ainda não está disponível e chegará em breve. Antes de comprar, confira na Play Store se o seu aparelho Android é compatível. Mesmo sem o aplicativo, o tabuleiro funciona normalmente como brinquedo físico.",
   },
   {
     pergunta: "Precisa de internet?",
     resposta:
-      "Para o tabuleiro físico, não precisa de nenhuma tela ou conexão. Para o aplicativo, a internet só é necessária na primeira vez para baixar na loja, criar a conta e ativar o código. Depois de ativado, a Realidade Aumentada funciona 100% offline, direto no aparelho, sem precisar de Wi-Fi ou dados móveis — perfeito para viagens e passeios.",
+      "Para o tabuleiro físico, não precisa de nenhuma tela ou conexão. Para o aplicativo (disponível para Android; Apple em breve), a internet só é necessária na primeira vez para baixar na Google Play Store, criar a conta e ativar o código. Depois de ativado, a Realidade Aumentada funciona 100% offline, direto no aparelho, sem precisar de Wi-Fi ou dados móveis — perfeito para viagens e passeios.",
   },
   {
     pergunta: "Em quanto tempo chega?",

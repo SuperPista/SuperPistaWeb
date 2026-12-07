@@ -1061,6 +1061,10 @@
   max-width: 46ch;
 }
 
+.ofertaAviso {
+  width: min(100%, 520px);
+}
+
 .marca3d {
   display: block;
   width: clamp(180px, 26vw, 250px);

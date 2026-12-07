@@ -109,8 +109,9 @@ function HeroPresente() {
           </h1>
           <p className={estilos.heroLead}>
             Tabuleiro em MDF de 76 × 76 cm para os carrinhos e bonecos que ela
-            já tem em casa, com aplicativo de Realidade Aumentada em 3D que
-            funciona sem internet.
+            já tem em casa, com aplicativo de Realidade Aumentada em 3D
+            (disponível para Android na Play Store; versão para Apple em breve)
+            que funciona sem internet.
           </p>
         </div>
 

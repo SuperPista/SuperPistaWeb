@@ -9,6 +9,7 @@ import Percurso from "components/loja/Percurso.js";
 import Quantidade from "components/loja/Quantidade.js";
 import Resumo from "components/loja/Resumo.js";
 import Retrato from "components/loja/Retrato.js";
+import AvisoDoApp from "components/loja/AvisoDoApp.js";
 import useSacola, { useResumoDaSacola } from "components/loja/useSacola.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
@@ -26,6 +27,7 @@ function Sacola() {
   const mudarQuantidade = useSacola((estado) => estado.mudarQuantidade);
   const remover = useSacola((estado) => estado.remover);
   const resumo = useResumoDaSacola();
+  const temAplicativo = resumo.itens.some((item) => item.produto.comAplicativo);
 
   return (
     <Moldura titulo="Carrinho" classe={estilos.pagina}>
@@ -126,6 +128,7 @@ function Sacola() {
               </div>
 
               <Resumo contas={resumo}>
+                {temAplicativo && <AvisoDoApp compacto />}
                 <Link className={landing.botao} href={LINK_FECHAR_PEDIDO}>
                   Fechar pedido
                 </Link>

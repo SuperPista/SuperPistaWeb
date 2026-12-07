@@ -24,7 +24,7 @@ function Home() {
     <>
       <Seo
         titulo="Super Pista | Mini Cidade com Pista de Carrinhos em MDF"
-        descricao="Loja oficial do Super Pista: tabuleiros infantis de mini cidade com pista de carrinhos em MDF, Realidade Aumentada no celular e nome da criança."
+        descricao="Loja oficial do Super Pista: tabuleiros infantis de mini cidade com pista de carrinhos em MDF, Realidade Aumentada no celular (Android; Apple em breve) e nome da criança."
         caminho="/"
         dadosEstruturados={esquemaOrganizacaoEWebsite()}
       />

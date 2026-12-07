@@ -11,7 +11,7 @@ function Duvidas() {
   return (
     <Moldura
       titulo="Dúvidas Frequentes"
-      descricao="Tire suas dúvidas sobre o Super Pista: idade indicada, material do tabuleiro em MDF, nome da criança, aplicativo com Realidade Aumentada e entrega."
+      descricao="Tire suas dúvidas sobre o Super Pista: idade indicada, material do tabuleiro em MDF, nome da criança, aplicativo com Realidade Aumentada (Android; Apple em breve) e entrega."
       caminho={LINK_DUVIDAS}
       dadosEstruturados={esquemaFaq(PERGUNTAS)}
       indexar

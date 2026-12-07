@@ -77,7 +77,8 @@ function Hero() {
 
           <p className={estilos.heroiLinha}>
             Uma mini cidade com pista de carrinhos e o nome da criança. Com o
-            aplicativo de Realidade Aumentada, ela fica de pé em 3D na tela do
+            aplicativo de Realidade Aumentada (disponível para Android na Play
+            Store; versão para Apple em breve), ela fica de pé em 3D na tela do
             celular.
           </p>
 

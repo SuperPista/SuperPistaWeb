@@ -12,6 +12,8 @@ import Chegada from "components/conta/Chegada.js";
 import Titulo from "components/conta/Titulo.js";
 import Percurso from "components/loja/Percurso.js";
 import Resumo from "components/loja/Resumo.js";
+import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import { produtoPorSlug } from "components/loja/catalogo.js";
 import usePedido, { ETAPAS_DO_PEDIDO } from "components/loja/usePedido.js";
 import { LINK_LOJA } from "components/loja/links.js";
 
@@ -112,6 +114,11 @@ function Pedido() {
   const { situacao, entrega } = pedido;
   const pendente = situacao === "pending";
   const noCaminho = pedido.etapa !== null;
+  const temCodigos =
+    Array.isArray(pedido.codigosAtivacao) && pedido.codigosAtivacao.length > 0;
+  const temAplicativo =
+    temCodigos ||
+    pedido.itens.some((item) => produtoPorSlug(item.slug)?.comAplicativo);
 
   return (
     <Moldura titulo={`Pedido ${pedido.codigo}`} classe={estilos.pagina}>
@@ -184,44 +191,48 @@ function Pedido() {
                 </div>
               )}
 
-              {Array.isArray(pedido.codigosAtivacao) &&
-                pedido.codigosAtivacao.length > 0 && (
-                  <div className={estilos.pedidoBloco}>
-                    <h2 className={conta.secaoTitulo}>
-                      Ativação do aplicativo
-                    </h2>
-                    <p>
-                      {pedido.codigosAtivacao.length === 1
-                        ? "Use o código abaixo no aplicativo Super Pista para liberar todos os tabuleiros comprados neste pedido."
-                        : "Use os códigos abaixo no aplicativo Super Pista. Cada código libera os tabuleiros indicados ao lado dele."}{" "}
-                      Cada código ativa o aplicativo em{" "}
-                      <strong>até 2 aparelhos permanentes</strong>:
-                    </p>
-                    <ul>
-                      {pedido.codigosAtivacao.map((item) => (
-                        <li key={item.id || item.code}>
-                          <strong>{item.code}</strong> (
-                          {tabuleirosDoCodigo(item)})
-                        </li>
-                      ))}
-                    </ul>
-                    <p className={conta.dica}>
-                      <strong>Funciona sem internet:</strong> a conexão só é
-                      necessária na primeira vez para ativar o código. Depois
-                      disso, a Realidade Aumentada e a cidade 3D funcionam 100%
-                      offline, em qualquer lugar.
-                      <br />
-                      <strong>Trocou de celular?</strong> Se você trocar de
-                      aparelho e precisar liberar o acesso em um novo celular ou
-                      tablet, envie um e-mail para{" "}
-                      <a href="mailto:contato@superpista.com">
-                        contato@superpista.com
-                      </a>{" "}
-                      com o número do seu pedido e nós transferimos o acesso
-                      para o novo aparelho.
-                    </p>
-                  </div>
-                )}
+              {temCodigos && (
+                <div className={estilos.pedidoBloco}>
+                  <h2 className={conta.secaoTitulo}>Ativação do aplicativo</h2>
+                  <AvisoDoApp variante="amarelo" />
+                  <p>
+                    {pedido.codigosAtivacao.length === 1
+                      ? "Use o código abaixo no aplicativo Super Pista (disponível para Android na Google Play Store; versão para Apple em breve) para liberar todos os tabuleiros comprados neste pedido."
+                      : "Use os códigos abaixo no aplicativo Super Pista (disponível para Android na Google Play Store; versão para Apple em breve). Cada código libera os tabuleiros indicados ao lado dele."}{" "}
+                    Cada código ativa o aplicativo em{" "}
+                    <strong>até 2 aparelhos Android permanentes</strong>:
+                  </p>
+                  <ul>
+                    {pedido.codigosAtivacao.map((item) => (
+                      <li key={item.id || item.code}>
+                        <strong>{item.code}</strong> ({tabuleirosDoCodigo(item)}
+                        )
+                      </li>
+                    ))}
+                  </ul>
+                  <p className={conta.dica}>
+                    <strong>Funciona sem internet:</strong> a conexão só é
+                    necessária na primeira vez para ativar o código. Depois
+                    disso, a Realidade Aumentada e a cidade 3D funcionam 100%
+                    offline, em qualquer lugar.
+                    <br />
+                    <strong>Trocou de celular?</strong> Se você trocar de
+                    aparelho e precisar liberar o acesso em um novo celular ou
+                    tablet, envie um e-mail para{" "}
+                    <a href="mailto:contato@superpista.com">
+                      contato@superpista.com
+                    </a>{" "}
+                    com o número do seu pedido e nós transferimos o acesso para
+                    o novo aparelho.
+                  </p>
+                </div>
+              )}
+
+              {!temCodigos && situacao === "paid" && temAplicativo && (
+                <div className={estilos.pedidoBloco}>
+                  <AvisoDoApp variante="amarelo" />
+                </div>
+              )}
 
               <div className={estilos.pedidoBloco}>
                 <h2 className={conta.secaoTitulo}>Entrega</h2>
@@ -247,6 +258,7 @@ function Pedido() {
             <Resumo titulo="O que você pediu" contas={pedido} comItens>
               {pendente && (
                 <>
+                  {temAplicativo && <AvisoDoApp compacto />}
                   <a className={landing.botao} href={pedido.linkDePagamento}>
                     Pagar agora
                   </a>

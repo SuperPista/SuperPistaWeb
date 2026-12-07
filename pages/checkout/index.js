@@ -12,6 +12,7 @@ import useConta from "components/conta/useConta.js";
 import Percurso from "components/loja/Percurso.js";
 import Resumo from "components/loja/Resumo.js";
 import Selecao from "components/loja/Selecao.js";
+import AvisoDoApp from "components/loja/AvisoDoApp.js";
 import useSacola, { useResumoDaSacola } from "components/loja/useSacola.js";
 import { useUltimoPedido } from "components/loja/usePedido.js";
 import useEnderecoPeloCep from "components/loja/useEnderecoPeloCep.js";
@@ -52,6 +53,7 @@ function Checkout() {
   const registrar = useUltimoPedido((estado) => estado.registrar);
   const resumo = useResumoDaSacola();
   const { usuario } = useConta();
+  const temAplicativo = resumo.itens.some((item) => item.produto.comAplicativo);
 
   const [dados, setDados] = useState(DADOS_VAZIOS);
   const [mexeuNoEmail, setMexeuNoEmail] = useState(false);
@@ -332,6 +334,7 @@ function Checkout() {
 
               <Resumo titulo="Seu pedido" contas={resumo} comItens>
                 <Aviso erro={erro} />
+                {temAplicativo && <AvisoDoApp compacto />}
                 <button
                   className={landing.botao}
                   type="submit"

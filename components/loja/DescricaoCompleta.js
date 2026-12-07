@@ -1,6 +1,7 @@
 import Image from "next/image";
 import estilos from "components/loja/descricao.module.css";
 import landing from "components/landing/landing.module.css";
+import AvisoDoApp from "components/loja/AvisoDoApp.js";
 
 const condicoesDoNome = [
   "Não haverá custos para adicionar o nome ou apelido da criança.",
@@ -217,22 +218,30 @@ export default function DescricaoCompleta({
         </section>
         <section className={estilos.bloco} id="modo-de-usar">
           <h3>Como ver a mini cidade em 3D</h3>
-          <p>Ativando a Realidade Aumentada no celular ou tablet.</p>
+          <p>
+            Ativando a Realidade Aumentada no celular ou tablet Android (versão
+            para Apple em breve).
+          </p>
+          <AvisoDoApp variante="amarelo" />
           <div className={estilos.instrucoes}>
             <div className={estilos.instrucao}>
               <h4>Verifique se o seu dispositivo é compatível</h4>
               <p>
-                Veja a lista de dispositivos na descrição do produto /
-                Dispositivos compatíveis.
+                No momento, o aplicativo Super Pista está disponível apenas para
+                Android na Google Play Store. A versão para Apple (iOS / App
+                Store) ainda não está disponível e chegará em breve.
               </p>
               <p>
-                Antes de comprar, confira na Play Store ou na App Store se o seu
-                aparelho é compatível com o aplicativo Super Pista.
+                Antes de comprar, confira na Google Play Store se o seu aparelho
+                Android é compatível com o aplicativo Super Pista.
               </p>
             </div>
             <div className={estilos.instrucao}>
               <h4>Baixe o app SUPERPISTA</h4>
-              <p>Na loja Playstore ou Apple store.</p>
+              <p>
+                Na Google Play Store (apenas Android por enquanto; versão para
+                Apple em breve).
+              </p>
             </div>
             <div className={estilos.instrucao}>
               <h4>Se o produto é seu</h4>

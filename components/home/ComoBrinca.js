@@ -23,7 +23,7 @@ const PASSOS = [
   {
     titulo: "Aponte o celular, se quiser",
     texto:
-      "Com o aplicativo, a câmera reconhece o tabuleiro e a cidade aparece em 3D, com os prédios, os semáforos e o estádio de pé.",
+      "Com o aplicativo (disponível para Android na Play Store; versão para Apple em breve), a câmera reconhece o tabuleiro e a cidade aparece em 3D, com os prédios, os semáforos e o estádio de pé.",
     foto: "/home/passo-cidade-3d.webp",
     descricao:
       "A cidade do tabuleiro em 3D, com prédios, estádio e árvores de pé sobre as ruas.",

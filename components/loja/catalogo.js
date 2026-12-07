@@ -48,7 +48,7 @@ const ITENS_DO_TABULEIRO = [
   {
     quantidade: "App",
     descricao:
-      "código de ativação no pedido para usar o aplicativo em até 2 dispositivos permanentes",
+      "código de ativação no pedido para usar o aplicativo em até 2 dispositivos Android permanentes (versão para Apple em breve)",
   },
   {
     quantidade: "Grátis",
@@ -164,7 +164,7 @@ function tabuleiro({ cor, tinta, resumo, fotos, emBreve = false }) {
     emBreve,
     itens: ITENS_DO_TABULEIRO,
     garantias: [
-      "Com o aplicativo de Realidade Aumentada",
+      "Com o aplicativo de Realidade Aumentada (Android na Play Store; Apple em breve)",
       "Feito sob encomenda (até 2 dias úteis para produção)",
       "Frete grátis para todo o Brasil",
       "Sete dias para devolver",
@@ -194,14 +194,14 @@ const PRODUTOS = [
     cor: "Vermelho",
     tinta: "#e4002b",
     resumo:
-      "A cidade vermelha tem praça, banco, hospital, escola, academia e estádio, em quatro peças de MDF. A criança brinca com os brinquedos que já tem e, com o aplicativo de Realidade Aumentada, vê a cidade de pé em 3D no celular.",
+      "A cidade vermelha tem praça, banco, hospital, escola, academia e estádio, em quatro peças de MDF. A criança brinca com os brinquedos que já tem e, com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), vê a cidade de pé em 3D no celular.",
     fotos: FOTOS_DO_VERMELHO,
   }),
   tabuleiro({
     cor: "Amarelo",
     tinta: "#ffd100",
     resumo:
-      "A cidade amarela do Super Pista tem piscina, posto de gasolina, petshop com veterinária, apartamentos, praça e prédios comerciais em quatro peças de MDF. Com o aplicativo de Realidade Aumentada, ela aparece de pé em 3D no celular.",
+      "A cidade amarela do Super Pista tem piscina, posto de gasolina, petshop com veterinária, apartamentos, praça e prédios comerciais em quatro peças de MDF. Com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), ela aparece de pé em 3D no celular.",
     fotos: FOTOS_DO_AMARELO,
     emBreve: true,
   }),
@@ -209,7 +209,7 @@ const PRODUTOS = [
     cor: "Verde",
     tinta: "#00a94f",
     resumo:
-      "A cidade verde do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada, ela aparece de pé em 3D no celular.",
+      "A cidade verde do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), ela aparece de pé em 3D no celular.",
     fotos: [arteIlustrativa("verde")],
     emBreve: true,
   }),
@@ -217,7 +217,7 @@ const PRODUTOS = [
     cor: "Azul",
     tinta: "#0057d8",
     resumo:
-      "A cidade azul do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada, ela aparece de pé em 3D no celular.",
+      "A cidade azul do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), ela aparece de pé em 3D no celular.",
     fotos: [arteIlustrativa("azul")],
     emBreve: true,
   }),

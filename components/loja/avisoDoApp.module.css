@@ -1,0 +1,50 @@
+/* Aviso de disponibilidade do aplicativo (Android na loja, Apple em breve).
+   Usa os mesmos tokens da marca, repetidos aqui para o lint validar. */
+
+.aviso {
+  --preto: #000000;
+  --branco: #ffffff;
+  --amarelo: #ffd100;
+  --vermelho: #e4002b;
+
+  display: grid;
+  gap: 6px;
+  justify-self: stretch;
+  padding: 14px 16px;
+  border: 3px solid var(--preto);
+  border-left: 8px solid var(--vermelho);
+  background-color: var(--branco);
+  color: var(--preto);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.amarelo {
+  background-color: var(--amarelo);
+}
+
+.escuro {
+  border-color: var(--amarelo);
+  border-left-color: var(--vermelho);
+  background-color: var(--branco);
+}
+
+.compacto {
+  padding: 12px 14px;
+  font-size: 0.9rem;
+}
+
+.titulo {
+  margin: 0;
+  color: var(--preto);
+  font-size: 0.98rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.25;
+}
+
+.texto {
+  margin: 0;
+  color: var(--preto);
+}
