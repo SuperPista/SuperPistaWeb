@@ -1,10 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
 import {
   esquemaDoProduto,
   esquemaFaq,
   esquemaOrganizacaoEWebsite,
 } from "components/loja/Seo.js";
+import RedesSociais from "components/midia/RedesSociais.js";
 import { DOMINIO, urlAbsoluta } from "components/loja/links.js";
 import {
   SLUG_DO_TABULEIRO,
@@ -80,13 +82,28 @@ describe("SEO e Metadados", () => {
       expect(esquemas[0]["@type"]).toBe("Organization");
       expect(esquemas[0].name).toBe("Super Pista");
       expect(esquemas[0].sameAs).toEqual([
-        "https://instagram.com/superpista",
-        "https://facebook.com/superpista",
-        "https://tiktok.com/@superpista",
-        "https://pinterest.com/superpista",
+        "https://www.instagram.com/superpista.brinquedos/",
+        "https://www.facebook.com/SuperPista.Brinquedos",
       ]);
       expect(esquemas[0].contactPoint.email).toBe("contato@superpista.com");
       expect(esquemas[1]["@type"]).toBe("WebSite");
+    });
+
+    test("RedesSociais mantém os quatro ícones visuais e remove apenas os links inexistentes", () => {
+      const html = renderToStaticMarkup(
+        <RedesSociais classeLista="lista" classeBotao="botao" tamanho={20} />,
+      );
+
+      expect(html).toContain(
+        'href="https://www.instagram.com/superpista.brinquedos/"',
+      );
+      expect(html).toContain(
+        'href="https://www.facebook.com/SuperPista.Brinquedos"',
+      );
+      expect(html).toContain('aria-label="TikTok (em breve)"');
+      expect(html).toContain('aria-label="Pinterest (em breve)"');
+      expect(html).not.toContain("tiktok.com");
+      expect(html).not.toContain("pinterest.com");
     });
   });
 

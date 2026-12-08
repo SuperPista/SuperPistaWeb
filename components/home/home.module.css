@@ -1221,15 +1221,15 @@
     color 0.15s ease;
 }
 
-.redeBotao:hover,
-.redeBotao:focus-visible {
+a.redeBotao:hover,
+a.redeBotao:focus-visible {
   transform: translate(1px, 1px);
   box-shadow: 1px 1px 0 var(--preto);
   background-color: var(--cor-rede);
   color: var(--branco);
 }
 
-.redeBotao:active {
+a.redeBotao:active {
   transform: translate(2px, 2px);
   box-shadow: 0 0 0 var(--preto);
 }

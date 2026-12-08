@@ -2,8 +2,7 @@ import { useId, useState } from "react";
 import Image from "next/image";
 import estilos from "components/landing/landing.module.css";
 import Descer from "components/landing/Descer.js";
-import Icone from "components/midia/Icone.js";
-import { REDES_SOCIAIS } from "components/loja/links.js";
+import RedesSociais from "components/midia/RedesSociais.js";
 
 // Respostas conferidas com a descrição oficial do produto.
 // TODO: colocar o prazo real de produção e entrega e confirmar a devolução.
@@ -126,22 +125,11 @@ function Perguntas({ comSeta = true }) {
 
             <div className={estilos.faqRedes}>
               <p className={estilos.faqRedesTitulo}>Acompanhe a Super Pista:</p>
-              <ul className={estilos.faqRedesLista}>
-                {REDES_SOCIAIS.map((rede) => (
-                  <li key={rede.nome}>
-                    <a
-                      className={estilos.redeBotao}
-                      style={{ "--cor-rede": rede.cor }}
-                      href={rede.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={rede.nome}
-                    >
-                      <Icone nome={rede.icone} tamanho={20} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <RedesSociais
+                classeLista={estilos.faqRedesLista}
+                classeBotao={estilos.redeBotao}
+                tamanho={20}
+              />
             </div>
           </div>
         </div>

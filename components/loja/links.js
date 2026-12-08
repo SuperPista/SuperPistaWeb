@@ -11,10 +11,11 @@ export const LINK_SACOLA = "/sacola";
 export const LINK_FECHAR_PEDIDO = "/checkout";
 export const LINK_VENDAS = "/vendas";
 
-export const LINK_INSTAGRAM = "https://instagram.com/superpista";
-export const LINK_FACEBOOK = "https://facebook.com/superpista";
-export const LINK_TIKTOK = "https://tiktok.com/@superpista";
-export const LINK_PINTEREST = "https://pinterest.com/superpista";
+export const LINK_INSTAGRAM =
+  "https://www.instagram.com/superpista.brinquedos/";
+export const LINK_FACEBOOK = "https://www.facebook.com/SuperPista.Brinquedos";
+export const LINK_TIKTOK = null;
+export const LINK_PINTEREST = null;
 
 export const REDES_SOCIAIS = [
   {

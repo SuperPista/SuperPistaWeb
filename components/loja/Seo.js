@@ -127,7 +127,7 @@ export function esquemaOrganizacaoEWebsite() {
       name: "Super Pista",
       url: urlAbsoluta("/"),
       logo: urlAbsoluta("/landing/logo-super-pista-3d.webp"),
-      sameAs: REDES_SOCIAIS.map((rede) => rede.url),
+      sameAs: REDES_SOCIAIS.map((rede) => rede.url).filter(Boolean),
       contactPoint: {
         "@type": "ContactPoint",
         email: "contato@superpista.com",
