@@ -73,8 +73,14 @@ function DoisJeitos() {
                 para a peça 1 e os prédios, semáforos e o estádio sobem em 3D.
               </li>
               <li>
+                <strong>Disponível para Android (Apple em breve):</strong> baixe
+                na Google Play Store — a versão para iOS ainda não está
+                disponível e chegará em breve.
+              </li>
+              <li>
                 <strong>Funciona sem internet:</strong> depois de ativar com o
-                código do pedido, roda offline em até 2 aparelhos permanentes.
+                código do pedido, roda offline em até 2 aparelhos Android
+                permanentes.
               </li>
               <li>
                 <strong>Foto na hora:</strong> um toque no botão da câmera salva

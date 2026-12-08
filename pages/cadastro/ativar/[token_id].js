@@ -49,7 +49,8 @@ function Ativar() {
         <Titulo focar>Conta ativada</Titulo>
         <p className={estilos.explica}>
           Pronto, sua conta está valendo. Entre aqui no site ou direto no
-          aplicativo Super Pista, com o mesmo e-mail e a mesma senha.
+          aplicativo Super Pista (disponível para Android; versão para Apple em
+          breve), com o mesmo e-mail e a mesma senha.
         </p>
         <div className={estilos.acoes}>
           <Link className={landing.botao} href={LINK_LOGIN}>

@@ -36,10 +36,10 @@ function Autor() {
             <p className={estilos.corpo}>
               Hoje, aos 20 anos e cursando tecnologia, ele me ajudou a
               transformar a ideia na SUPERPISTA. O tabuleiro físico ganhou
-              recursos de Realidade Aumentada, que podem ser ativados em
-              celulares e tablets. Ao apontar a câmera do aplicativo para o
-              cenário, prédios, casas, placas e semáforos em 3D ganham vida na
-              tela.
+              recursos de Realidade Aumentada, que já podem ser ativados em
+              celulares e tablets Android (e em breve também na Apple). Ao
+              apontar a câmera do aplicativo para o cenário, prédios, casas,
+              placas e semáforos em 3D ganham vida na tela.
             </p>
             <p className={estilos.corpo}>
               O tabuleiro também pode ser personalizado com o nome ou apelido da

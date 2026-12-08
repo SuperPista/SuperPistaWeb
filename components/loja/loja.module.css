@@ -45,6 +45,12 @@
   object-fit: contain;
 }
 
+/* imagem quadrada com texto ou elemento até a borda: cabe inteira sem cortar */
+.inteira {
+  object-fit: contain;
+  background-color: var(--branco);
+}
+
 /* ---------- preço ---------- */
 
 .preco {
@@ -597,6 +603,55 @@
   }
 }
 
+.nomeOpcao {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nomeOpcao input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.nomeLista {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 18px;
+}
+
+.nomeUnidade {
+  display: grid;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 2px dashed rgb(255 255 255 / 26%);
+}
+
+.nomeUnidadePrevia {
+  order: -1;
+  justify-self: center;
+  width: 120px;
+}
+
+@media (min-width: 560px) {
+  .nomeUnidade {
+    grid-template-columns: minmax(0, 1fr) 92px;
+    align-items: center;
+    gap: 14px 16px;
+  }
+
+  .nomeUnidadePrevia {
+    order: 0;
+    width: auto;
+  }
+}
+
 .compraLinha {
   display: flex;
   flex-wrap: wrap;
@@ -677,6 +732,157 @@
   font-stretch: 112%;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+
+/* card adaptado dos avisos de breve lançamento dos temas azul e verde */
+.emBreveLancamento {
+  --cor-tema: var(--amarelo);
+
+  display: grid;
+  justify-self: stretch;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 3px solid var(--preto);
+  border-top: 10px solid var(--cor-tema);
+  background-color: var(--branco);
+  box-shadow: 6px 6px 0 var(--preto);
+  color: var(--preto);
+}
+
+.emBreveLancamentoCabeca {
+  display: grid;
+  gap: 8px;
+}
+
+.emBreveLancamentoTitulo {
+  margin: 0;
+  font-size: 1.16rem;
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.emBreveLancamentoTexto {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.emBreveAtencao {
+  padding: 12px 14px;
+  border: 2px solid var(--vermelho);
+  border-left: 6px solid var(--vermelho);
+  background-color: var(--branco);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.emBreveAtencao p {
+  margin: 0;
+}
+
+.emBreveAtencao strong {
+  color: var(--vermelho);
+}
+
+.emBreveRodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 2px dashed rgb(0 0 0 / 35%);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.emBreveRodape a {
+  color: inherit;
+  font-weight: 800;
+  font-stretch: 112%;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.emBreveRodape a:hover {
+  text-decoration-color: var(--vermelho);
+}
+
+.precoBloco {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.economiaSelo {
+  margin: 0;
+  padding: 4px 12px;
+  border: 2px solid var(--preto);
+  border-radius: 999px;
+  background-color: var(--amarelo);
+  color: var(--preto);
+  font-weight: 800;
+}
+
+.combinacaoGrupo {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 14px;
+  border: 2px dashed rgb(255 255 255 / 32%);
+}
+
+.combinacaoLegenda {
+  padding-inline: 6px;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.combinacaoOpcoes {
+  display: grid;
+  gap: 10px;
+}
+
+.combinacaoOpcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.combinacaoOpcao input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.combinacaoPrevista {
+  padding: 12px 14px;
+  border: 2px solid var(--preto);
+  background-color: #f6f6f6;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.combinacaoPrevista p {
+  margin: 0;
+}
+
+.combinacaoPrevistaTitulo {
+  font-weight: 800;
+}
+
+.combinacaoPrevista ul {
+  margin: 8px 0;
+  padding-left: 18px;
+}
+
+.combinacaoPrevistaNota {
+  color: var(--cinza);
 }
 
 .garantias {
@@ -1261,7 +1467,9 @@
     grid-template-columns: 1fr;
     align-content: start;
     gap: 6px;
-    padding-right: 0;
+    max-height: 390px;
+    overflow-y: auto;
+    padding-right: 4px;
   }
 
   .colunaGaleria .galeriaComMiniaturas .miniatura {

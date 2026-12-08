@@ -59,6 +59,9 @@ test("envia os códigos existentes ao e-mail da compra só após pagamento", asy
   expect(message.text).toContain(created.activation_codes[0].code);
   expect(message.text).toContain("Tabuleiros vermelho, azul");
   expect(message.text).toContain("até 2 aparelhos");
+  expect(message.text).toContain("Google Play Store");
+  expect(message.text).toContain("Android");
+  expect(message.text).toContain("Apple/iOS ainda não está disponível");
   expect(message.text).toContain(`${webserver.origin}/pedido/${created.id}`);
   expect(message.text).toContain(`${webserver.origin}/cadastro`);
   expect(message.text).not.toContain(created.customer_tax_id);

@@ -183,6 +183,21 @@ describe("models/order.js", () => {
           ],
         },
       ],
+      [
+        "too many child names for the product boards",
+        {
+          items: [
+            {
+              slug: SLUG_DO_TABULEIRO,
+              quantity: 1,
+              child_names: [
+                { child_name: "Pedro", article: "do" },
+                { child_name: "Lucas", article: "do" },
+              ],
+            },
+          ],
+        },
+      ],
     ])("rejects %s", (_label, overrides) => {
       const input = overrides === undefined ? undefined : validInput(overrides);
 

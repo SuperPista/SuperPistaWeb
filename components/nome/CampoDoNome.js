@@ -12,8 +12,16 @@ import {
 // o que pode ser impresso, um nome só com letras de A a Z, até o limite. Os
 // botões ao lado corrigem o "da" ou "do" quando o palpite pelo nome erra, e só
 // ficam ativos depois que há um nome escrito.
-function CampoDoNome({ nome, artigo, aoMudar, aoEscolherArtigo }) {
+function CampoDoNome({
+  nome,
+  artigo,
+  aoMudar,
+  aoEscolherArtigo,
+  rotulo = "Nome da criança",
+}) {
   const id = useId();
+  const nomeDoCampo =
+    rotulo === "Nome da criança" ? "nome-da-crianca" : `${id}-nome`;
 
   function aoDigitar(evento) {
     aoMudar(limparNome(evento.target.value));
@@ -22,7 +30,7 @@ function CampoDoNome({ nome, artigo, aoMudar, aoEscolherArtigo }) {
   return (
     <div className={estilos.campo}>
       <label className={estilos.rotulo} htmlFor={id}>
-        Nome da criança
+        {rotulo}
       </label>
       <div className={estilos.linha}>
         <fieldset className={estilos.artigos} disabled={nome === ""}>
@@ -46,7 +54,7 @@ function CampoDoNome({ nome, artigo, aoMudar, aoEscolherArtigo }) {
         <input
           className={estilos.entrada}
           id={id}
-          name="nome-da-crianca"
+          name={nomeDoCampo}
           type="text"
           inputMode="text"
           autoComplete="off"

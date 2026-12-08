@@ -119,7 +119,8 @@ function Cadastro() {
     <PaginaDaConta titulo="Criar conta" etapaAtual={2}>
       <Titulo>Criar conta</Titulo>
       <p className={estilos.explica}>
-        Com a conta você entra no aplicativo Super Pista e encontra o código de
+        Com a conta você entra no aplicativo Super Pista (disponível no momento
+        para Android; versão para Apple em breve) e encontra o código de
         ativação dos seus tabuleiros em Minha conta.
       </p>
 

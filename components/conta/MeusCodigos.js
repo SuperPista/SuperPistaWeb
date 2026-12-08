@@ -1,9 +1,12 @@
 import { useState } from "react";
+import Link from "next/link";
 import useSWR from "swr";
 import { tabuleirosDoCodigo } from "components/loja/tabuleirosDoCodigo.js";
 
 import estilos from "components/conta/conta.module.css";
 import { pedir } from "components/conta/pedir.js";
+import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import { LINK_MANUAL } from "components/loja/links.js";
 
 async function buscarAtivacoes(caminho) {
   const resposta = await pedir(caminho);
@@ -49,7 +52,8 @@ function MeusCodigos() {
         <p className={estilos.dica}>
           Quando você comprar na loja, um único código de ativação por pedido
           aparece aqui e libera todos os tabuleiros comprados nele. Cada código
-          pode ser usado em até 2 aparelhos diferentes.
+          pode ser usado em até 2 aparelhos Android diferentes (a versão para
+          Apple ainda não está disponível e chegará em breve).
         </p>
       </div>
     );
@@ -58,10 +62,12 @@ function MeusCodigos() {
   return (
     <div className={estilos.campo}>
       <h2 className={estilos.secaoTitulo}>Meus tabuleiros e códigos do app</h2>
+      <AvisoDoApp variante="amarelo" compacto />
       <p className={estilos.explica}>
         Em novas compras, cada pedido recebe um código para liberar todos os
         tabuleiros comprados nele. Use os códigos abaixo no aplicativo Super
-        Pista; cada um libera os tabuleiros indicados em até 2 aparelhos:
+        Pista (disponível para Android na Google Play Store; versão para Apple
+        em breve); cada um libera os tabuleiros indicados em até 2 aparelhos:
       </p>
 
       <ul className={estilos.lista}>
@@ -98,6 +104,12 @@ function MeusCodigos() {
         <a href="mailto:contato@superpista.com">contato@superpista.com</a>{" "}
         informando seu código e transferimos o acesso para o seu novo
         dispositivo.
+        <br />
+        <strong>Manual do tabuleiro:</strong>{" "}
+        <Link className={estilos.link} href={LINK_MANUAL}>
+          veja as instruções completas de montagem, requisitos e uso do app
+        </Link>
+        .
       </p>
     </div>
   );

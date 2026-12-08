@@ -64,8 +64,17 @@ export function pedidoDaApi(corpo) {
     itens: corpo.items.map((item) => {
       const linha = {
         slug: item.slug,
-        nome: item.child_name,
-        artigo: item.article,
+        nome: item.child_name || "",
+        artigo: item.article || "",
+        ...(item.combination ? { combinacao: item.combination } : {}),
+        ...(Array.isArray(item.child_names)
+          ? {
+              nomes: item.child_names.map((entry) => ({
+                nome: entry.child_name || "",
+                artigo: entry.article || "",
+              })),
+            }
+          : {}),
       };
 
       return {

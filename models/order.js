@@ -3,7 +3,10 @@ import database from "infra/database.js";
 import emailValidation from "infra/emailValidation.js";
 import { NotFoundError, ValidationError } from "infra/errors.js";
 import activationCode from "models/activationCode.js";
-import { produtoPorSlug } from "components/loja/catalogo.js";
+import {
+  combinacaoDeTabuleiros,
+  produtoPorSlug,
+} from "components/loja/catalogo.js";
 import { LIMITE_POR_LINHA, resumirSacola } from "components/loja/sacola.js";
 import { conferirDados, formatarCep } from "components/loja/campos.js";
 import { ARTIGOS, nomeImprimivel } from "components/nome/regras.js";
@@ -116,10 +119,69 @@ function validateLines(items) {
       );
     }
 
+    let combinacao = null;
+    let tabuleirosEsperados = produto.tabuleiros;
+
+    if (item.combination !== undefined && item.combination !== null) {
+      const encontrada = combinacaoDeTabuleiros(produto, item.combination);
+
+      if (!encontrada || encontrada.id !== item.combination) {
+        throw invalidItems(
+          "A combinação de tabuleiros escolhida não existe neste kit.",
+        );
+      }
+
+      combinacao = encontrada.id;
+      tabuleirosEsperados = encontrada.tabuleiros;
+    }
+
+    if (Array.isArray(item.child_names)) {
+      if (
+        !produto.aceitaNome ||
+        !Array.isArray(tabuleirosEsperados) ||
+        item.child_names.length > tabuleirosEsperados.length
+      ) {
+        throw invalidItems(
+          "Os nomes informados não conferem com os tabuleiros do kit.",
+        );
+      }
+
+      const nomes = item.child_names.map((entry) => {
+        const childName = text(entry?.child_name);
+
+        if (childName === "") {
+          return { nome: "", artigo: "" };
+        }
+
+        if (!nomeImprimivel(childName) || !ARTIGOS.includes(entry?.article)) {
+          throw invalidItems(
+            "O nome da criança de um dos produtos não sai na peça.",
+          );
+        }
+
+        return { nome: childName, artigo: entry.article };
+      });
+
+      return {
+        slug: produto.slug,
+        quantidade: quantity,
+        nome: "",
+        artigo: "",
+        nomes,
+        ...(combinacao ? { combinacao } : {}),
+      };
+    }
+
     const childName = text(item.child_name);
 
     if (childName === "") {
-      return { slug: produto.slug, quantidade: quantity, nome: "", artigo: "" };
+      return {
+        slug: produto.slug,
+        quantidade: quantity,
+        nome: "",
+        artigo: "",
+        ...(combinacao ? { combinacao } : {}),
+      };
     }
 
     if (
@@ -158,6 +220,15 @@ function prepare(input) {
       product_name: item.produto.nome,
       child_name: item.nome,
       article: item.artigo,
+      ...(item.combinacao ? { combination: item.combinacao } : {}),
+      ...(Array.isArray(item.nomes)
+        ? {
+            child_names: item.nomes.map((entry) => ({
+              child_name: entry.nome,
+              article: entry.artigo,
+            })),
+          }
+        : {}),
       quantity: item.quantidade,
       unit_price: item.produto.preco,
       amount: item.valor,

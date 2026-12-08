@@ -41,7 +41,8 @@ function Destaques() {
             </strong>
             <span>
               A criança brinca com os carrinhos, blocos e bonecos que já tem. O
-              celular entra depois, se ela quiser.
+              celular entra depois, se ela quiser (app disponível para Android;
+              Apple em breve).
             </span>
             <span className={estilos.destaqueLink}>Ver como se brinca</span>
           </span>

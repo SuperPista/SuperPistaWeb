@@ -13,7 +13,8 @@ function CaminhoDoApp({ etapaAtual, rotulo = "Você está aqui." }) {
         A conta que levanta a cidade
       </h2>
       <p className={`${landing.corpo} ${home.corpoClaro}`}>
-        É com ela que você entra no aplicativo Super Pista e usa o código de
+        É com ela que você entra no aplicativo Super Pista (disponível para
+        Android na Play Store; versão para Apple em breve) e usa o código de
         ativação do seu pedido.
       </p>
 

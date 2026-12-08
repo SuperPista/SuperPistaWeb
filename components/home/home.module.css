@@ -199,6 +199,8 @@
 }
 
 .vitrineDoMenu[data-aberta] .vitrineDoMenuDentro {
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
   visibility: visible;
   transition: visibility 0s;
 }
@@ -1027,6 +1029,13 @@
   color: var(--branco);
 }
 
+.linkClaro {
+  color: inherit;
+  font-weight: 800;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 /* ---------- em casa ---------- */
 
 .galeria {
@@ -1212,15 +1221,15 @@
     color 0.15s ease;
 }
 
-.redeBotao:hover,
-.redeBotao:focus-visible {
+a.redeBotao:hover,
+a.redeBotao:focus-visible {
   transform: translate(1px, 1px);
   box-shadow: 1px 1px 0 var(--preto);
   background-color: var(--cor-rede);
   color: var(--branco);
 }
 
-.redeBotao:active {
+a.redeBotao:active {
   transform: translate(2px, 2px);
   box-shadow: 0 0 0 var(--preto);
 }

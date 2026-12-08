@@ -79,7 +79,8 @@ function SenhaNova() {
         <Titulo focar>Senha nova salva</Titulo>
         <p className={estilos.explica}>
           Entre com a senha nova. Por segurança, saímos da sua conta em todos os
-          aparelhos, no site e no aplicativo.
+          aparelhos, no site e no aplicativo (disponível para Android; versão
+          para Apple em breve).
         </p>
         <div className={estilos.acoes}>
           <Link className={landing.botao} href={LINK_LOGIN}>
@@ -113,7 +114,8 @@ function SenhaNova() {
       {semReferencia}
       <Titulo>Crie uma senha nova</Titulo>
       <p className={estilos.explica}>
-        Depois de salvar, você entra com ela no site e no aplicativo.
+        Depois de salvar, você entra com ela no site e no aplicativo (disponível
+        para Android; versão para Apple em breve).
       </p>
 
       <form className={estilos.formulario} onSubmit={aoEnviar}>

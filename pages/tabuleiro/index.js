@@ -31,7 +31,7 @@ function LandingDoTabuleiro() {
     <>
       <Seo
         titulo="Super Pista | Tabuleiro Infantil com Realidade Aumentada e Carrinhos"
-        descricao="Uma mini cidade com pista de carrinhos e o nome do seu filho em MDF. Com o app em Realidade Aumentada, a cidade ganha vida em 3D no celular."
+        descricao="Uma mini cidade com pista de carrinhos e o nome do seu filho em MDF. Com o app em Realidade Aumentada (Android; Apple em breve), a cidade ganha vida em 3D no celular."
         caminho="/tabuleiro"
         dadosEstruturados={dadosEstruturados}
       />

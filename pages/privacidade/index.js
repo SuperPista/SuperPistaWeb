@@ -19,7 +19,7 @@ function Privacidade() {
   return (
     <Moldura
       titulo="Termos de Uso e Privacidade"
-      descricao="Termos de Uso e Política de Privacidade da conta, da loja e do aplicativo Super Pista."
+      descricao="Termos de Uso e Política de Privacidade da conta, da loja e do aplicativo Super Pista (disponível para Android; versão para Apple em breve)."
       caminho="/privacidade"
       indexar
     >
@@ -52,8 +52,9 @@ function Privacidade() {
             <p>
               Estes Termos de Uso e esta Política de Privacidade valem para o
               site superpista.com, para a conta Super Pista, que também é usada
-              no aplicativo, e para os pedidos feitos na loja. Ao criar a conta,
-              você declara que leu e aceita o que está aqui.
+              no aplicativo (disponível no momento para Android; versão para
+              Apple em breve), e para os pedidos feitos na loja. Ao criar a
+              conta, você declara que leu e aceita o que está aqui.
             </p>
 
             <h2>A conta e os pedidos são de um adulto</h2>

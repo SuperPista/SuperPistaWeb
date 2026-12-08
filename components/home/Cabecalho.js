@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/home/home.module.css";
 import Icone from "components/midia/Icone.js";
+import RedesSociais from "components/midia/RedesSociais.js";
 import LinkDaSacola from "components/loja/LinkDaSacola.js";
 import Retrato from "components/loja/Retrato.js";
 import useConta from "components/conta/useConta.js";
@@ -15,7 +16,6 @@ import {
   LINK_APLICATIVO,
   LINK_DUVIDAS,
   LINK_LOJA,
-  REDES_SOCIAIS,
   linkDoProduto,
 } from "components/loja/links.js";
 
@@ -352,22 +352,11 @@ function Cabecalho() {
             <span className={estilos.gavetaRedesTitulo}>
               Siga a Super Pista
             </span>
-            <ul className={estilos.gavetaRedesLista}>
-              {REDES_SOCIAIS.map((rede) => (
-                <li key={rede.nome}>
-                  <a
-                    className={estilos.redeBotao}
-                    style={{ "--cor-rede": rede.cor }}
-                    href={rede.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={rede.nome}
-                  >
-                    <Icone nome={rede.icone} tamanho={18} />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <RedesSociais
+              classeLista={estilos.gavetaRedesLista}
+              classeBotao={estilos.redeBotao}
+              tamanho={18}
+            />
           </div>
         </nav>
       </div>

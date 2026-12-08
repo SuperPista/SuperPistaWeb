@@ -8,6 +8,7 @@ import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import { LINK_SACOLA } from "components/loja/links.js";
+import AvisoDoApp from "components/loja/AvisoDoApp.js";
 
 function FechamentoPresente() {
   const router = useRouter();
@@ -57,13 +58,15 @@ function FechamentoPresente() {
               </li>
               <li>
                 <span>Aplicativo 3D offline</span>
-                <strong>Código para até 2 aparelhos</strong>
+                <strong>Até 2 aparelhos Android (Apple em breve)</strong>
               </li>
               <li>
                 <span>Entrega</span>
                 <strong>Frete grátis para todo o Brasil</strong>
               </li>
             </ul>
+
+            <AvisoDoApp variante="escuro" compacto />
 
             <div className={estilos.precoCaixa}>
               <span className={`${estilos.precoAntes} ${landing.dado}`}>

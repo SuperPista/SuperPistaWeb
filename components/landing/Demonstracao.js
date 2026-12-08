@@ -15,7 +15,8 @@ function Demonstracao() {
           <p className={estilos.corpo}>
             Primeiro eles montam a cidade e espalham os brinquedos pelas ruas.
             Depois, se quiserem, apontam o celular para o tabuleiro e veem o
-            estádio, o hospital e o banco surgirem em 3D.
+            estádio, o hospital e o banco surgirem em 3D (aplicativo disponível
+            para Android na Play Store; versão para Apple em breve).
           </p>
           <p className={estilos.corpo}>
             É a mesma tela de sempre, só que agora com a família inteira em

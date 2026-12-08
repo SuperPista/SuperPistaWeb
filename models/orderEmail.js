@@ -50,9 +50,9 @@ O pagamento do seu pedido ${paidOrder.code} foi confirmado. Aqui está o acesso 
 ${access}
 
 Como ativar:
-1. Baixe o aplicativo Super Pista na Play Store ou na App Store.
+1. Baixe o aplicativo Super Pista na Google Play Store (no momento disponível apenas para Android; a versão para Apple/iOS ainda não está disponível e chegará em breve).
 2. Entre com sua conta. Se ainda não tiver uma, cadastre-se em ${webserver.origin}/cadastro usando o mesmo e-mail da compra e confirme seu cadastro pelo link recebido.
-3. No aplicativo, digite o código de ativação. Cada código libera os tabuleiros indicados em até 2 aparelhos.
+3. No aplicativo Android, digite o código de ativação. Cada código libera os tabuleiros indicados em até 2 aparelhos.
 
 Você também encontra o código em Minha conta e na página do pedido:
 ${webserver.origin}${linkDoPedido(paidOrder.id)}

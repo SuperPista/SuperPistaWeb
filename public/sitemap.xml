@@ -36,7 +36,32 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://superpista.com/loja/kit-super-duplo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://superpista.com/loja/kit-tabuleiro-vermelho</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://superpista.com/loja/kit-tabuleiro-amarelo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://superpista.com/loja/kit-de-carrinhos</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://superpista.com/loja/carrinho-hot-wheels</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://superpista.com/loja/kit-carrinhos-liga-da-justica</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -54,6 +79,11 @@
     <loc>https://superpista.com/aplicativo</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://superpista.com/manual</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://superpista.com/privacidade</loc>

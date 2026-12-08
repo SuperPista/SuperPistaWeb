@@ -46,6 +46,29 @@ describe("direitos dos tabuleiros comprados", () => {
       [...items("amarelo"), { slug: "kit-de-carrinhos", quantity: 3 }],
       ["amarelo"],
     ],
+    [[{ slug: "kit-super-duplo", quantity: 1 }], ["vermelho", "amarelo"]],
+    [
+      [
+        {
+          slug: "kit-super-duplo",
+          quantity: 1,
+          combination: "vermelho-vermelho",
+        },
+      ],
+      ["vermelho"],
+    ],
+    [
+      [
+        {
+          slug: "kit-super-duplo",
+          quantity: 1,
+          combination: "amarelo-amarelo",
+        },
+      ],
+      ["amarelo"],
+    ],
+    [[{ slug: "kit-tabuleiro-vermelho", quantity: 1 }], ["vermelho"]],
+    [[{ slug: "kit-tabuleiro-amarelo", quantity: 1 }], ["amarelo"]],
     [
       [
         null,

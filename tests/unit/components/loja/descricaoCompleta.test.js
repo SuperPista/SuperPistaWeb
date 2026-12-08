@@ -4,6 +4,10 @@ import DescricaoCompleta, {
   DESCRICOES_POR_PRODUTO,
   temDescricaoCompleta,
 } from "components/loja/DescricaoCompleta.js";
+import DetalhesDoKit, {
+  temDetalhesDoKit,
+} from "components/loja/DetalhesDoKit.js";
+import { renderToStaticMarkup } from "react-dom/server";
 import { produtoPorSlug } from "components/loja/catalogo.js";
 import PaginaDoProduto from "pages/loja/[slug].js";
 
@@ -98,5 +102,25 @@ describe("components/loja/DescricaoCompleta.js", () => {
     expect(
       encontrarNaArvore(paginaVerde, (no) => no.type === DescricaoCompleta),
     ).toBeNull();
+  });
+
+  test("kits e brinquedos exibem DetalhesDoKit com fichas técnicas e regras coerentes com o site", () => {
+    const kitA = produtoPorSlug("kit-super-duplo");
+    expect(temDetalhesDoKit(kitA.slug)).toBe(true);
+    const htmlKitA = renderToStaticMarkup(<DetalhesDoKit produto={kitA} />);
+    expect(htmlKitA).toContain("38 × 38 cm (76 × 76 cm montado)");
+    expect(htmlKitA).toContain("005609/2022");
+    expect(htmlKitA).toContain("Apple");
+    expect(htmlKitA).toContain("Liga da Justiça é limitado");
+
+    const hot1 = produtoPorSlug("carrinho-hot-wheels");
+    const htmlHot1 = renderToStaticMarkup(<DetalhesDoKit produto={hot1} />);
+    expect(htmlHot1).toContain("1 veículo de brinquedo sortido");
+    expect(htmlHot1).not.toContain("cinco carros");
+
+    const paginaKitA = PaginaDoProduto({ produto: kitA });
+    expect(
+      encontrarNaArvore(paginaKitA, (no) => no.type === DetalhesDoKit),
+    ).not.toBeNull();
   });
 });

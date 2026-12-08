@@ -15,7 +15,7 @@ const PILARES = [
   {
     destaque: "App 3D offline",
     texto:
-      "Código de ativação enviado por e-mail e no pedido, liberado em até 2 aparelhos permanentes.",
+      "Disponível para Android (Apple em breve). Código enviado por e-mail e no pedido para até 2 aparelhos permanentes.",
   },
   {
     destaque: "Frete grátis",

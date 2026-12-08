@@ -11,12 +11,21 @@ const MAX_DEVICES_PER_CODE = 2;
 // Letras e números sem confusão visual ou auditiva: sem 0, O, 1, I.
 const CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
-// Mapeamento dos tabuleiros da loja para suas respectivas cidades/cores.
+// Mapeamento dos tabuleiros e combos da loja para suas respectivas cores.
 const BOARD_CONFIG = {
-  "tabuleiro-vermelho": { board: "vermelho" },
-  "tabuleiro-amarelo": { board: "amarelo" },
-  "tabuleiro-verde": { board: "verde" },
-  "tabuleiro-azul": { board: "azul" },
+  "tabuleiro-vermelho": { boards: ["vermelho"] },
+  "tabuleiro-amarelo": { boards: ["amarelo"] },
+  "tabuleiro-verde": { boards: ["verde"] },
+  "tabuleiro-azul": { boards: ["azul"] },
+  "kit-super-duplo": { boards: ["vermelho", "amarelo"] },
+  "kit-tabuleiro-vermelho": { boards: ["vermelho"] },
+  "kit-tabuleiro-amarelo": { boards: ["amarelo"] },
+};
+
+const COMBINATION_BOARDS = {
+  "vermelho-amarelo": ["vermelho", "amarelo"],
+  "vermelho-vermelho": ["vermelho"],
+  "amarelo-amarelo": ["amarelo"],
 };
 
 // Gera código opaco no formato XXXX-XXXX (8 caracteres, > 1 trilhão de combinações).
@@ -40,10 +49,21 @@ function boardsForItems(items) {
     ...new Set(
       items.flatMap((item) => {
         const config = BOARD_CONFIG[item?.slug];
-        return typeof config?.board === "string" &&
+        const combinationBoards =
+          item?.slug === "kit-super-duplo" && item?.combination
+            ? COMBINATION_BOARDS[item.combination]
+            : null;
+        const boards = Array.isArray(combinationBoards)
+          ? combinationBoards
+          : Array.isArray(config?.boards)
+            ? config.boards
+            : typeof config?.board === "string"
+              ? [config.board]
+              : [];
+        return boards.length > 0 &&
           Number.isInteger(item.quantity) &&
           item.quantity > 0
-          ? [config.board]
+          ? boards
           : [];
       }),
     ),

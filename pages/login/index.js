@@ -66,7 +66,7 @@ function Login() {
       <Titulo>Entrar</Titulo>
       <p className={estilos.explica}>
         Use o e-mail e a senha da sua conta. É a mesma conta do aplicativo Super
-        Pista.
+        Pista (disponível para Android; versão para Apple em breve).
       </p>
 
       <form className={estilos.formulario} onSubmit={aoEnviar}>

@@ -17,7 +17,8 @@ import { linkDoProduto } from "components/loja/links.js";
 // cartões da primeira fileira, que carregam a foto junto com a página.
 function CartaoDoProduto({ produto, adiantado = false }) {
   const endereco = linkDoProduto(produto.slug);
-  const vaiParaAPagina = produto.emBreve || produto.colecao === TABULEIROS;
+  const vaiParaAPagina =
+    produto.emBreve || produto.aceitaNome || produto.colecao === TABULEIROS;
 
   return (
     <article className={estilos.cartao}>
