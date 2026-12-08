@@ -194,22 +194,42 @@ function ManualDoUsuario() {
                     Android recomendado (disponível na Google Play Store)
                   </h3>
                   <ul>
-                    <li>Android 7.0 (Nougat) ou superior.</li>
-                    <li>Dispositivo com suporte oficial ao ARCore.</li>
                     <li>
-                      Google Play Services for AR (instalado automaticamente em
-                      apps configurados como AR Required).
+                      Android 7.0 (Nougat) ou superior (alguns aparelhos podem
+                      exigir versão mais recente segundo a certificação do
+                      Google).
+                    </li>
+                    <li>
+                      Dispositivo com suporte oficial ao ARCore (a própria
+                      Google Play Store verifica a compatibilidade do aparelho
+                      antes de instalar).
+                    </li>
+                    <li>
+                      Google Play Services for AR (instalado automaticamente
+                      pela Play Store nos aparelhos compatíveis).
                     </li>
                     <li>
                       Câmera, acelerômetro e giroscópio funcionando
                       corretamente.
                     </li>
-                    <li>4 GB de RAM.</li>
                     <li>
-                      Processador Snapdragon 660/665 ou superior (ou
-                      equivalente).
+                      Recomendado para bom desempenho: 4 GB de RAM e processador
+                      Snapdragon 660/665 ou superior (ou equivalente).
                     </li>
                   </ul>
+                  <p className={estilos.subblocoNota}>
+                    Antes de comprar, pesquise por <strong>Super Pista</strong>{" "}
+                    na Google Play Store para conferir se a instalação aparece
+                    disponível no seu celular ou tablet, ou consulte a{" "}
+                    <a
+                      href="https://developers.google.com/ar/devices"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      lista oficial de dispositivos compatíveis com ARCore
+                    </a>{" "}
+                    (página do Google, em inglês).
+                  </p>
                 </div>
 
                 <div className={estilos.subbloco}>
@@ -218,16 +238,20 @@ function ManualDoUsuario() {
                   </h3>
                   <p className={estilos.subblocoNota}>
                     A versão para Apple (iOS / App Store) ainda não está
-                    disponível. Quando lançada, os requisitos mínimos previstos
-                    serão:
+                    disponível. Quando lançada, os requisitos base previstos do
+                    ARKit são (podendo exigir versão mais recente do iOS na
+                    publicação final):
                   </p>
                   <ul>
-                    <li>iOS 11 ou superior.</li>
+                    <li>
+                      iOS 11 ou superior (compatível com ARKit; a versão mínima
+                      exata será confirmada no lançamento).
+                    </li>
                     <li>Processador Apple A9 ou superior.</li>
                     <li>
-                      Isso inclui, por exemplo: iPhone 6s e 6s Plus, iPhone SE
-                      (1ª geração), iPhone 7 e superiores, e iPads compatíveis
-                      com ARKit.
+                      Exemplos de aparelhos com chip A9 ou superior: iPhone 6s e
+                      6s Plus, iPhone SE (1ª geração), iPhone 7 e superiores, e
+                      iPads compatíveis com ARKit.
                     </li>
                   </ul>
                 </div>

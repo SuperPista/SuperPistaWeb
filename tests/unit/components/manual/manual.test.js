@@ -58,6 +58,7 @@ describe("Manual do tabuleiro (/manual)", () => {
     expect(html).toContain("A partir de 6 anos");
     expect(html).toContain("Android 7.0 (Nougat) ou superior");
     expect(html).toContain("ARCore");
+    expect(html).toContain("https://developers.google.com/ar/devices");
     expect(html).toContain("Snapdragon 660/665");
     expect(html).toContain("iOS 11 ou superior");
     expect(html).toContain("1, 2, 3 e 4");
