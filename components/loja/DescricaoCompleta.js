@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import estilos from "components/loja/descricao.module.css";
 import landing from "components/landing/landing.module.css";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import { LINK_MANUAL } from "components/loja/links.js";
 
 const condicoesDoNome = [
   "Não haverá custos para adicionar o nome ou apelido da criança.",
@@ -165,6 +167,7 @@ export default function DescricaoCompleta({
             <a href="#temas">{cidade}</a>
             <a href="#modo-de-usar">Aplicativo 3D</a>
             <a href="#devolucao">Devolução</a>
+            <Link href={LINK_MANUAL}>Manual completo</Link>
           </nav>
         </header>
         <section className={estilos.bloco} id="montagem">

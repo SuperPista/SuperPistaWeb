@@ -15,7 +15,7 @@ import Resumo from "components/loja/Resumo.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
 import { produtoPorSlug } from "components/loja/catalogo.js";
 import usePedido, { ETAPAS_DO_PEDIDO } from "components/loja/usePedido.js";
-import { LINK_LOJA } from "components/loja/links.js";
+import { LINK_LOJA, LINK_MANUAL } from "components/loja/links.js";
 
 // O que a pessoa precisa saber enquanto o pedido está em cada etapa.
 const O_QUE_ACONTECE = [
@@ -224,6 +224,13 @@ function Pedido() {
                     </a>{" "}
                     com o número do seu pedido e nós transferimos o acesso para
                     o novo aparelho.
+                    <br />
+                    <strong>Manual do tabuleiro:</strong>{" "}
+                    <Link href={LINK_MANUAL}>
+                      leia as instruções completas de montagem, requisitos e uso
+                      do aplicativo
+                    </Link>
+                    .
                   </p>
                 </div>
               )}

@@ -1,10 +1,12 @@
 import { useState } from "react";
+import Link from "next/link";
 import useSWR from "swr";
 import { tabuleirosDoCodigo } from "components/loja/tabuleirosDoCodigo.js";
 
 import estilos from "components/conta/conta.module.css";
 import { pedir } from "components/conta/pedir.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import { LINK_MANUAL } from "components/loja/links.js";
 
 async function buscarAtivacoes(caminho) {
   const resposta = await pedir(caminho);
@@ -102,6 +104,12 @@ function MeusCodigos() {
         <a href="mailto:contato@superpista.com">contato@superpista.com</a>{" "}
         informando seu código e transferimos o acesso para o seu novo
         dispositivo.
+        <br />
+        <strong>Manual do tabuleiro:</strong>{" "}
+        <Link className={estilos.link} href={LINK_MANUAL}>
+          veja as instruções completas de montagem, requisitos e uso do app
+        </Link>
+        .
       </p>
     </div>
   );

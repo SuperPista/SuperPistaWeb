@@ -1,0 +1,355 @@
+/* Manual completo do tabuleiro Super Pista (acessado pelo QR Code da sacola).
+   Usa os mesmos tokens visuais da marca: fundo amarelo, placas brancas com
+   borda preta de 3px e sombra dura sem desfoque. */
+
+.topo {
+  --preto: #000000;
+  --branco: #ffffff;
+  --amarelo: #ffd100;
+  --vermelho: #e4002b;
+  --cinza: #565656;
+
+  padding-block: clamp(32px, 5vw, 56px);
+  border-bottom: 3px solid var(--preto);
+  background-color: var(--branco);
+}
+
+.topoConteudo {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 3px solid var(--preto);
+  background-color: var(--amarelo);
+  box-shadow: 3px 3px 0 var(--preto);
+  color: var(--preto);
+  font-size: 0.88rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.topoSubtitulo {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--cinza);
+  font-size: clamp(1.04rem, 1.5vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.secao {
+  --preto: #000000;
+  --branco: #ffffff;
+  --amarelo: #ffd100;
+  --vermelho: #e4002b;
+  --cinza: #565656;
+
+  padding-block: clamp(28px, 4vw, 48px) clamp(48px, 6vw, 84px);
+  background-color: var(--amarelo);
+}
+
+.grade {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .grade {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  }
+}
+
+.lateral {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 960px) {
+  .lateral {
+    position: sticky;
+    top: 104px;
+  }
+}
+
+.menuCard {
+  display: grid;
+  gap: 14px;
+  padding: clamp(18px, 2.5vw, 24px);
+  border: 3px solid var(--preto);
+  background-color: var(--branco);
+  box-shadow: 7px 7px 0 var(--preto);
+}
+
+.menuTitulo {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.menuLista {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menuLink {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 2px solid transparent;
+  color: var(--preto);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.menuLink:hover {
+  border-color: var(--preto);
+  background-color: var(--amarelo);
+}
+
+.menuNumero {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--preto);
+  border-radius: 50%;
+  background-color: var(--amarelo);
+  color: var(--preto);
+  font-size: 0.82rem;
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1;
+}
+
+.suporteCard {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 18px 20px;
+  border: 3px solid var(--preto);
+  background-color: var(--branco);
+  box-shadow: 7px 7px 0 var(--preto);
+}
+
+.suporteCard h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1.2;
+}
+
+.suporteCard p {
+  margin: 0;
+  color: var(--cinza);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.suporteEmail {
+  color: var(--preto);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.suporteEmail:hover {
+  text-decoration-color: var(--vermelho);
+}
+
+.conteudo {
+  display: grid;
+  gap: clamp(20px, 2.5vw, 28px);
+  min-width: 0;
+}
+
+.bloco {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 32px);
+  border: 3px solid var(--preto);
+  background-color: var(--branco);
+  box-shadow: 7px 7px 0 var(--preto);
+  line-height: 1.6;
+  scroll-margin-top: 104px;
+}
+
+.blocoCabecalho {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.numero {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 3px solid var(--preto);
+  border-radius: 50%;
+  background-color: var(--amarelo);
+  color: var(--preto);
+  font-size: 1.05rem;
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1;
+}
+
+.blocoCabecalho h2 {
+  margin: 4px 0 0;
+  font-size: clamp(1.28rem, 2.2vw, 1.7rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.bloco p,
+.bloco ul,
+.bloco ol {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.bloco ul,
+.bloco ol {
+  display: grid;
+  gap: 8px;
+  padding-left: 22px;
+}
+
+.bloco a {
+  color: var(--preto);
+  font-weight: 800;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.bloco a:hover {
+  text-decoration-color: var(--vermelho);
+}
+
+.subbloco {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 3px solid var(--preto);
+  background-color: var(--branco);
+  scroll-margin-top: 104px;
+}
+
+.subblocoTitulo {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1.25;
+}
+
+.subblocoNota {
+  margin: 0;
+  color: var(--cinza);
+  font-size: 0.94rem;
+}
+
+.etapas {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo-manual;
+}
+
+.etapas li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  counter-increment: passo-manual;
+}
+
+.etapas li::before {
+  content: counter(passo-manual) "º";
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--preto);
+  background-color: var(--amarelo);
+  color: var(--preto);
+  font-size: 0.85rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.gradeRequisitos {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 720px) {
+  .gradeRequisitos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.atencao {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 3px solid var(--preto);
+  border-left: 8px solid var(--vermelho);
+  background-color: var(--amarelo);
+  color: var(--preto);
+  font-size: 0.96rem;
+}
+
+.atencaoTitulo {
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 112%;
+}
+
+.destaquePolitica {
+  padding: 16px 18px;
+  border: 2px dashed var(--preto);
+  color: var(--cinza);
+  font-size: 0.94rem;
+}
+
+.rodapeManual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  padding-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuLink {
+    transition: none;
+  }
+}

@@ -3,6 +3,7 @@ import landing from "components/landing/landing.module.css";
 import estilos from "components/home/home.module.css";
 import VideoEmLoop from "components/midia/VideoEmLoop.js";
 import { LINK_LOGIN, LINK_CRIAR_CONTA } from "components/conta/links.js";
+import { LINK_MANUAL } from "components/loja/links.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
 
 // O caminho até a cidade aparecer na tela. É aqui que a conta do site entra:
@@ -78,7 +79,11 @@ function Aplicativo({ legenda }) {
 
           <p className={`${estilos.aviso} ${landing.dado}`}>
             Com celular ou tablet Android (Apple em breve), indicado a partir de
-            6 anos e sempre com um adulto por perto.
+            6 anos e sempre com um adulto por perto.{" "}
+            <Link className={estilos.linkClaro} href={LINK_MANUAL}>
+              Leia o manual completo do tabuleiro
+            </Link>
+            .
           </p>
         </div>
       </div>

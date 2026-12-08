@@ -11,6 +11,7 @@ import {
 import {
   LINK_APLICATIVO,
   LINK_DUVIDAS,
+  LINK_MANUAL,
   LINK_SACOLA,
   REDES_SOCIAIS,
 } from "components/loja/links.js";
@@ -26,6 +27,7 @@ const COLUNAS = [
   {
     titulo: "Ajuda",
     links: [
+      { rotulo: "Manual do tabuleiro", destino: LINK_MANUAL },
       { rotulo: "Dúvidas", destino: LINK_DUVIDAS },
       { rotulo: "Aplicativo", destino: LINK_APLICATIVO },
       {
