@@ -1,9 +1,14 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import Compra from "components/loja/Compra.js";
+import Compra, {
+  artigoDaEntrada,
+  criarUnidade,
+  sincronizarUnidades,
+} from "components/loja/Compra.js";
+import { formatarReais } from "components/loja/dinheiro.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 import { linkDoProduto } from "components/loja/links.js";
 
-describe("Card de breve lançamento (Azul e Verde) em Compra.js", () => {
+describe("Cards de breve lançamento, valores previstos e personalização em Compra.js", () => {
   test.each([
     ["tabuleiro-azul", "Tema Azul", "#0057d8"],
     ["tabuleiro-verde", "Tema Verde", "#00a94f"],
@@ -27,16 +32,97 @@ describe("Card de breve lançamento (Azul e Verde) em Compra.js", () => {
     },
   );
 
-  test("tabuleiro-amarelo e kits mantêm o card padrão de Em breve sem o texto de tema", () => {
-    ["tabuleiro-amarelo", "kit-de-carrinhos"].forEach((slug) => {
+  test("tabuleiro-amarelo mantém o card padrão de Em breve intacto", () => {
+    const html = renderToStaticMarkup(
+      <Compra produto={produtoPorSlug("tabuleiro-amarelo")} compacto />,
+    );
+
+    expect(html).toContain(
+      "Em breve na loja: este produto ainda não está à venda.",
+    );
+    expect(html).not.toContain("Atenção para não comprar errado:");
+  });
+
+  test.each([
+    ["kit-super-duplo", formatarReais(64950)],
+    ["kit-tabuleiro-vermelho", formatarReais(37990)],
+    ["kit-tabuleiro-amarelo", formatarReais(37990)],
+    ["kit-de-carrinhos", formatarReais(9990)],
+    ["carrinho-hot-wheels", formatarReais(2990)],
+    ["kit-carrinhos-liga-da-justica", formatarReais(6990)],
+    ["kit-de-blocos", formatarReais(6990)],
+  ])(
+    "%s exibe valor previsto (%s), aviso e pagamento futuro sem liberar carrinho",
+    (slug, valorEsperado) => {
       const html = renderToStaticMarkup(
         <Compra produto={produtoPorSlug(slug)} compacto />,
       );
 
-      expect(html).toContain(
-        "Em breve na loja: este produto ainda não está à venda.",
-      );
-      expect(html).not.toContain("Atenção para não comprar errado:");
-    });
+      expect(html).toContain(valorEsperado);
+      expect(html).toContain("Atenção:");
+      expect(html).toContain("Pix, boleto ou cartão em até 12x");
+      expect(html).not.toContain("Colocar no carrinho");
+    },
+  );
+
+  test.each([
+    ["kit-super-duplo", `Economize ${formatarReais(9000)}`],
+    ["kit-tabuleiro-vermelho", `Economize ${formatarReais(3980)}`],
+    ["kit-tabuleiro-amarelo", `Economize ${formatarReais(3980)}`],
+  ])("%s exibe o selo %s", (slug, economia) => {
+    const html = renderToStaticMarkup(
+      <Compra produto={produtoPorSlug(slug)} compacto />,
+    );
+
+    expect(html).toContain(economia);
+  });
+
+  test("kit-super-duplo informa as três combinações possíveis mesmo em Em breve", () => {
+    const html = renderToStaticMarkup(
+      <Compra produto={produtoPorSlug("kit-super-duplo")} compacto />,
+    );
+
+    expect(html).toContain("1 Tabuleiro Vermelho + 1 Tabuleiro Amarelo");
+    expect(html).toContain("2 Tabuleiros Vermelhos");
+    expect(html).toContain("2 Tabuleiros Amarelos");
+  });
+
+  test("permite escolher nomes diferentes para várias unidades no produto à venda", () => {
+    const html = renderToStaticMarkup(
+      <Compra produto={produtoPorSlug(SLUG_DO_TABULEIRO)} compacto />,
+    );
+
+    expect(html).toContain("Escolher nomes diferentes para cada unidade");
+  });
+
+  test("combo com dois tabuleiros exibe seletor de combinação e um campo de nome por tabuleiro", () => {
+    const comboDisponivel = {
+      ...produtoPorSlug("kit-super-duplo"),
+      emBreve: false,
+    };
+    const html = renderToStaticMarkup(
+      <Compra produto={comboDisponivel} compacto />,
+    );
+
+    expect(html).toContain("Combinação dos tabuleiros do kit");
+    expect(html).toContain("2 Tabuleiros Vermelhos");
+    expect(html).toContain("Nome — Tabuleiro Vermelho");
+    expect(html).toContain("Nome — Tabuleiro Amarelo");
+  });
+
+  test("sincronizarUnidades preserva nomes existentes ao ajustar a quantidade", () => {
+    const inicio = [
+      criarUnidade(["Vermelho"], { nome: "Pedro", artigoEscolhido: "do" }),
+    ];
+    const ampliado = sincronizarUnidades(inicio, 3, ["Vermelho"]);
+
+    expect(ampliado).toHaveLength(3);
+    expect(ampliado[0].boards[0].nome).toBe("Pedro");
+    expect(artigoDaEntrada(ampliado[0].boards[0])).toBe("do");
+    expect(ampliado[1].boards[0].nome).toBe("");
+
+    const reduzido = sincronizarUnidades(ampliado, 2, ["Vermelho"]);
+    expect(reduzido).toHaveLength(2);
+    expect(reduzido[0].boards[0].nome).toBe("Pedro");
   });
 });

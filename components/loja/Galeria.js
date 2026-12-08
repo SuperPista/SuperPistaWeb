@@ -2,6 +2,7 @@ import { useState } from "react";
 import Image from "next/image";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/loja/loja.module.css";
+import { classeDaFoto } from "components/loja/Retrato.js";
 
 // As fotos do produto: uma grande e, quando há mais de uma, as miniaturas
 // embaixo. A arte recortada, sem fundo, aparece inteira; as fotos preenchem a
@@ -20,7 +21,7 @@ function Galeria({ produto }) {
     <div className={classeGaleria}>
       <div className={estilos.fotoPrincipal}>
         <Image
-          className={foto.recortada ? estilos.conter : estilos.cobrir}
+          className={classeDaFoto(foto)}
           src={foto.src}
           alt={foto.descricao}
           fill
@@ -47,9 +48,7 @@ function Galeria({ produto }) {
                 onClick={() => setIndice(posicao)}
               >
                 <Image
-                  className={
-                    miniatura.recortada ? estilos.conter : estilos.cobrir
-                  }
+                  className={classeDaFoto(miniatura)}
                   src={miniatura.src}
                   alt=""
                   fill

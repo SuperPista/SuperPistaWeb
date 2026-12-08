@@ -195,5 +195,36 @@ describe("components/loja/sacola.js", () => {
     test("without a name", () => {
       expect(nomeNaPeca({ nome: "", artigo: "" })).toBeNull();
     });
+
+    test("with multiple board names on a combo", () => {
+      const linha = adicionarLinha([], {
+        slug: "kit-super-duplo",
+        combinacao: "vermelho-amarelo",
+        nomes: [
+          { nome: "Pedro", artigo: "do" },
+          { nome: "Maria", artigo: "da" },
+        ],
+      })[0];
+
+      expect(chaveDaLinha(linha)).toBe(
+        "kit-super-duplo:vermelho-amarelo:do:PEDRO|da:MARIA",
+      );
+      expect(nomeNaPeca(linha)).toBe("Vermelho: DO PEDRO · Amarelo: DA MARIA");
+    });
+
+    test("with repeated board colors in a combo", () => {
+      const linha = adicionarLinha([], {
+        slug: "kit-super-duplo",
+        combinacao: "vermelho-vermelho",
+        nomes: [
+          { nome: "Pedro", artigo: "do" },
+          { nome: "Lucas", artigo: "do" },
+        ],
+      })[0];
+
+      expect(nomeNaPeca(linha)).toBe(
+        "Vermelho 1: DO PEDRO · Vermelho 2: DO LUCAS",
+      );
+    });
   });
 });

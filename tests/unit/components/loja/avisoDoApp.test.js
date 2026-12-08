@@ -277,6 +277,13 @@ describe("Aviso de compatibilidade do aplicativo (Android hoje, Apple em breve)"
 
     todosOsProdutos()
       .filter((produto) => produto.comAplicativo)
+      .forEach((produto) => {
+        expect(produto.garantias.join(" ")).toContain("Android");
+        expect(produto.garantias.join(" ")).toContain("Apple em breve");
+      });
+
+    todosOsProdutos()
+      .filter((produto) => produto.comAplicativo && produto.resumo)
       .forEach((tabuleiro) => {
         expect(tabuleiro.resumo).toContain("Android");
         expect(tabuleiro.resumo).toContain("Apple em breve");

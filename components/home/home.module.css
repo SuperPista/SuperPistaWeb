@@ -199,6 +199,8 @@
 }
 
 .vitrineDoMenu[data-aberta] .vitrineDoMenuDentro {
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
   visibility: visible;
   transition: visibility 0s;
 }

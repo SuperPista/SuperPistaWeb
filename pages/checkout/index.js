@@ -146,8 +146,17 @@ function Checkout() {
         items: resumo.itens.map((item) => ({
           slug: item.slug,
           quantity: item.quantidade,
-          child_name: item.nome,
-          article: item.artigo,
+          child_name: item.nome || "",
+          article: item.artigo || "",
+          ...(item.combinacao ? { combination: item.combinacao } : {}),
+          ...(Array.isArray(item.nomes)
+            ? {
+                child_names: item.nomes.map((entry) => ({
+                  child_name: entry.nome,
+                  article: entry.artigo,
+                })),
+              }
+            : {}),
         })),
       },
     });

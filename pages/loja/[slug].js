@@ -14,6 +14,9 @@ import Compra from "components/loja/Compra.js";
 import DescricaoCompleta, {
   temDescricaoCompleta,
 } from "components/loja/DescricaoCompleta.js";
+import DetalhesDoKit, {
+  temDetalhesDoKit,
+} from "components/loja/DetalhesDoKit.js";
 import Prateleira from "components/loja/Prateleira.js";
 import { esquemaDoProduto } from "components/loja/Seo.js";
 import {
@@ -40,11 +43,16 @@ export function getStaticProps({ params }) {
 function PaginaDoProduto({ produto }) {
   const temHistoria = produto.slug === SLUG_DO_TABULEIRO;
   const temDetalhes = temDescricaoCompleta(produto.slug);
+  const temKit = temDetalhesDoKit(produto.slug);
+  const mostrarFichaTabuleiro =
+    temDetalhes || (produto.comAplicativo && temKit);
   const outros = todosOsProdutos().filter(
     (outro) => outro.slug !== produto.slug,
   );
 
-  const titulo = `${produto.nome} com Realidade Aumentada`;
+  const titulo = produto.comAplicativo
+    ? `${produto.nome} com Realidade Aumentada`
+    : produto.nome;
   const foto = produto.fotos?.[0]?.src;
 
   return (
@@ -72,7 +80,7 @@ function PaginaDoProduto({ produto }) {
           <div className={estilos.produto} key={produto.slug}>
             <div className={estilos.colunaGaleria}>
               <Galeria produto={produto} />
-              {temDetalhes && (
+              {mostrarFichaTabuleiro && (
                 <section
                   className={estilos.fichaGaleria}
                   aria-label="Medidas e indicação de uso"
@@ -107,7 +115,7 @@ function PaginaDoProduto({ produto }) {
             </div>
             <div className={estilos.apresentacao}>
               <h1 className={estilos.produtoTitulo}>{produto.nome}</h1>
-              {!temHistoria && (
+              {!temHistoria && produto.resumo && (
                 <p className={estilos.compraResumo}>{produto.resumo}</p>
               )}
               <section id="comprar" aria-label="Personalizar e comprar">
@@ -123,6 +131,13 @@ function PaginaDoProduto({ produto }) {
       {temDetalhes && (
         <>
           <DescricaoCompleta slug={produto.slug} />
+          <Faixa />
+        </>
+      )}
+
+      {temKit && (
+        <>
+          <DetalhesDoKit produto={produto} />
           <Faixa />
         </>
       )}

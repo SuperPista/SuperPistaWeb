@@ -78,7 +78,7 @@ export function esquemaDoProduto(produto) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: produto.nome,
-    description: produto.resumo,
+    ...(produto.resumo ? { description: produto.resumo } : {}),
     image: urlAbsoluta(foto),
     brand: {
       "@type": "Brand",

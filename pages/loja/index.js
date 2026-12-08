@@ -26,7 +26,7 @@ function Loja() {
   return (
     <Moldura
       titulo="Loja de Tabuleiros e Kits"
-      descricao="A loja do Super Pista: quatro tabuleiros de mini cidade com pista de carrinhos em MDF, cada um com uma cidade diferente, e os kits de carrinhos e de blocos de montar."
+      descricao="A loja do Super Pista: quatro tabuleiros de mini cidade com pista de carrinhos em MDF, cada um com uma cidade diferente, além dos combos e kits de carrinhos e blocos de montar."
       caminho={LINK_LOJA}
       indexar
       classe={estilos.pagina}

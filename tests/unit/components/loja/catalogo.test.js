@@ -4,6 +4,7 @@ import {
   KITS,
   SLUG_DO_TABULEIRO,
   TABULEIROS,
+  combinacaoDeTabuleiros,
   produtoPorSlug,
   produtosDaColecao,
   todosOsProdutos,
@@ -18,7 +19,7 @@ describe("components/loja/catalogo.js", () => {
       slugs.forEach((slug) => expect(slug).toMatch(/^[a-z0-9-]+$/));
     });
 
-    test("every product has its own name and description", () => {
+    test("every product has its own name and unique description", () => {
       const produtos = todosOsProdutos();
 
       ["nome", "nomeCurto", "resumo"].forEach((campo) => {
@@ -34,7 +35,7 @@ describe("components/loja/catalogo.js", () => {
         expect([TABULEIROS, KITS]).toContain(produto.colecao);
         expect(produto.nome).toEqual(expect.any(String));
         expect(produto.nomeCurto).toEqual(expect.any(String));
-        expect(produto.resumo).toEqual(expect.any(String));
+        expect(produto.resumo.length).toBeGreaterThan(0);
         expect(Number.isInteger(produto.preco)).toBe(true);
         expect(produto.preco).toBeGreaterThan(0);
         // os cartões, a sacola e a galeria contam com a primeira foto
@@ -85,23 +86,13 @@ describe("components/loja/catalogo.js", () => {
       expect(aVenda).toEqual([SLUG_DO_TABULEIRO]);
     });
 
-    test("only the red and yellow boards have real photos", () => {
-      const comFotoDeVerdade = todosOsProdutos()
-        .filter((produto) => !produto.fotos[0].ilustrativa)
-        .map((produto) => produto.slug);
-
-      expect(comFotoDeVerdade).toEqual([
-        SLUG_DO_TABULEIRO,
-        "tabuleiro-amarelo",
-      ]);
-    });
-
     test("green and blue boards use 4:3 launch artwork and theme launch cards, keeping yellow untouched", () => {
       ["tabuleiro-verde", "tabuleiro-azul"].forEach((slug) => {
         const produto = produtoPorSlug(slug);
         expect(produto.fotos[0].src).toBe(`/loja/${slug}-lancamento.webp`);
         expect(produto.fotos[0].largura).toBe(1600);
         expect(produto.fotos[0].altura).toBe(1200);
+        expect(produto.fotos[0].ilustrativa).toBe(true);
         expect(produto.fotos[0].recortada).toBeFalsy();
         expect(produto.avisoLancamento).toEqual(
           expect.objectContaining({
@@ -113,18 +104,65 @@ describe("components/loja/catalogo.js", () => {
 
       const amarelo = produtoPorSlug("tabuleiro-amarelo");
       expect(amarelo.avisoLancamento).toBeNull();
+      expect(amarelo.fotos.length).toBeGreaterThan(4);
     });
 
-    test("the kits do not take a name nor come with the app", () => {
+    test("kits have official prices, discounts and board combinations matching docs", () => {
       const kits = produtosDaColecao(KITS);
 
       expect(kits.map((produto) => produto.slug)).toEqual([
+        "kit-super-duplo",
+        "kit-tabuleiro-vermelho",
+        "kit-tabuleiro-amarelo",
         "kit-de-carrinhos",
+        "carrinho-hot-wheels",
+        "kit-carrinhos-liga-da-justica",
         "kit-de-blocos",
       ]);
-      kits.forEach((produto) => {
-        expect(produto.aceitaNome).toBe(false);
-        expect(produto.comAplicativo).toBe(false);
+
+      expect(produtoPorSlug("kit-super-duplo")).toMatchObject({
+        preco: 64950,
+        precoAntes: 73950,
+        economia: 9000,
+        emBreve: true,
+        aceitaNome: true,
+        comAplicativo: true,
+        tabuleiros: ["Vermelho", "Amarelo"],
+      });
+      expect(
+        combinacaoDeTabuleiros(
+          produtoPorSlug("kit-super-duplo"),
+          "vermelho-vermelho",
+        ).tabuleiros,
+      ).toEqual(["Vermelho", "Vermelho"]);
+
+      expect(produtoPorSlug("kit-tabuleiro-vermelho")).toMatchObject({
+        preco: 37990,
+        precoAntes: 41970,
+        economia: 3980,
+        emBreve: true,
+      });
+      expect(produtoPorSlug("kit-tabuleiro-amarelo")).toMatchObject({
+        preco: 37990,
+        precoAntes: 41970,
+        economia: 3980,
+        emBreve: true,
+      });
+      expect(produtoPorSlug("kit-de-carrinhos").preco).toBe(9990);
+      expect(produtoPorSlug("carrinho-hot-wheels").preco).toBe(2990);
+      expect(produtoPorSlug("kit-carrinhos-liga-da-justica").preco).toBe(6990);
+      expect(produtoPorSlug("kit-de-blocos").preco).toBe(6990);
+
+      [
+        "kit-de-carrinhos",
+        "carrinho-hot-wheels",
+        "kit-carrinhos-liga-da-justica",
+        "kit-de-blocos",
+      ].forEach((slug) => {
+        const kit = produtoPorSlug(slug);
+        expect(kit.aceitaNome).toBe(false);
+        expect(kit.comAplicativo).toBe(false);
+        expect(kit.emBreve).toBe(true);
       });
     });
 
