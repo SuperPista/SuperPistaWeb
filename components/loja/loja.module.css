@@ -679,6 +679,82 @@
   text-underline-offset: 4px;
 }
 
+/* card adaptado dos avisos de breve lançamento dos temas azul e verde */
+.emBreveLancamento {
+  --cor-tema: var(--amarelo);
+
+  display: grid;
+  justify-self: stretch;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 3px solid var(--preto);
+  border-top: 10px solid var(--cor-tema);
+  background-color: var(--branco);
+  box-shadow: 6px 6px 0 var(--preto);
+  color: var(--preto);
+}
+
+.emBreveLancamentoCabeca {
+  display: grid;
+  gap: 8px;
+}
+
+.emBreveLancamentoTitulo {
+  margin: 0;
+  font-size: 1.16rem;
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.emBreveLancamentoTexto {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.emBreveAtencao {
+  padding: 12px 14px;
+  border: 2px solid var(--vermelho);
+  border-left: 6px solid var(--vermelho);
+  background-color: var(--branco);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.emBreveAtencao p {
+  margin: 0;
+}
+
+.emBreveAtencao strong {
+  color: var(--vermelho);
+}
+
+.emBreveRodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 2px dashed rgb(0 0 0 / 35%);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.emBreveRodape a {
+  color: inherit;
+  font-weight: 800;
+  font-stretch: 112%;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.emBreveRodape a:hover {
+  text-decoration-color: var(--vermelho);
+}
+
 .garantias {
   display: grid;
   justify-self: stretch;

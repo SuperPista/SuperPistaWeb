@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import {
   KITS,
   SLUG_DO_TABULEIRO,
@@ -39,6 +41,9 @@ describe("components/loja/catalogo.js", () => {
         expect(produto.fotos.length).toBeGreaterThan(0);
         produto.fotos.forEach((foto) => {
           expect(foto.src).toMatch(/^\/[a-z0-9/-]+\.webp$/);
+          expect(
+            fs.existsSync(path.join(process.cwd(), "public", foto.src)),
+          ).toBe(true);
           expect(foto.descricao).toEqual(expect.any(String));
           expect(foto.largura).toBeGreaterThan(0);
           expect(foto.altura).toBeGreaterThan(0);
@@ -89,6 +94,25 @@ describe("components/loja/catalogo.js", () => {
         SLUG_DO_TABULEIRO,
         "tabuleiro-amarelo",
       ]);
+    });
+
+    test("green and blue boards use 4:3 launch artwork and theme launch cards, keeping yellow untouched", () => {
+      ["tabuleiro-verde", "tabuleiro-azul"].forEach((slug) => {
+        const produto = produtoPorSlug(slug);
+        expect(produto.fotos[0].src).toBe(`/loja/${slug}-lancamento.webp`);
+        expect(produto.fotos[0].largura).toBe(1600);
+        expect(produto.fotos[0].altura).toBe(1200);
+        expect(produto.fotos[0].recortada).toBeFalsy();
+        expect(produto.avisoLancamento).toEqual(
+          expect.objectContaining({
+            titulo: expect.stringContaining("Breve lançamento:"),
+            atencaoTitulo: "Atenção para não comprar errado:",
+          }),
+        );
+      });
+
+      const amarelo = produtoPorSlug("tabuleiro-amarelo");
+      expect(amarelo.avisoLancamento).toBeNull();
     });
 
     test("the kits do not take a name nor come with the app", () => {

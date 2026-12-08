@@ -54,7 +54,11 @@ function Compra({ produto, compacto = false }) {
           <p className={estilos.compraResumo}>{produto.resumo}</p>
         </>
       )}
-      {produto.emBreve ? <EmBreve /> : <Preco produto={produto} grande />}
+      {produto.emBreve ? (
+        <EmBreve produto={produto} />
+      ) : (
+        <Preco produto={produto} grande />
+      )}
 
       {produto.comAplicativo && !compacto && (
         <a className={estilos.appDestaque} href="#aplicativo">
@@ -144,8 +148,39 @@ function Compra({ produto, compacto = false }) {
   );
 }
 
-function EmBreve() {
+function EmBreve({ produto }) {
   const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
+  const lancamento = produto?.avisoLancamento;
+
+  if (lancamento) {
+    const corTema = produto.cor?.tinta;
+
+    return (
+      <div
+        className={estilos.emBreveLancamento}
+        style={corTema ? { "--cor-tema": corTema } : undefined}
+      >
+        <div className={estilos.emBreveLancamentoCabeca}>
+          <p className={estilos.emBreveLancamentoTitulo}>{lancamento.titulo}</p>
+          <p className={estilos.emBreveLancamentoTexto}>{lancamento.texto}</p>
+        </div>
+
+        <div className={estilos.emBreveAtencao} role="note">
+          <p>
+            <strong>{lancamento.atencaoTitulo}</strong>{" "}
+            {lancamento.atencaoTexto}
+          </p>
+        </div>
+
+        <div className={estilos.emBreveRodape}>
+          <span>Este produto ainda não está à venda.</span>
+          <Link href={linkDoProduto(tabuleiro.slug)}>
+            Ver o {tabuleiro.nomeCurto}
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={estilos.emBreve}>

@@ -17,12 +17,10 @@
 //
 // TODO: o parcelamento e os preços dos produtos que vêm em breve ainda são de
 // exemplo.
-// TODO: os tabuleiros verde e azul e os dois kits ainda não têm foto nem
-// descrição oficial. O nome e o resumo deles são provisórios, e as imagens em
-// public/loja são ilustrativas, feitas do que o site já tinha: a arte do
-// tabuleiro vermelho recolorida (a cidade desenhada é a dele, não a de cada
-// cor) e recortes de uma foto do tabuleiro com brinquedos em volta. Elas levam
-// `ilustrativa: true`, e as telas avisam. Trocar pelas fotos de verdade.
+// TODO: os tabuleiros verde e azul ainda não têm descrição completa nem
+// fotos finais das peças abertas; usam artes de breve lançamento com
+// `ilustrativa: true` (e os dois kits usam recortes ilustrativos) até as fotos
+// definitivas chegarem.
 // TODO: confirmar se as cidades verde e azul vêm com os mesmos itens na sacola
 // e se aceitam o nome da criança. Vermelho e amarelo já têm descrição oficial.
 export const TABULEIROS = "tabuleiros";
@@ -132,20 +130,36 @@ const FOTOS_DO_AMARELO = [
   },
 ];
 
-// A arte do tabuleiro vermelho recolorida, com o mesmo recorte e tamanho.
-function arteIlustrativa(cor) {
+// Arte conceitual de breve lançamento para temas que ainda não têm fotos finais.
+function arteDeLancamento(cor) {
   return {
-    src: `/loja/tabuleiro-${cor}.webp`,
-    largura: 1400,
-    altura: 992,
-    descricao: `Tabuleiro Super Pista ${cor}, com as quatro peças montadas.`,
-    recortada: true,
+    src: `/loja/tabuleiro-${cor}-lancamento.webp`,
+    largura: 1600,
+    altura: 1200,
+    descricao: `Arte de breve lançamento do Tabuleiro Super Pista ${cor}, com a sacola oficial e as quatro peças na cor ${cor}.`,
     ilustrativa: true,
   };
 }
 
+function lancamentoDoTema(tema) {
+  return {
+    titulo: `Breve lançamento: Tema ${tema}`,
+    texto: `A SUPERPISTA Tema ${tema} será uma mini cidade diferente das que já estão anunciadas no site, com pistas e edifícios exclusivos para este tema.`,
+    atencaoTitulo: "Atenção para não comprar errado:",
+    atencaoTexto:
+      "as cores dos temas é que diferenciam o conteúdo e construções de cada mini cidade. Para saber mais, leia a descrição do item desejado.",
+  };
+}
+
 // Cada tabuleiro é uma cidade diferente, conhecida pela cor.
-function tabuleiro({ cor, tinta, resumo, fotos, emBreve = false }) {
+function tabuleiro({
+  cor,
+  tinta,
+  resumo,
+  fotos,
+  emBreve = false,
+  avisoLancamento = null,
+}) {
   return {
     slug: `tabuleiro-${cor.toLowerCase()}`,
     colecao: TABULEIROS,
@@ -162,6 +176,7 @@ function tabuleiro({ cor, tinta, resumo, fotos, emBreve = false }) {
     comAplicativo: true,
     fotos,
     emBreve,
+    avisoLancamento,
     itens: ITENS_DO_TABULEIRO,
     garantias: [
       "Com o aplicativo de Realidade Aumentada (Android na Play Store; Apple em breve)",
@@ -210,16 +225,18 @@ const PRODUTOS = [
     tinta: "#00a94f",
     resumo:
       "A cidade verde do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), ela aparece de pé em 3D no celular.",
-    fotos: [arteIlustrativa("verde")],
+    fotos: [arteDeLancamento("verde")],
     emBreve: true,
+    avisoLancamento: lancamentoDoTema("Verde"),
   }),
   tabuleiro({
     cor: "Azul",
     tinta: "#0057d8",
     resumo:
       "A cidade azul do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), ela aparece de pé em 3D no celular.",
-    fotos: [arteIlustrativa("azul")],
+    fotos: [arteDeLancamento("azul")],
     emBreve: true,
+    avisoLancamento: lancamentoDoTema("Azul"),
   }),
   kit({
     slug: "kit-de-carrinhos",
