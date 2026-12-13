@@ -107,9 +107,21 @@ describe("Ajustes de galeria, acento, condições e avisos sem nome", () => {
       <Medalhao nome="João" artigo="do" />,
     );
     expect(htmlMedalhao).toContain(
-      "Círculo da peça do tabuleiro com o nome JOÃO",
+      "Prévia da peça do tabuleiro com o nome JOÃO",
     );
     expect(htmlMedalhao).toContain(">Ã<");
+    expect(htmlMedalhao).toContain('fill="#ffd100"');
+
+    const htmlSemNome = renderToStaticMarkup(
+      <Medalhao nome="" artigo="do" corTema="amarelo" />,
+    );
+    expect(htmlSemNome).toContain(
+      "Prévia da peça do tabuleiro sem nome definido",
+    );
+    expect(htmlSemNome).toContain("SEM NOME");
+    expect(htmlSemNome).toContain("DEFINIDO");
+    expect(htmlSemNome).not.toContain(">DO<");
+    expect(htmlSemNome).toContain('fill="#7de8d8"');
   });
 
   test("Página do produto exibe o botão destacado Veja as condições para a seção de personalização", () => {

@@ -87,12 +87,17 @@ describe("Cards de breve lançamento, valores previstos e personalização em Co
     expect(html).toContain("2 Tabuleiros Amarelos");
   });
 
-  test("permite escolher nomes diferentes para várias unidades no produto à venda", () => {
+  test("orienta compra separada para múltiplos nomes e exibe sem nome na prévia vazia", () => {
     const html = renderToStaticMarkup(
       <Compra produto={produtoPorSlug(SLUG_DO_TABULEIRO)} compacto />,
     );
 
-    expect(html).toContain("Escolher nomes diferentes para cada unidade");
+    expect(html).not.toContain("Escolher nomes diferentes para cada unidade");
+    expect(html).toContain(
+      "Para presentear crianças diferentes ou combinar temas",
+    );
+    expect(html).toContain("SEM NOME");
+    expect(html).toContain("DEFINIDO");
   });
 
   test("combo com dois tabuleiros exibe seletor de combinação e um campo de nome por tabuleiro", () => {

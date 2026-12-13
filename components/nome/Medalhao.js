@@ -1,5 +1,13 @@
 import estilos from "components/nome/nome.module.css";
-import { NOME_DE_EXEMPLO } from "components/nome/useNomeDaCrianca.js";
+
+// Fundo do espaço do nome conforme o tema do tabuleiro escolhido.
+const FUNDOS_DO_TEMA = {
+  vermelho: "#ffd100",
+  amarelo: "#7de8d8",
+  verde: "#b8f2b8",
+  azul: "#bfe0ff",
+  neutro: "#ffffff",
+};
 
 // Largura de cada maiúscula da Archivo 900, em fração do tamanho da fonte.
 // Serve para o nome nunca passar da borda do círculo, com M e W ou com I e L.
@@ -42,14 +50,15 @@ function desvioDaLetra(letra, indice) {
   return sentido * (0.35 + variacao * 0.65);
 }
 
-// O círculo amarelo de uma das peças do tabuleiro, com o nome impresso.
-// Cada letra sai colorida, com contorno preto e um contorno branco por fora,
-// que acompanha o desenho da letra em vez de ser uma caixa atrás dela. Cada
-// letra cai um pouco acima ou abaixo da linha, como no tabuleiro impresso. O
-// "da" ou "do" vem pronto de quem usa, junto com o nome.
-function Medalhao({ nome, artigo }) {
-  const texto = (nome.trim() === "" ? NOME_DE_EXEMPLO : nome).toUpperCase();
+// Prévia da área do nome na peça do tabuleiro. O fundo adapta-se ao tema e,
+// quando nenhum nome foi digitado, exibe "SEM NOME DEFINIDO" para evitar
+// confusão com nomes de exemplo.
+function Medalhao({ nome, artigo, corTema = "vermelho" }) {
+  const semNome = nome.trim() === "";
+  const texto = nome.trim().toUpperCase();
   const letras = [...texto];
+  const corFundo =
+    FUNDOS_DO_TEMA[String(corTema).toLowerCase()] ?? FUNDOS_DO_TEMA.vermelho;
 
   // as letras, mais o espaço entre elas e o contorno branco das pontas
   const largura =
@@ -60,7 +69,7 @@ function Medalhao({ nome, artigo }) {
     ) +
     letras.length * 0.2 +
     0.26;
-  const tamanho = Math.min(56, 285 / largura);
+  const tamanho = Math.min(56, 285 / Math.max(largura, 1));
   const espacamento = tamanho * 0.2;
   const meio = 190 + espacamento / 2;
   const base = 288;
@@ -98,13 +107,17 @@ function Medalhao({ nome, artigo }) {
       className={estilos.medalhao}
       viewBox="0 0 380 380"
       role="img"
-      aria-label={`Círculo da peça do tabuleiro com o nome ${texto}`}
+      aria-label={
+        semNome
+          ? "Prévia da peça do tabuleiro sem nome definido"
+          : `Prévia da peça do tabuleiro com o nome ${texto}`
+      }
     >
       <circle
         cx="190"
         cy="190"
         r="187"
-        fill="#ffd100"
+        fill={corFundo}
         stroke="#000"
         strokeWidth="6"
       />
@@ -116,31 +129,60 @@ function Medalhao({ nome, artigo }) {
         height="123"
       />
 
-      <text
-        x="190"
-        y="210"
-        fill="#000"
-        fontSize="28"
-        fontWeight="900"
-        letterSpacing="2"
-        textAnchor="middle"
-      >
-        {artigo.toUpperCase()}
-      </text>
+      {semNome ? (
+        <>
+          <text
+            x="190"
+            y="246"
+            fill="#000"
+            fontSize="34"
+            fontWeight="900"
+            letterSpacing="1"
+            textAnchor="middle"
+          >
+            SEM NOME
+          </text>
+          <text
+            x="190"
+            y="290"
+            fill="#000"
+            fontSize="34"
+            fontWeight="900"
+            letterSpacing="1"
+            textAnchor="middle"
+          >
+            DEFINIDO
+          </text>
+        </>
+      ) : (
+        <>
+          <text
+            x="190"
+            y="210"
+            fill="#000"
+            fontSize="28"
+            fontWeight="900"
+            letterSpacing="2"
+            textAnchor="middle"
+          >
+            {artigo.toUpperCase()}
+          </text>
 
-      <text {...medidas} stroke="#fff" strokeWidth={tamanho * 0.26}>
-        {escreve(() => "#fff")}
-      </text>
-      <text
-        {...medidas}
-        stroke="#000"
-        strokeWidth={tamanho * 0.11}
-        paintOrder="stroke"
-      >
-        {escreve(
-          (indice) => CORES_DAS_LETRAS[indice % CORES_DAS_LETRAS.length],
-        )}
-      </text>
+          <text {...medidas} stroke="#fff" strokeWidth={tamanho * 0.26}>
+            {escreve(() => "#fff")}
+          </text>
+          <text
+            {...medidas}
+            stroke="#000"
+            strokeWidth={tamanho * 0.11}
+            paintOrder="stroke"
+          >
+            {escreve(
+              (indice) => CORES_DAS_LETRAS[indice % CORES_DAS_LETRAS.length],
+            )}
+          </text>
+        </>
+      )}
     </svg>
   );
 }

@@ -75,7 +75,6 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
   const { nome, artigo, mudarNome, escolherArtigo } = useNomeDaCrianca();
   const adicionar = useSacola((estado) => estado.adicionar);
   const [quantidade, setQuantidade] = useState(1);
-  const [nomesDiferentes, setNomesDiferentes] = useState(false);
   const [unidades, setUnidades] = useState([]);
   const [idCombinacao, setIdCombinacao] = useState(
     produto.combinacoesTabuleiros?.[0]?.id ?? null,
@@ -89,50 +88,20 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
       ? produto.tabuleiros
       : [null]);
   const multiTabuleiro = tabuleiros.length > 1;
-  const mostrarListaMultipla = multiTabuleiro || nomesDiferentes;
   const mostrarPrecoEmBreve =
     produto.emBreve && produto.colecao === KITS && Boolean(produto.preco);
+  const corTema = produto.cor?.nome?.toLowerCase() ?? "vermelho";
 
   function aoMudarQuantidade(novaQuantidade) {
     setQuantidade(novaQuantidade);
-    if (!multiTabuleiro && novaQuantidade <= 1) {
-      setNomesDiferentes(false);
-    }
-    if (nomesDiferentes) {
-      setUnidades((atuais) =>
-        sincronizarUnidades(atuais, novaQuantidade, tabuleiros, {
-          nome,
-          artigoEscolhido: nome ? artigo : null,
-        }),
-      );
-    }
-  }
-
-  function aoAlternarNomesDiferentes(ativo) {
-    if (ativo) {
-      const alvo = Math.max(quantidade, 2);
-      setNomesDiferentes(true);
-      setQuantidade(alvo);
-      setUnidades((atuais) =>
-        sincronizarUnidades(atuais, alvo, tabuleiros, {
-          nome,
-          artigoEscolhido: nome ? artigo : null,
-        }),
-      );
-      return;
-    }
-
-    setNomesDiferentes(false);
   }
 
   function atualizarEntrada(indiceUnidade, indiceTabuleiro, mudancas) {
     setUnidades((atuais) => {
-      const base = sincronizarUnidades(
-        atuais,
-        nomesDiferentes ? quantidade : 1,
-        tabuleiros,
-        { nome, artigoEscolhido: nome ? artigo : null },
-      );
+      const base = sincronizarUnidades(atuais, 1, tabuleiros, {
+        nome,
+        artigoEscolhido: nome ? artigo : null,
+      });
 
       return base.map((unidade, i) => {
         if (i !== indiceUnidade) return unidade;
@@ -149,15 +118,13 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
   function colocarNaSacola() {
     if (!produto.aceitaNome) {
       adicionar({ slug: produto.slug, quantidade, nome: "", artigo: "" });
-      setColocado(`${quantidade} × ${produto.nome}.`);
+      setColocado(mensagemNoCarrinho({ quantidade, produto, peca: null }));
       setQuantidade(1);
       return;
     }
 
     if (multiTabuleiro) {
-      const lista = nomesDiferentes
-        ? sincronizarUnidades(unidades, quantidade, tabuleiros)
-        : sincronizarUnidades(unidades, 1, tabuleiros);
+      const lista = sincronizarUnidades(unidades, 1, tabuleiros);
 
       const resumos = lista.map((unidade) => {
         const nomes = unidade.boards.map((board) => ({
@@ -167,7 +134,7 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
 
         adicionar({
           slug: produto.slug,
-          quantidade: nomesDiferentes ? 1 : quantidade,
+          quantidade,
           nomes,
           combinacao: combinacaoAtiva?.id ?? null,
         });
@@ -183,38 +150,6 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
 
       setColocado(`${quantidade} × ${produto.nome} (${resumos.join(" · ")}).`);
       setQuantidade(1);
-      setNomesDiferentes(false);
-      setUnidades([]);
-      return;
-    }
-
-    if (nomesDiferentes && quantidade > 1) {
-      const lista = sincronizarUnidades(unidades, quantidade, tabuleiros, {
-        nome,
-        artigoEscolhido: nome ? artigo : null,
-      });
-
-      const resumos = lista.map((unidade) => {
-        const [entrada] = unidade.boards;
-        const artigoUnidade =
-          entrada.nome === "" ? "" : artigoDaEntrada(entrada);
-
-        adicionar({
-          slug: produto.slug,
-          quantidade: 1,
-          nome: entrada.nome,
-          artigo: artigoUnidade,
-        });
-
-        return (
-          nomeNaPeca({ nome: entrada.nome, artigo: artigoUnidade }) ||
-          "sem nome na peça"
-        );
-      });
-
-      setColocado(`${quantidade} × ${produto.nome} (${resumos.join(", ")}).`);
-      setQuantidade(1);
-      setNomesDiferentes(false);
       setUnidades([]);
       return;
     }
@@ -232,13 +167,11 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
     setQuantidade(1);
   }
 
-  const unidadesAtivas = mostrarListaMultipla
-    ? sincronizarUnidades(
-        unidades,
-        nomesDiferentes ? quantidade : 1,
-        tabuleiros,
-        { nome, artigoEscolhido: nome ? artigo : null },
-      )
+  const unidadesAtivas = multiTabuleiro
+    ? sincronizarUnidades(unidades, 1, tabuleiros, {
+        nome,
+        artigoEscolhido: nome ? artigo : null,
+      })
     : [];
   const temCoresRepetidas = new Set(tabuleiros).size < tabuleiros.length;
 
@@ -280,10 +213,10 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
           <span className={estilos.appDestaqueTexto}>
             <strong>Vem com o aplicativo de Realidade Aumentada</strong>
             <span>
-              Disponível no momento apenas para Android na Google Play Store
-              (versão para Apple em breve). Ative em até 2 aparelhos permanentes
-              com o código do pedido; funciona offline após ativado e outros
-              aparelhos Android podem testar grátis por 3 dias.
+              Ative em até 2 aparelhos permanentes com o código do pedido;
+              funciona offline após ativado e outros aparelhos compatíveis podem
+              testar grátis por 3 dias. Consulte as plataformas na descrição do
+              produto.
             </span>
             <span className={estilos.appDestaqueLink}>Ver como funciona</span>
           </span>
@@ -326,7 +259,7 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
             </fieldset>
           )}
 
-          {!mostrarListaMultipla ? (
+          {!multiTabuleiro ? (
             <>
               <div className={estilos.nomeCampo}>
                 <CampoDoNome
@@ -337,7 +270,7 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
                 />
               </div>
               <div className={estilos.nomePrevia}>
-                <Medalhao nome={nome} artigo={artigo} />
+                <Medalhao nome={nome} artigo={artigo} corTema={corTema} />
               </div>
             </>
           ) : (
@@ -389,7 +322,11 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
                         />
                       </div>
                       <div className={estilos.nomeUnidadePrevia}>
-                        <Medalhao nome={entrada.nome} artigo={artigoAtual} />
+                        <Medalhao
+                          nome={entrada.nome}
+                          artigo={artigoAtual}
+                          corTema={cor?.toLowerCase() ?? corTema}
+                        />
                       </div>
                     </div>
                   );
@@ -406,16 +343,13 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
             </div>
           )}
 
-          <label className={estilos.nomeOpcao}>
-            <input
-              type="checkbox"
-              checked={nomesDiferentes}
-              onChange={(evento) =>
-                aoAlternarNomesDiferentes(evento.target.checked)
-              }
-            />
-            <span>Escolher nomes diferentes para cada unidade</span>
-          </label>
+          {!multiTabuleiro && (
+            <p className={estilos.nomeCaixaNota}>
+              Para presentear crianças diferentes ou combinar temas, coloque
+              este no carrinho e adicione o próximo em seguida — todos vão
+              juntos no mesmo pedido.
+            </p>
+          )}
         </div>
       )}
 
