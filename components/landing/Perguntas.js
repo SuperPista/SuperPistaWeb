@@ -70,7 +70,7 @@ export const PERGUNTAS = [
   {
     pergunta: "Em quanto tempo chega?",
     resposta:
-      "O Super Pista é produzido sob encomenda (são até 2 dias úteis para produção), e o prazo total soma a produção e o transporte para a sua região. O código de rastreio vai por e-mail assim que o pedido é enviado.",
+      "Todos os pedidos possuem prazo interno de até 2 dias úteis para produção, separação, conferência e despacho após a confirmação do pagamento. Pedidos concluídos até as 12 horas do dia útil (fuso horário de Brasília) contam esse dia como marco inicial para os próximos 2 dias úteis; nossos despachos saem de São Paulo - SP e feriados locais podem interferir. O prazo de entrega dos Correios ou da transportadora passa a contar após o despacho, somando-se ao prazo interno de preparação. Após o envio, o código de rastreamento é enviado por e-mail ou WhatsApp (quando informado).",
   },
   {
     pergunta: "E se não for o que eu esperava?",

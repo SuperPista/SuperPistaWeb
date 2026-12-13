@@ -20,7 +20,7 @@ const PILARES = [
   {
     destaque: "Frete grátis",
     texto:
-      "Entrega para todo o Brasil, produção em até 2 dias úteis e 7 dias corridos para devolver.",
+      "Entrega para todo o Brasil, preparação e despacho em até 2 dias úteis após confirmação do pagamento e 7 dias corridos para devolver.",
   },
 ];
 

@@ -600,7 +600,7 @@ function tabuleiro({
     itens: ITENS_DO_TABULEIRO,
     garantias: [
       "Com o aplicativo de Realidade Aumentada (Android na Play Store; Apple em breve)",
-      "Feito sob encomenda (até 2 dias úteis para produção)",
+      "Feito sob encomenda (até 2 dias úteis para produção e despacho após confirmação do pagamento)",
       "Frete grátis para todo o Brasil",
       "Sete dias para devolver",
     ],
@@ -644,11 +644,15 @@ function kit({
     garantias: comAplicativo
       ? [
           "Com o aplicativo de Realidade Aumentada (Android na Play Store; Apple em breve)",
-          "Feito sob encomenda (até 2 dias úteis para produção)",
+          "Feito sob encomenda (até 2 dias úteis para produção e despacho após confirmação do pagamento)",
           "Frete grátis para todo o Brasil",
           "Sete dias para devolver",
         ]
-      : ["Frete grátis para todo o Brasil", "Sete dias para devolver"],
+      : [
+          "Pronta entrega (até 2 dias úteis para preparação e despacho após confirmação do pagamento)",
+          "Frete grátis para todo o Brasil",
+          "Sete dias para devolver",
+        ],
   };
 }
 

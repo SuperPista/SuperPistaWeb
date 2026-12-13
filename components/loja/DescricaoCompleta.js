@@ -3,7 +3,7 @@ import Link from "next/link";
 import estilos from "components/loja/descricao.module.css";
 import landing from "components/landing/landing.module.css";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
-import { LINK_MANUAL } from "components/loja/links.js";
+import { LINK_ENTREGA, LINK_MANUAL } from "components/loja/links.js";
 
 const condicoesDoNome = [
   "Não haverá custos para adicionar o nome ou apelido da criança.",
@@ -167,6 +167,7 @@ export default function DescricaoCompleta({
             <a href="#temas">{cidade}</a>
             <a href="#modo-de-usar">Aplicativo 3D</a>
             <a href="#devolucao">Devolução</a>
+            <Link href={LINK_ENTREGA}>Entrega e envio</Link>
             <Link href={LINK_MANUAL}>Manual completo</Link>
           </nav>
         </header>
@@ -297,7 +298,15 @@ export default function DescricaoCompleta({
             Você tem sete dias corridos depois de receber para devolver e
             receber o valor de volta, inclusive o frete. Para falar com a
             equipe, escreva para{" "}
-            <a href="mailto:contato@superpista.com">contato@superpista.com</a>.
+            <a href="mailto:contato@superpista.com">contato@superpista.com</a>{" "}
+            (retorno em até 2 dias úteis).
+          </p>
+          <p>
+            Consulte prazos de preparação, despacho e rastreamento na{" "}
+            <Link href={LINK_ENTREGA}>
+              Política de Entrega e Prazo de Envio
+            </Link>
+            .
           </p>
         </section>
       </div>

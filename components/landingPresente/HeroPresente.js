@@ -228,7 +228,7 @@ function HeroPresente() {
 
             <ul className={`${estilos.garantiasLinha} ${landing.dado}`}>
               <li>Frete grátis para todo o Brasil</li>
-              <li>Produção em até 2 dias úteis</li>
+              <li>Produção e despacho em até 2 dias úteis após o pagamento</li>
               <li>7 dias para devolver</li>
             </ul>
           </div>

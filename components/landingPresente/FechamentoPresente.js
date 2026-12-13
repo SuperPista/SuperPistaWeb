@@ -94,7 +94,9 @@ function FechamentoPresente() {
               </button>
 
               <ul className={`${estilos.garantiasLinha} ${landing.dado}`}>
-                <li>Produção em até 2 dias úteis</li>
+                <li>
+                  Produção e despacho em até 2 dias úteis após o pagamento
+                </li>
                 <li>7 dias corridos para devolver</li>
                 <li>Suporte por e-mail se trocar de celular</li>
               </ul>

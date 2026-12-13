@@ -8,7 +8,8 @@ const VANTAGENS = [
   { titulo: "Frete grátis", texto: "Para todo o Brasil." },
   {
     titulo: "Feito sob encomenda",
-    texto: "Com o nome da criança, sem custo.",
+    texto:
+      "Nome da criança sem custo; preparo e despacho em até 2 dias úteis após o pagamento.",
   },
   {
     titulo: "Sete dias para devolver",
