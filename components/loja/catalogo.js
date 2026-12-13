@@ -111,20 +111,12 @@ const FOTO_VERMELHO_BRINQUEDOS = {
     "Tabuleiro montado com carrinhos, pista elevada, casinhas e bonecos espalhados pelas ruas.",
 };
 
-const FOTO_VERMELHO_3D = {
-  src: "/loja/tabuleiro-vermelho-3d.webp",
-  largura: 1600,
-  altura: 1600,
-  descricao:
-    "A cidade do tabuleiro vermelho em 3D com Realidade Aumentada, com prédios, sol e nuvens de pé sobre as ruas.",
-};
-
 const FOTO_VERMELHO_PONTE = {
   src: "/loja/tabuleiro-vermelho-ponte.webp",
   largura: 1200,
   altura: 1200,
   descricao:
-    "A cidade do tabuleiro vermelho em 3D com Realidade Aumentada, exibindo o nome Daniel no círculo central.",
+    "A cidade do tabuleiro vermelho em 3D com Realidade Aumentada, com prédios, sol, nuvens e o círculo com o nome do Kauan.",
 };
 
 const FOTO_VERMELHO_PERSPECTIVA = {
@@ -174,14 +166,6 @@ const FOTO_AMARELO_PECAS = {
     "As quatro peças em MDF do tabuleiro amarelo separadas sobre o piso de madeira, antes de encaixar.",
 };
 
-const FOTO_AMARELO_3D = {
-  src: "/loja/tabuleiro-amarelo-3d.webp",
-  largura: 1600,
-  altura: 1600,
-  descricao:
-    "A cidade do tabuleiro amarelo em Realidade Aumentada 3D, com prédios, heliponto, torre cilíndrica e sol de pé sobre as ruas.",
-};
-
 const FOTO_AMARELO_CELULAR_3D = {
   src: "/loja/tabuleiro-amarelo-celular-3d.webp",
   largura: 1200,
@@ -217,7 +201,6 @@ const FOTOS_DO_VERMELHO = [
   FOTO_VERMELHO_SACOLA,
   FOTO_VERMELHO_PECAS,
   FOTO_VERMELHO_BRINQUEDOS,
-  FOTO_VERMELHO_3D,
   FOTO_VERMELHO_PONTE,
   FOTO_VERMELHO_PERSPECTIVA,
   FOTO_VERMELHO_MENINA,
@@ -229,7 +212,6 @@ const FOTOS_DO_AMARELO = [
   FOTO_AMARELO_MONTADO,
   FOTO_AMARELO_BRINQUEDOS,
   FOTO_AMARELO_PECAS,
-  FOTO_AMARELO_3D,
   FOTO_AMARELO_CELULAR_3D,
   FOTO_AMARELO_PERSPECTIVA,
   FOTO_AMARELO_MENINA,
@@ -295,9 +277,7 @@ const FOTOS_DO_KIT_A = [
   },
   FOTO_VERMELHO_MENINO,
   FOTO_AMARELO_MENINA,
-  FOTO_VERMELHO_3D,
   FOTO_VERMELHO_PONTE,
-  FOTO_AMARELO_3D,
   FOTO_AMARELO_CELULAR_3D,
   FOTO_CARRINHOS_MODELOS,
   FOTO_ANTIGAMENTE,
@@ -338,7 +318,6 @@ const FOTOS_DO_KIT_B = [
       "Duas crianças exibindo peças do tabuleiro vermelho personalizadas com os nomes do Murilo e da Yihán, junto aos blocos e carrinhos.",
   },
   FOTO_VERMELHO_MENINO,
-  FOTO_VERMELHO_3D,
   FOTO_VERMELHO_PONTE,
   FOTO_CARRINHOS_MODELOS,
   FOTO_ANTIGAMENTE,
@@ -384,7 +363,6 @@ const FOTOS_DO_KIT_C = [
       "Duas crianças exibindo peças do tabuleiro amarelo personalizadas com os nomes do Feliphe e da Ling Ling.",
   },
   FOTO_AMARELO_MENINA,
-  FOTO_AMARELO_3D,
   FOTO_AMARELO_CELULAR_3D,
   FOTO_CARRINHOS_MODELOS,
   FOTO_ANTIGAMENTE,
