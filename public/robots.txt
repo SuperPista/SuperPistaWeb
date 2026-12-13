@@ -6,6 +6,7 @@ Allow: /loja/*
 Allow: /duvidas
 Allow: /aplicativo
 Allow: /manual
+Allow: /entrega
 Allow: /privacidade
 
 Disallow: /api/

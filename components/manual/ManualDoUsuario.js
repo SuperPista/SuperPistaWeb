@@ -14,6 +14,7 @@ import {
 import {
   LINK_APLICATIVO,
   LINK_DUVIDAS,
+  LINK_ENTREGA,
   LINK_LOJA,
 } from "components/loja/links.js";
 
@@ -432,6 +433,7 @@ function ManualDoUsuario() {
             Passo a passo do aplicativo
           </Link>
           <Link href={LINK_DUVIDAS}>Dúvidas frequentes</Link>
+          <Link href={LINK_ENTREGA}>Política de entrega e envio</Link>
           <Link href={LINK_LOJA}>Ver tabuleiros na loja</Link>
         </div>
       </section>
