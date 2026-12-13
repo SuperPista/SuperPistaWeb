@@ -222,29 +222,26 @@ export default function DescricaoCompleta({
         </section>
         <section className={estilos.bloco} id="modo-de-usar">
           <h3>Como ver a mini cidade em 3D</h3>
-          <p>
-            Ativando a Realidade Aumentada no celular ou tablet Android (versão
-            para Apple em breve).
-          </p>
+          <p>Ativando a Realidade Aumentada no celular ou tablet compatível.</p>
           <AvisoDoApp variante="amarelo" />
           <div className={estilos.instrucoes}>
             <div className={estilos.instrucao}>
               <h4>Verifique se o seu dispositivo é compatível</h4>
               <p>
-                No momento, o aplicativo Super Pista está disponível apenas para
-                Android na Google Play Store. A versão para Apple (iOS / App
-                Store) ainda não está disponível e chegará em breve.
+                Confira acima as plataformas disponíveis e os requisitos mínimos
+                do aparelho antes de comprar.
               </p>
               <p>
-                Antes de comprar, confira na Google Play Store se o seu aparelho
-                Android é compatível com o aplicativo Super Pista.
+                Verifique também diretamente na loja de aplicativos do seu
+                celular ou tablet se ele é compatível com o aplicativo Super
+                Pista.
               </p>
             </div>
             <div className={estilos.instrucao}>
               <h4>Baixe o app SUPERPISTA</h4>
               <p>
-                Na Google Play Store (apenas Android por enquanto; versão para
-                Apple em breve).
+                Na loja de aplicativos compatível com o seu aparelho (conforme a
+                disponibilidade informada acima).
               </p>
             </div>
             <div className={estilos.instrucao}>

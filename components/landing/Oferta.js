@@ -36,8 +36,8 @@ function Oferta() {
         <h2 className={estilos.h2}>Imagine essa cara quando a sacola chegar</h2>
         <p className={estilos.lead}>
           As quatro peças de MDF, a sacola reforçada, o acesso ao aplicativo de
-          Realidade Aumentada (disponível para Android; versão para Apple em
-          breve) e o nome da criança impresso na cidade, sem custo a mais.
+          Realidade Aumentada e o nome da criança impresso na cidade, sem custo
+          a mais.
         </p>
 
         <AvisoDoApp variante="escuro" className={estilos.ofertaAviso} />

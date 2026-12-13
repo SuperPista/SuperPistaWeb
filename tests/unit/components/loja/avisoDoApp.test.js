@@ -244,26 +244,29 @@ describe("Aviso de compatibilidade do aplicativo (Android hoje, Apple em breve)"
     ];
     const htmlComCodigos = renderToStaticMarkup(<MeusCodigos />);
     expect(htmlComCodigos).toContain(TITULO_AVISO_APP);
+    expect(htmlComCodigos).toContain(TEXTO_AVISO_APP);
 
     mockSwrDados = [];
     const htmlVazio = renderToStaticMarkup(<MeusCodigos />);
-    expect(htmlVazio).toContain("Android");
-    expect(htmlVazio).toContain("Apple");
-    expect(htmlVazio).toContain("em breve");
+    expect(htmlVazio).toContain("até 2 aparelhos compatíveis diferentes");
+    expect(htmlVazio).not.toContain("Google Play Store");
   });
 
-  test("Aplicativo, DescricaoCompleta, Perguntas e catálogo informam Android e Apple em breve", () => {
-    expect(ETAPAS[0]).toContain("Google Play Store");
-    expect(ETAPAS[0]).toContain("Android");
-    expect(ETAPAS[0]).toContain("Apple em breve");
+  test("Aviso centraliza plataforma enquanto Aplicativo, Perguntas e catálogo ficam neutros", () => {
+    expect(ETAPAS[0]).toContain("descrição do produto ou na aba Aplicativo 3D");
+    expect(ETAPAS[0]).not.toContain("Google Play Store");
+    expect(ETAPAS[0]).not.toContain("Android");
+    expect(ETAPAS[0]).not.toContain("Apple");
 
     const htmlApp = renderToStaticMarkup(<Aplicativo />);
     expect(htmlApp).toContain(TITULO_AVISO_APP);
+    expect(htmlApp).toContain(TEXTO_AVISO_APP);
 
     const htmlDescricao = renderToStaticMarkup(
       <DescricaoCompleta slug="tabuleiro-vermelho" />,
     );
     expect(htmlDescricao).toContain(TITULO_AVISO_APP);
+    expect(htmlDescricao).toContain(TEXTO_AVISO_APP);
     expect(htmlDescricao).not.toContain("Apple store");
 
     const perguntasApp = PERGUNTAS.filter((item) =>
@@ -271,22 +274,26 @@ describe("Aviso de compatibilidade do aplicativo (Android hoje, Apple em breve)"
     );
     expect(perguntasApp.length).toBeGreaterThan(0);
     const textosFaq = perguntasApp.map((item) => item.resposta).join(" ");
-    expect(textosFaq).toContain("Android");
-    expect(textosFaq).toContain("Apple");
-    expect(textosFaq).toContain("em breve");
+    expect(textosFaq).toContain("descrição do produto ou na aba Aplicativo 3D");
+    expect(textosFaq).not.toContain("Google Play Store");
+    expect(textosFaq).not.toContain("Android");
+    expect(textosFaq).not.toContain("Apple");
 
     todosOsProdutos()
       .filter((produto) => produto.comAplicativo)
       .forEach((produto) => {
-        expect(produto.garantias.join(" ")).toContain("Android");
-        expect(produto.garantias.join(" ")).toContain("Apple em breve");
+        const garantiasTexto = produto.garantias.join(" ");
+        expect(garantiasTexto).toContain("Realidade Aumentada");
+        expect(garantiasTexto).not.toContain("Android");
+        expect(garantiasTexto).not.toContain("Apple");
       });
 
     todosOsProdutos()
       .filter((produto) => produto.comAplicativo && produto.resumo)
       .forEach((tabuleiro) => {
-        expect(tabuleiro.resumo).toContain("Android");
-        expect(tabuleiro.resumo).toContain("Apple em breve");
+        expect(tabuleiro.resumo).toContain("Realidade Aumentada");
+        expect(tabuleiro.resumo).not.toContain("Android");
+        expect(tabuleiro.resumo).not.toContain("Apple");
       });
   });
 });

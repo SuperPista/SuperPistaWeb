@@ -1,5 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import CaminhoDoApp from "components/conta/CaminhoDoApp.js";
+import {
+  TEXTO_AVISO_APP,
+  TITULO_AVISO_APP,
+} from "components/loja/AvisoDoApp.js";
 import Cadastro from "pages/cadastro/index.js";
 import Login from "pages/login/index.js";
 
@@ -28,8 +32,8 @@ describe("Orientações de conta exclusiva para compradores", () => {
   test("CaminhoDoApp deixa explícito que a conta é apenas para compradores e orienta teste no tabuleiro de amigo", () => {
     const html = renderToStaticMarkup(<CaminhoDoApp etapaAtual={2} />);
 
-    expect(html).toContain("ATENÇÃO:");
-    expect(html).toContain("Aplicativo disponível apenas para Android");
+    expect(html).toContain(TITULO_AVISO_APP);
+    expect(html).toContain(TEXTO_AVISO_APP);
     expect(html).toContain("Se o tabuleiro é seu:");
     expect(html).toContain("somente se você adquiriu o produto");
     expect(html).toContain("Se o tabuleiro é de um amigo:");

@@ -34,7 +34,7 @@ const ITENS_DO_TABULEIRO = [
   {
     quantidade: "App",
     descricao:
-      "código de ativação no pedido para usar o aplicativo em até 2 dispositivos Android permanentes (versão para Apple em breve)",
+      "código de ativação no pedido para usar o aplicativo em até 2 dispositivos permanentes",
   },
   {
     quantidade: "Grátis",
@@ -577,7 +577,7 @@ function tabuleiro({
     avisoLancamento,
     itens: ITENS_DO_TABULEIRO,
     garantias: [
-      "Com o aplicativo de Realidade Aumentada (Android na Play Store; Apple em breve)",
+      "Com o aplicativo de Realidade Aumentada (consulte os aparelhos compatíveis na descrição)",
       "Feito sob encomenda (até 2 dias úteis para produção e despacho após confirmação do pagamento)",
       "Frete grátis para todo o Brasil",
       "Sete dias para devolver",
@@ -621,7 +621,7 @@ function kit({
     avisoLancamento,
     garantias: comAplicativo
       ? [
-          "Com o aplicativo de Realidade Aumentada (Android na Play Store; Apple em breve)",
+          "Com o aplicativo de Realidade Aumentada (consulte os aparelhos compatíveis na descrição)",
           "Feito sob encomenda (até 2 dias úteis para produção e despacho após confirmação do pagamento)",
           "Frete grátis para todo o Brasil",
           "Sete dias para devolver",
@@ -640,14 +640,14 @@ const PRODUTOS = [
     cor: "Vermelho",
     tinta: "#e4002b",
     resumo:
-      "A cidade vermelha tem praça, banco, hospital, escola, academia e estádio, em quatro peças de MDF. A criança brinca com os brinquedos que já tem e, com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), vê a cidade de pé em 3D no celular.",
+      "A cidade vermelha tem praça, banco, hospital, escola, academia e estádio, em quatro peças de MDF. A criança brinca com os brinquedos que já tem e, com o aplicativo de Realidade Aumentada, vê a cidade de pé em 3D no celular.",
     fotos: FOTOS_DO_VERMELHO,
   }),
   tabuleiro({
     cor: "Amarelo",
     tinta: "#ffd100",
     resumo:
-      "A cidade amarela do Super Pista tem piscina, posto de gasolina, petshop com veterinária, apartamentos, praça e prédios comerciais em quatro peças de MDF. Com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), ela aparece de pé em 3D no celular.",
+      "A cidade amarela do Super Pista tem piscina, posto de gasolina, petshop com veterinária, apartamentos, praça e prédios comerciais em quatro peças de MDF. Com o aplicativo de Realidade Aumentada, ela aparece de pé em 3D no celular.",
     fotos: FOTOS_DO_AMARELO,
     emBreve: true,
   }),
@@ -655,7 +655,7 @@ const PRODUTOS = [
     cor: "Verde",
     tinta: "#00a94f",
     resumo:
-      "A cidade verde do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), ela aparece de pé em 3D no celular.",
+      "A cidade verde do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada, ela aparece de pé em 3D no celular.",
     fotos: [arteDeLancamento("verde")],
     emBreve: true,
     avisoLancamento: lancamentoDoTema("Verde"),
@@ -664,7 +664,7 @@ const PRODUTOS = [
     cor: "Azul",
     tinta: "#0057d8",
     resumo:
-      "A cidade azul do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), ela aparece de pé em 3D no celular.",
+      "A cidade azul do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada, ela aparece de pé em 3D no celular.",
     fotos: [arteDeLancamento("azul")],
     emBreve: true,
     avisoLancamento: lancamentoDoTema("Azul"),
@@ -674,7 +674,7 @@ const PRODUTOS = [
     nome: "Kit A — Tabuleiro Vermelho e Amarelo + Blocos + 5 Hot Wheels + 5 Liga da Justiça",
     nomeCurto: "Kit A — Combo Duplo",
     resumo:
-      "Combo completo com 1 Tabuleiro Vermelho e 1 Tabuleiro Amarelo (ou 2 do mesmo tema), 1 pacote de Blocos de Montar com 280 peças, 5 carrinhos Hot Wheels originais e 5 carrinhos Liga da Justiça Candide. Com aplicativo de Realidade Aumentada (disponível para Android; Apple em breve) e personalização gratuita dos nomes.",
+      "Combo completo com 1 Tabuleiro Vermelho e 1 Tabuleiro Amarelo (ou 2 do mesmo tema), 1 pacote de Blocos de Montar com 280 peças, 5 carrinhos Hot Wheels originais e 5 carrinhos Liga da Justiça Candide. Com aplicativo de Realidade Aumentada e personalização gratuita dos nomes.",
     preco: 64950,
     precoAntes: 73950,
     economia: 9000,
@@ -713,7 +713,7 @@ const PRODUTOS = [
     nome: "Kit B — Tabuleiro Vermelho + Blocos + 5 Carrinhos",
     nomeCurto: "Kit B — Tabuleiro Vermelho",
     resumo:
-      "Kit com 1 Tabuleiro Super Pista Vermelho em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 280 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada (disponível para Android; Apple em breve).",
+      "Kit com 1 Tabuleiro Super Pista Vermelho em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 280 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada.",
     preco: 37990,
     precoAntes: 41970,
     economia: 3980,
@@ -736,7 +736,7 @@ const PRODUTOS = [
     nome: "Kit C — Tabuleiro Amarelo + Blocos + 5 Carrinhos",
     nomeCurto: "Kit C — Tabuleiro Amarelo",
     resumo:
-      "Kit com 1 Tabuleiro Super Pista Amarelo em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 280 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada (disponível para Android; Apple em breve).",
+      "Kit com 1 Tabuleiro Super Pista Amarelo em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 280 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada.",
     preco: 37990,
     precoAntes: 41970,
     economia: 3980,

@@ -100,6 +100,8 @@ describe("Ajustes da Landing A (/tabuleiro) e orientações da conta", () => {
     expect(html).toContain("Montar é rápido. Brincar leva a tarde toda.");
 
     const htmlComo = renderToStaticMarkup(<ComoFunciona />);
-    expect(htmlComo).toContain("Google Play Store");
+    expect(htmlComo).toContain(
+      "loja de aplicativos indicada na aba Aplicativo 3D",
+    );
   });
 });

@@ -65,7 +65,7 @@ function Conta() {
       titulo="Minha conta"
       larga
       etapaAtual={3}
-      rotuloDaEtapa="Próximo passo: use este e-mail e esta senha no app Android (Apple em breve)."
+      rotuloDaEtapa="Próximo passo: use este e-mail e esta senha no aplicativo."
     >
       <div className={estilos.contaTopo}>
         <Titulo>Minha conta</Titulo>
@@ -76,8 +76,7 @@ function Conta() {
       {/* "Boas-vindas" e não "bem-vindo": a conta não diz o gênero de ninguém */}
       <p className={estilos.boasVindas}>Boas-vindas, {usuario.username}!</p>
       <p className={estilos.explica}>
-        Aqui você cuida da sua conta. No aplicativo (disponível para Android na
-        Play Store; versão para Apple em breve), entre com{" "}
+        Aqui você cuida da sua conta. No aplicativo Super Pista, entre com{" "}
         <strong>{usuario.email}</strong> e a mesma senha do site.
       </p>
 

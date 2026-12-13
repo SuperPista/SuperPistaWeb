@@ -100,15 +100,14 @@ function PaginaDoProduto({ produto }) {
                       <dd>A partir de 4 anos</dd>
                     </div>
                     <div>
-                      <dt>Com celular ou tablet Android</dt>
+                      <dt>Com celular ou tablet</dt>
                       <dd>A partir de 6 anos</dd>
                     </div>
                   </dl>
                   <p>
                     Com celular ou tablet, sempre com um adulto responsável por
-                    perto. O aplicativo está disponível no momento apenas para
-                    Android na Play Store (versão para Apple em breve). Depois
-                    de ativado, funciona sem internet.
+                    perto. Consulte os aparelhos compatíveis na descrição do
+                    produto. Depois de ativado, funciona sem internet.
                   </p>
                   <p>
                     <strong>Cuidados com o tabuleiro:</strong> a impressão

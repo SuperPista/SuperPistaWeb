@@ -120,9 +120,8 @@ function Cadastro() {
       <Titulo>Criar conta</Titulo>
       <p className={estilos.explica}>
         Crie sua conta somente se você já adquiriu o tabuleiro Super Pista. Com
-        ela você entra no aplicativo (disponível no momento para Android; versão
-        para Apple em breve) e encontra o código de ativação dos seus tabuleiros
-        em Minha conta.
+        ela você entra no aplicativo e encontra o código de ativação dos seus
+        tabuleiros em Minha conta.
       </p>
 
       <form className={estilos.formulario} onSubmit={aoEnviar}>

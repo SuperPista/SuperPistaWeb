@@ -1,11 +1,12 @@
 import landing from "components/landing/landing.module.css";
 import home from "components/home/home.module.css";
 import estilos from "components/conta/conta.module.css";
+import AvisoDoApp from "components/loja/AvisoDoApp.js";
 
 const ETAPAS_DA_CONTA = [
-  "Baixe o app Super Pista na Google Play Store (versão para Apple em breve).",
+  "Baixe o app Super Pista na loja de aplicativos indicada na descrição do produto ou na aba Aplicativo 3D.",
   "Crie sua conta aqui no site (somente para quem adquiriu o produto) e confirme pelo link que chega no seu e-mail.",
-  "No app, faça login e digite o código de ativação do seu pedido (disponível em Minha conta) para liberar até 2 aparelhos Android permanentes.",
+  "No app, faça login e digite o código de ativação do seu pedido (disponível em Minha conta) para liberar até 2 aparelhos permanentes.",
   "Aponte a câmera para a imagem alvo da peça 1 e veja a cidade surgir em 3D, mesmo sem internet.",
 ];
 
@@ -21,13 +22,7 @@ const PASSOS_AMIGO = [
 function CaminhoDoApp({ etapaAtual, rotulo = "Você está aqui." }) {
   return (
     <aside className={estilos.lado} aria-labelledby="caminho-do-app">
-      <div className={estilos.avisoConta} role="note">
-        <p className={estilos.avisoContaTitulo}>ATENÇÃO:</p>
-        <p>
-          Aplicativo disponível apenas para Android, em breve para Apple (iOS).
-          Saiba mais na descrição do produto ou na página Aplicativo.
-        </p>
-      </div>
+      <AvisoDoApp variante="amarelo" comTabuleiro={false} />
 
       <h2 className={landing.h2} id="caminho-do-app">
         Se o tabuleiro é seu:

@@ -17,7 +17,7 @@ const ETAPAS = [
   {
     titulo: "Veja a cidade de pé",
     texto:
-      "Baixe o app Super Pista na Google Play Store (disponível para Android; Apple em breve) e teste grátis por 3 dias. Para liberar em até 2 aparelhos permanentes, digite o código do seu pedido — depois funciona sem internet.",
+      "Baixe o app Super Pista na loja de aplicativos indicada na aba Aplicativo 3D e teste grátis por 3 dias. Para liberar em até 2 aparelhos permanentes, digite o código do seu pedido — depois funciona sem internet.",
   },
 ];
 

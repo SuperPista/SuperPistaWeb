@@ -87,8 +87,8 @@ function ManualDoUsuario() {
           </li>
           <li>Não haverá custos extras para usar o aplicativo.</li>
           <li>
-            O aplicativo pode ser usado em até 2 celulares ou tablets Android
-            compatíveis (total de 2 dispositivos; versão para Apple em breve).
+            O aplicativo pode ser usado em até 2 celulares ou tablets
+            compatíveis (total de 2 dispositivos; consulte a seção 3).
           </li>
           <li>
             Pode ser usado sem internet após o primeiro acesso e ativação.
@@ -271,8 +271,8 @@ function ManualDoUsuario() {
             </li>
             <li>
               <span>
-                No celular ou tablet Android compatível, baixe o app SUPERPISTA
-                na Google Play Store (versão para Apple em breve).
+                No celular ou tablet compatível, baixe o app SUPERPISTA na loja
+                de aplicativos indicada na seção 3.
               </span>
             </li>
             <li>
@@ -290,7 +290,7 @@ function ManualDoUsuario() {
             </p>
             <p>
               O app SUPERPISTA pode ser usado em até{" "}
-              <strong>2 dispositivos</strong> Android diferentes, sendo que os 2
+              <strong>2 dispositivos</strong> diferentes, sendo que os 2
               dispositivos poderão ser da mesma pessoa ou de 2 pessoas
               diferentes (de modo que cada uma das pessoas possa ativar o app em
               somente 1 dispositivo por pessoa, dentro do limite de 2 aparelhos
@@ -313,8 +313,8 @@ function ManualDoUsuario() {
           <ol className={estilos.etapas}>
             <li>
               <span>
-                Baixe o app SUPERPISTA na Google Play Store em um aparelho
-                Android compatível (versão para Apple em breve).
+                Baixe o app SUPERPISTA na loja de aplicativos indicada na seção
+                3 em um aparelho compatível.
               </span>
             </li>
             <li>

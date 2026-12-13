@@ -197,10 +197,10 @@ function Pedido() {
                   <AvisoDoApp variante="amarelo" />
                   <p>
                     {pedido.codigosAtivacao.length === 1
-                      ? "Use o código abaixo no aplicativo Super Pista (disponível para Android na Google Play Store; versão para Apple em breve) para liberar todos os tabuleiros comprados neste pedido."
-                      : "Use os códigos abaixo no aplicativo Super Pista (disponível para Android na Google Play Store; versão para Apple em breve). Cada código libera os tabuleiros indicados ao lado dele."}{" "}
+                      ? "Use o código abaixo no aplicativo Super Pista para liberar todos os tabuleiros comprados neste pedido."
+                      : "Use os códigos abaixo no aplicativo Super Pista. Cada código libera os tabuleiros indicados ao lado dele."}{" "}
                     Cada código ativa o aplicativo em{" "}
-                    <strong>até 2 aparelhos Android permanentes</strong>:
+                    <strong>até 2 aparelhos permanentes</strong>:
                   </p>
                   <ul>
                     {pedido.codigosAtivacao.map((item) => (

@@ -3,7 +3,7 @@ import estilos from "components/loja/avisoDoApp.module.css";
 export const TITULO_AVISO_APP = "Aplicativo disponível apenas para Android";
 
 export const TEXTO_AVISO_APP =
-  "No momento, o aplicativo Super Pista está disponível somente na Google Play Store (Android). A versão para Apple (iOS / App Store) ainda não está disponível e chegará em breve.";
+  "Em breve: lançamento para Apple (iOS). Saiba mais na descrição do produto ou na aba Aplicativo 3D.";
 
 export const COMPLEMENTO_TABULEIRO_APP =
   "O tabuleiro físico funciona normalmente sem o celular.";
