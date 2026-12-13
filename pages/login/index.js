@@ -65,8 +65,9 @@ function Login() {
     <PaginaDaConta titulo="Entrar">
       <Titulo>Entrar</Titulo>
       <p className={estilos.explica}>
-        Use o e-mail e a senha da sua conta. É a mesma conta do aplicativo Super
-        Pista (disponível para Android; versão para Apple em breve).
+        Use o e-mail e a senha da sua conta de comprador. É a mesma conta do
+        aplicativo Super Pista (disponível para Android; versão para Apple em
+        breve).
       </p>
 
       <form className={estilos.formulario} onSubmit={aoEnviar}>
