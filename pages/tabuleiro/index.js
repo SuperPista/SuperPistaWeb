@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { archivo } from "components/midia/fontes.js";
 
 import estilos from "components/landing/landing.module.css";
@@ -12,6 +13,7 @@ import NaSacola from "components/landing/NaSacola.js";
 import Personalizacao from "components/landing/Personalizacao.js";
 import Presente from "components/landing/Presente.js";
 import Autor from "components/landing/Autor.js";
+import DetalhesRetrateis from "components/landing/DetalhesRetrateis.js";
 import Perguntas, { PERGUNTAS } from "components/landing/Perguntas.js";
 import Oferta from "components/landing/Oferta.js";
 import Seo, { esquemaDoProduto, esquemaFaq } from "components/loja/Seo.js";
@@ -21,11 +23,19 @@ import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 // A página conta uma história, da infância de quem compra até a sacola chegando
 // em casa, e todo botão leva para a oferta com o gancho da dobra em que está.
 function LandingDoTabuleiro() {
+  const [abaSolicitada, setAbaSolicitada] = useState(null);
   const produto = produtoPorSlug(SLUG_DO_TABULEIRO);
   const dadosEstruturados = [
     esquemaDoProduto(produto),
     esquemaFaq(PERGUNTAS),
   ].filter(Boolean);
+
+  function abrirCondicoesDoNome() {
+    setAbaSolicitada((atual) => ({
+      id: "nome-da-crianca",
+      versao: (atual?.versao || 0) + 1,
+    }));
+  }
 
   return (
     <>
@@ -47,9 +57,11 @@ function LandingDoTabuleiro() {
           <Faixa />
           <BrincarJunto />
           <NaSacola />
-          <Personalizacao />
+          <Personalizacao aoAbrirCondicoes={abrirCondicoesDoNome} />
           <Presente />
           <Autor />
+          <Faixa />
+          <DetalhesRetrateis abaSolicitada={abaSolicitada} />
           <Faixa />
           <Perguntas />
           <Faixa chegada />

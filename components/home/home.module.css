@@ -957,6 +957,9 @@
 .appLegenda {
   margin-top: 22px;
   color: var(--branco);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .appVideo {

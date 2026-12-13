@@ -5,7 +5,7 @@ import landing from "components/landing/landing.module.css";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
 import { LINK_ENTREGA, LINK_MANUAL } from "components/loja/links.js";
 
-const condicoesDoNome = [
+export const condicoesDoNome = [
   "Não haverá custos para adicionar o nome ou apelido da criança.",
   "Pode vir ou não com o nome da criança (é opcional). Descreva o nome ou apelido da criança no ato do pedido.",
   "É indicado até 10 letras (de A a Z, com ou sem acento).",

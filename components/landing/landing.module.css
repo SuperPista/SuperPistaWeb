@@ -85,6 +85,8 @@
   margin: 0;
   max-width: 58ch;
   color: var(--cinza);
+  font-size: 1.06rem;
+  line-height: 1.6;
 }
 
 .dado {
@@ -139,6 +141,50 @@
 
 .botaoCompacto:hover {
   box-shadow: 2px 2px 0 var(--preto);
+}
+
+.botaoGrande {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px 34px;
+  font-size: 1.25rem;
+}
+
+.botaoCondicoes {
+  display: inline-block;
+  padding: 12px 26px;
+  border: 3px solid var(--amarelo);
+  border-radius: 999px;
+  background-color: var(--branco);
+  box-shadow: 4px 4px 0 var(--amarelo);
+  color: var(--vermelho);
+  font-size: 1.02rem;
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.botaoCondicoes:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--amarelo);
+  background-color: var(--amarelo);
+  color: var(--preto);
+}
+
+.botaoCondicoes:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--amarelo);
+}
+
+.condicoesAtalho {
+  margin-top: 22px;
 }
 
 /* no celular os textos dos botões são longos: menos folga para caber numa
@@ -317,6 +363,7 @@
   }
 
   .botao,
+  .botaoCondicoes,
   .marcador::after,
   .respostaCaixa {
     transition: none;
@@ -331,7 +378,8 @@
 }
 
 .escuro .corpo {
-  color: rgb(255 255 255 / 72%);
+  color: rgb(255 255 255 / 90%);
+  font-size: 1.08rem;
 }
 
 .escuro .botao {
@@ -344,6 +392,10 @@
 
 .escuro .botao:active {
   box-shadow: 0 0 0 var(--vermelho);
+}
+
+.escuro a.botaoCondicoes:focus-visible {
+  outline-color: var(--amarelo);
 }
 
 .demonstracao {
@@ -761,6 +813,48 @@ a.redeBotao:active {
   color: var(--cinza);
 }
 
+.detalhesCabeca {
+  display: grid;
+  gap: 12px;
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.detalheCorpo {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 26px;
+  max-width: 68ch;
+  color: var(--cinza);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.detalheCorpo p {
+  margin: 0;
+}
+
+.detalheCorpo ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.detalheCorpo strong {
+  color: var(--preto);
+}
+
+.detalheCorpo a {
+  color: var(--preto);
+  font-weight: 800;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.detalheCorpo a:hover {
+  text-decoration-color: var(--vermelho);
+}
+
 /* ---------- mídia e chamadas ---------- */
 
 /* cada dobra termina com um botão de compra que fala da cena dela */
@@ -796,7 +890,10 @@ a.redeBotao:active {
 
 .legenda {
   margin: 16px 0 0;
-  color: var(--cinza);
+  color: var(--preto);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .introLado {
@@ -854,7 +951,10 @@ a.redeBotao:active {
 
 .quadroLegenda {
   margin-top: 16px;
-  color: rgb(255 255 255 / 72%);
+  color: var(--branco);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .virada {
@@ -884,8 +984,11 @@ a.redeBotao:active {
 }
 
 .palcoLegenda {
-  margin-top: 10px;
-  color: var(--cinza);
+  margin-top: 12px;
+  color: var(--preto);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 @media (min-width: 900px) {
@@ -1041,6 +1144,11 @@ a.redeBotao:active {
 }
 
 /* ---------- oferta ---------- */
+
+.ofertaGaleria {
+  width: min(100%, 560px);
+  text-align: left;
+}
 
 .ofertaFoto {
   width: min(100%, 520px);

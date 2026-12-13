@@ -400,7 +400,7 @@ function Compra({ produto, compacto = false, destinoCondicoes = null }) {
 
           {destinoCondicoes && (
             <div className={estilos.condicoesAtalho}>
-              <a className={estilos.botaoCondicoes} href={destinoCondicoes}>
+              <a className={landing.botaoCondicoes} href={destinoCondicoes}>
                 Veja as condições
               </a>
             </div>
