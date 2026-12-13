@@ -8,6 +8,7 @@ import Medalhao from "components/nome/Medalhao.js";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
 import VideoEmLoop from "components/midia/VideoEmLoop.js";
 import useSacola from "components/loja/useSacola.js";
+import AvisoDoApp from "components/loja/AvisoDoApp.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
@@ -61,7 +62,10 @@ export const MIDIAS_DO_PALCO = [
 
 // 1ª dobra da variante B: entrega o produto, a personalização ao vivo, o preço
 // e o botão de compra direta logo na abertura.
-function HeroPresente() {
+function HeroPresente({
+  destinoCondicoes = "#aba-nome-da-crianca",
+  aoAbrirCondicoes = null,
+}) {
   const router = useRouter();
   const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
   const { nome, artigo, mudarNome, escolherArtigo } = useNomeDaCrianca();
@@ -109,9 +113,8 @@ function HeroPresente() {
           </h1>
           <p className={estilos.heroLead}>
             Tabuleiro em MDF de 76 × 76 cm para os carrinhos e bonecos que ela
-            já tem em casa, com aplicativo de Realidade Aumentada em 3D
-            (disponível para Android na Play Store; versão para Apple em breve)
-            que funciona sem internet.
+            já tem em casa, com aplicativo de Realidade Aumentada em 3D que
+            funciona sem internet.
           </p>
         </div>
 
@@ -200,6 +203,17 @@ function HeroPresente() {
                 aoMudar={mudarNome}
                 aoEscolherArtigo={escolherArtigo}
               />
+              {destinoCondicoes && (
+                <div className={estilos.condicoesAtalho}>
+                  <a
+                    className={landing.botaoCondicoes}
+                    href={destinoCondicoes}
+                    onClick={() => aoAbrirCondicoes?.()}
+                  >
+                    Veja as condições
+                  </a>
+                </div>
+              )}
             </div>
 
             <div className={estilos.precoCaixa}>
@@ -227,10 +241,11 @@ function HeroPresente() {
             </button>
 
             <ul className={`${estilos.garantiasLinha} ${landing.dado}`}>
-              <li>Frete grátis para todo o Brasil</li>
               <li>Produção e despacho em até 2 dias úteis após o pagamento</li>
               <li>7 dias para devolver</li>
             </ul>
+
+            <AvisoDoApp variante="amarelo" compacto comTabuleiro={false} />
           </div>
         </div>
       </div>

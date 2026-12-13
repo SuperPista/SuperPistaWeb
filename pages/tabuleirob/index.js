@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { archivo } from "components/midia/fontes.js";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/landingPresente/presente.module.css";
 import Faixa from "components/landing/Faixa.js";
+import DetalhesRetrateis from "components/landing/DetalhesRetrateis.js";
 import Perguntas from "components/landing/Perguntas.js";
 import CabecalhoPresente from "components/landingPresente/CabecalhoPresente.js";
 import HeroPresente from "components/landingPresente/HeroPresente.js";
@@ -15,11 +17,20 @@ import Seo from "components/loja/Seo.js";
 // Variante B da landing page para teste A/B (/tabuleirob).
 // Mantida fora da indexação orgânica para não competir com /tabuleiro.
 function LandingTabuleiroB() {
+  const [abaSolicitada, setAbaSolicitada] = useState(null);
+
+  function abrirCondicoesDoNome() {
+    setAbaSolicitada((atual) => ({
+      id: "nome-da-crianca",
+      versao: (atual?.versao || 0) + 1,
+    }));
+  }
+
   return (
     <>
       <Seo
         titulo="Super Pista | Presente Personalizado com Mini Cidade em 3D"
-        descricao="Dê uma cidade inteira com o nome da criança impresso em MDF e Realidade Aumentada 3D no celular (app para Android; Apple em breve). Frete grátis para todo o Brasil."
+        descricao="Dê uma cidade inteira com o nome da criança impresso em MDF e Realidade Aumentada 3D no celular."
         caminho="/tabuleirob"
         indexar={false}
       />
@@ -29,12 +40,14 @@ function LandingTabuleiroB() {
       >
         <CabecalhoPresente />
         <main>
-          <HeroPresente />
+          <HeroPresente aoAbrirCondicoes={abrirCondicoesDoNome} />
           <PilaresPresente />
           <DoisJeitos />
           <Faixa />
           <ProvasESacola />
           <HistoriaCompacta />
+          <Faixa />
+          <DetalhesRetrateis abaSolicitada={abaSolicitada} />
           <Faixa />
           <Perguntas comSeta={false} />
           <Faixa chegada />

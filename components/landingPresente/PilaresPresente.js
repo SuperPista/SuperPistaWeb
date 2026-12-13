@@ -15,12 +15,12 @@ const PILARES = [
   {
     destaque: "App 3D offline",
     texto:
-      "Disponível para Android (Apple em breve). Código enviado por e-mail e no pedido para até 2 aparelhos permanentes.",
+      "Código enviado por e-mail e no pedido para ativar em até 2 aparelhos compatíveis permanentes.",
   },
   {
-    destaque: "Frete grátis",
+    destaque: "Entrega nacional",
     texto:
-      "Entrega para todo o Brasil, preparação e despacho em até 2 dias úteis após confirmação do pagamento e 7 dias corridos para devolver.",
+      "Envio para todo o Brasil, preparação e despacho em até 2 dias úteis após confirmação do pagamento e 7 dias corridos para devolver.",
   },
 ];
 

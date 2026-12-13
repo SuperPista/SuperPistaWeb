@@ -9,6 +9,7 @@ import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import { LINK_SACOLA } from "components/loja/links.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import Galeria from "components/loja/Galeria.js";
 
 function FechamentoPresente() {
   const router = useRouter();
@@ -27,6 +28,9 @@ function FechamentoPresente() {
       <div className={landing.container}>
         <div className={estilos.fechamento}>
           <div className={estilos.fechamentoPrevia}>
+            <div className={estilos.fechamentoGaleria}>
+              <Galeria produto={tabuleiro} escuro />
+            </div>
             <div className={estilos.fechamentoMedalhao}>
               <Medalhao nome={nome} artigo={artigo} />
             </div>
@@ -42,7 +46,7 @@ function FechamentoPresente() {
             <h2 className={landing.h2}>
               {peca
                 ? `Pronto para encomendar o presente ${peca}`
-                : "Encomende agora com frete grátis"}
+                : "Encomende agora o seu Super Pista"}
             </h2>
 
             <ul className={estilos.resumoPedido}>
@@ -58,11 +62,11 @@ function FechamentoPresente() {
               </li>
               <li>
                 <span>Aplicativo 3D offline</span>
-                <strong>Até 2 aparelhos Android (Apple em breve)</strong>
+                <strong>Até 2 aparelhos permanentes</strong>
               </li>
               <li>
-                <span>Entrega</span>
-                <strong>Frete grátis para todo o Brasil</strong>
+                <span>Envio</span>
+                <strong>Para todo o Brasil</strong>
               </li>
             </ul>
 

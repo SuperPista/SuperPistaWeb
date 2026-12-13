@@ -106,11 +106,10 @@ function ProvasESacola() {
 
             <p className={`${estilos.notaSacola} ${landing.dado}`}>
               Celular, tablet e brinquedos das fotos são ilustrativos e não
-              acompanham o produto. O aplicativo está disponível no momento
-              apenas para Android na Google Play Store (versão para Apple em
-              breve). O código de ativação do app vai por e-mail assim que o
-              pagamento é confirmado e também fica no seu pedido e em Minha
-              conta.
+              acompanham o produto. Confira as plataformas compatíveis do
+              aplicativo na descrição do produto ou na aba Aplicativo 3D. O
+              código de ativação do app vai por e-mail assim que o pagamento é
+              confirmado e também fica no seu pedido e em Minha conta.
             </p>
           </div>
         </div>
