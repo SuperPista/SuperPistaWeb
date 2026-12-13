@@ -56,12 +56,22 @@ function artigoDaEntrada(entrada) {
   );
 }
 
+function mensagemNoCarrinho({ quantidade, produto, peca }) {
+  if (!produto.aceitaNome) {
+    return `${quantidade} × ${produto.nome}.`;
+  }
+
+  return peca
+    ? `${quantidade} × ${produto.nome}, com o nome ${peca}.`
+    : `${quantidade} × ${produto.nome}, sem nome na peça.`;
+}
+
 // A coluna da compra na página do produto: nome, preço, o aplicativo quando o
 // produto vem com ele, o nome da criança quando o produto aceita (inclusive
 // com múltiplos nomes para várias unidades ou combos), a quantidade e o botão.
 // O que ainda não está à venda fica sem compra: nos kits já exibe preço e
 // condições previstas da descrição, junto do aviso de breve lançamento.
-function Compra({ produto, compacto = false }) {
+function Compra({ produto, compacto = false, destinoCondicoes = null }) {
   const { nome, artigo, mudarNome, escolherArtigo } = useNomeDaCrianca();
   const adicionar = useSacola((estado) => estado.adicionar);
   const [quantidade, setQuantidade] = useState(1);
@@ -167,7 +177,7 @@ function Compra({ produto, compacto = false }) {
             nomes,
             produto,
             combinacao: combinacaoAtiva?.id ?? null,
-          }) || "sem nome"
+          }) || "sem nome na peça"
         );
       });
 
@@ -198,7 +208,7 @@ function Compra({ produto, compacto = false }) {
 
         return (
           nomeNaPeca({ nome: entrada.nome, artigo: artigoUnidade }) ||
-          "sem nome"
+          "sem nome na peça"
         );
       });
 
@@ -218,11 +228,7 @@ function Compra({ produto, compacto = false }) {
     const peca = nomeNaPeca(linha);
 
     adicionar(linha);
-    setColocado(
-      peca
-        ? `${quantidade} × ${produto.nome}, com o nome ${peca}.`
-        : `${quantidade} × ${produto.nome}.`,
-    );
+    setColocado(mensagemNoCarrinho({ quantidade, produto, peca }));
     setQuantidade(1);
   }
 
@@ -392,6 +398,14 @@ function Compra({ produto, compacto = false }) {
             </div>
           )}
 
+          {destinoCondicoes && (
+            <div className={estilos.condicoesAtalho}>
+              <a className={estilos.botaoCondicoes} href={destinoCondicoes}>
+                Veja as condições
+              </a>
+            </div>
+          )}
+
           <label className={estilos.nomeOpcao}>
             <input
               type="checkbox"
@@ -506,5 +520,10 @@ function EmBreve({ produto }) {
   );
 }
 
-export { criarUnidade, sincronizarUnidades, artigoDaEntrada };
+export {
+  criarUnidade,
+  sincronizarUnidades,
+  artigoDaEntrada,
+  mensagemNoCarrinho,
+};
 export default Compra;

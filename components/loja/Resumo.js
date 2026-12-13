@@ -2,6 +2,7 @@ import { useId } from "react";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/loja/loja.module.css";
 import { formatarReais } from "components/loja/dinheiro.js";
+import { produtoPorSlug } from "components/loja/catalogo.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 
 // A placa amarela com as contas da compra, ao lado da sacola, do checkout e
@@ -24,6 +25,9 @@ function Resumo({ titulo = "Resumo", contas, comItens = false, children }) {
         <ul className={estilos.resumoItens}>
           {contas.itens.map((item) => {
             const peca = nomeNaPeca(item);
+            const aceitaNome =
+              item.produto?.aceitaNome ??
+              Boolean(produtoPorSlug(item.slug)?.aceitaNome);
 
             return (
               <li className={estilos.resumoItem} key={item.chave}>
@@ -31,9 +35,9 @@ function Resumo({ titulo = "Resumo", contas, comItens = false, children }) {
                   <strong>{item.quantidade} ×</strong> {item.produto.nome}
                 </span>
                 <span>{formatarReais(item.valor)}</span>
-                {peca && (
+                {(peca || aceitaNome) && (
                   <span className={`${estilos.resumoItemPeca} ${landing.dado}`}>
-                    Nome na peça: {peca}
+                    Nome na peça: {peca || "Sem nome na peça"}
                   </span>
                 )}
               </li>

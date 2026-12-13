@@ -46,6 +46,11 @@ function PaginaDoProduto({ produto }) {
   const temKit = temDetalhesDoKit(produto.slug);
   const mostrarFichaTabuleiro =
     temDetalhes || (produto.comAplicativo && temKit);
+  const destinoCondicoes = temDetalhes
+    ? "#personalizacao"
+    : temKit && produto.comAplicativo
+      ? "#detalhes-tabuleiros"
+      : null;
   const outros = todosOsProdutos().filter(
     (outro) => outro.slug !== produto.slug,
   );
@@ -119,7 +124,12 @@ function PaginaDoProduto({ produto }) {
                 <p className={estilos.compraResumo}>{produto.resumo}</p>
               )}
               <section id="comprar" aria-label="Personalizar e comprar">
-                <Compra produto={produto} compacto key={produto.slug} />
+                <Compra
+                  produto={produto}
+                  compacto
+                  destinoCondicoes={destinoCondicoes}
+                  key={produto.slug}
+                />
               </section>
             </div>
           </div>

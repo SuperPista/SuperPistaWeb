@@ -83,16 +83,10 @@ function Sacola() {
                             <p
                               className={`${estilos.linhaPeca} ${landing.dado}`}
                             >
-                              {peca ? (
-                                <>
-                                  Nome na peça
-                                  <span className={estilos.etiqueta}>
-                                    {peca}
-                                  </span>
-                                </>
-                              ) : (
-                                "Sem nome na peça"
-                              )}
+                              Nome na peça
+                              <span className={estilos.etiqueta}>
+                                {peca || "Sem nome na peça"}
+                              </span>
                             </p>
                           )}
                           <div className={estilos.linhaAcoes}>
