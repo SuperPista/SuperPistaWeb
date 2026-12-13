@@ -8,7 +8,7 @@ import { LINK_ENTREGA, LINK_MANUAL } from "components/loja/links.js";
 const condicoesDoNome = [
   "Não haverá custos para adicionar o nome ou apelido da criança.",
   "Pode vir ou não com o nome da criança (é opcional). Descreva o nome ou apelido da criança no ato do pedido.",
-  "É indicado até 10 letras (de A à Z).",
+  "É indicado até 10 letras (de A a Z, com ou sem acento).",
   "O nome fica somente sobre uma das 4 partes do produto.",
   "Não é permitido colocar mais que um nome ou caracteres especiais ou números ou símbolos ou desenhos.",
   "As letras contêm cores sortidas aleatórias, não é possível escolher as cores das letras.",

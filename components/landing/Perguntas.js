@@ -30,7 +30,7 @@ export const PERGUNTAS = [
   {
     pergunta: "Posso escolher as cores das letras?",
     resposta:
-      "Não. As letras saem com cores sortidas, têm cerca de 3 cm de altura e podem vir alinhadas ou espalhadas para ocupar o espaço da peça. Cabe um nome só, com até 10 letras, sem números, símbolos ou desenhos.",
+      "Não. As letras saem com cores sortidas, têm cerca de 3 cm de altura e podem vir alinhadas ou espalhadas para ocupar o espaço da peça. Cabe um nome só, com até 10 letras (com ou sem acento), sem números, símbolos ou desenhos.",
   },
   {
     pergunta: "O nome vem impresso ou em adesivo?",

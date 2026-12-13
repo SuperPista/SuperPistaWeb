@@ -1,7 +1,8 @@
-// Palpite de "da" ou "do" antes do nome da criança. O campo só aceita letras de
-// A a Z, sem acento, então o palpite vem de como o nome termina, do jeito que
-// se faz de ouvido em português: nome terminado em A é de menina e o resto é
-// de menino. As listas abaixo guardam o que foge dessa regra.
+// Palpite de "da" ou "do" antes do nome da criança. O campo aceita letras de
+// A a Z com ou sem acento, então normalizamos os diacríticos antes de comparar
+// como o nome termina, do jeito que se faz de ouvido em português: nome
+// terminado em A é de menina e o resto é de menino. As listas abaixo guardam
+// o que foge dessa regra.
 
 function lista(nomes) {
   return new Set(nomes.trim().split(/\s+/));
@@ -47,8 +48,12 @@ function terminaCom(nome, finais) {
   return [...finais].some((final) => nome.endsWith(final));
 }
 
+function semAcento(texto) {
+  return texto.normalize("NFD").replace(/\p{Diacritic}/gu, "");
+}
+
 export function artigoDoNome(nome) {
-  const minusculo = nome.trim().toLowerCase();
+  const minusculo = semAcento(nome.trim()).toLowerCase();
 
   if (FEMININOS.has(minusculo)) {
     return "da";

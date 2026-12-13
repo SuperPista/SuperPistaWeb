@@ -83,6 +83,30 @@ describe("models/order.js", () => {
       });
     });
 
+    test("accepts child name with Portuguese accents and normalizes NFD to NFC", () => {
+      const prepared = order.prepare(
+        validInput({
+          items: [
+            {
+              slug: SLUG_DO_TABULEIRO,
+              quantity: 1,
+              child_name: "Joa\u0303o",
+              article: "do",
+            },
+            {
+              slug: SLUG_DO_TABULEIRO,
+              quantity: 1,
+              child_name: "Júlia",
+              article: "da",
+            },
+          ],
+        }),
+      );
+
+      expect(prepared.items[0].child_name).toBe("João");
+      expect(prepared.items[1].child_name).toBe("Júlia");
+    });
+
     test("ignores any price sent by the browser", () => {
       const input = validInput();
       input.items[0].unit_price = 1;
@@ -163,13 +187,13 @@ describe("models/order.js", () => {
         { items: [{ slug: SLUG_DO_TABULEIRO, quantity: "2" }] },
       ],
       [
-        "child name with accent",
+        "child name with symbol",
         {
           items: [
             {
               slug: SLUG_DO_TABULEIRO,
               quantity: 1,
-              child_name: "João",
+              child_name: "João!",
               article: "do",
             },
           ],

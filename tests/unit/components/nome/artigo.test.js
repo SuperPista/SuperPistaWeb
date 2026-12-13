@@ -77,9 +77,17 @@ describe("components/nome/artigo.js", () => {
       expect(artigoDoNome(nome)).toBe("do");
     });
 
-    test("ignores letter case", () => {
+    test("ignores letter case and accents", () => {
       expect(artigoDoNome("ALICE")).toBe("da");
       expect(artigoDoNome("rafinha")).toBe("do");
+      expect(artigoDoNome("João")).toBe("do");
+      expect(artigoDoNome("Kauã")).toBe("do");
+      expect(artigoDoNome("Renê")).toBe("do");
+      expect(artigoDoNome("Inês")).toBe("da");
+      expect(artigoDoNome("Vitória")).toBe("da");
+      expect(artigoDoNome("Maitê")).toBe("da");
+      expect(artigoDoNome("Helô")).toBe("da");
+      expect(artigoDoNome("Conceição")).toBe("da");
     });
   });
 });

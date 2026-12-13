@@ -29,7 +29,8 @@ function NomeDaCrianca({ previa = true }) {
           <h2 className={landing.h2}>Com o nome de quem vai brincar</h2>
           <p className={landing.corpoEscuro}>
             O nome ou apelido da criança sai numa das quatro peças, com letras
-            coloridas e sem custo a mais. Cabem até 10 letras, de A a Z.
+            coloridas e sem custo a mais. Cabem até 10 letras, de A a Z (com ou
+            sem acento).
           </p>
           <p className={landing.corpoEscuro}>
             Se preferir, o tabuleiro vem só com a marca Super Pista.

@@ -27,6 +27,10 @@ export const CORES_DAS_LETRAS = [
   "#e91e8c",
 ];
 
+function letraBase(letra) {
+  return letra.normalize("NFD").replace(/\p{Diacritic}/gu, "");
+}
+
 // Quanto cada letra sobe ou desce em relação à linha do nome, de -1 a 1.
 // O sentido alterna a cada letra, então nunca saem duas seguidas do mesmo lado,
 // e a intensidade vem da própria letra, então o desenho é sempre o mesmo no
@@ -50,7 +54,8 @@ function Medalhao({ nome, artigo }) {
   // as letras, mais o espaço entre elas e o contorno branco das pontas
   const largura =
     letras.reduce(
-      (soma, letra) => soma + (LARGURA_DA_LETRA[letra] ?? LARGURA_PADRAO),
+      (soma, letra) =>
+        soma + (LARGURA_DA_LETRA[letraBase(letra)] ?? LARGURA_PADRAO),
       0,
     ) +
     letras.length * 0.2 +

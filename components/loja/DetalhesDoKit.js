@@ -234,9 +234,10 @@ function DetalhesDoKit({ produto }) {
               <div className={estilos.instrucao}>
                 <h4>Nome da criança gratuito</h4>
                 <p>
-                  Opcional e sem custo extra: até 10 letras (de A a Z, sem
-                  acentos ou símbolos), com cerca de 3 cm em cores sortidas na
-                  peça 4. Sem nome, vai com a marca Super Pista.
+                  Opcional e sem custo extra: até 10 letras (de A a Z, com ou
+                  sem acento, sem números ou símbolos), com cerca de 3 cm em
+                  cores sortidas na peça 4. Sem nome, vai com a marca Super
+                  Pista.
                 </p>
               </div>
               <div className={estilos.instrucao}>

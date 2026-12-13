@@ -45,7 +45,7 @@ function newCode() {
 }
 
 function text(value) {
-  return typeof value === "string" ? value.trim() : "";
+  return typeof value === "string" ? value.trim().normalize("NFC") : "";
 }
 
 function digits(value) {
