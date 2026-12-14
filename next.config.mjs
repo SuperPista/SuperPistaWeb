@@ -31,6 +31,20 @@ const nextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/vendas",
+        destination: "/conta",
+        permanent: false,
+      },
+      {
+        source: "/admin",
+        destination: "/conta",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

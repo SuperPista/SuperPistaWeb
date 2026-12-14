@@ -18,6 +18,7 @@ Disallow: /login
 Disallow: /cadastro
 Disallow: /recuperar-senha
 Disallow: /vendas
+Disallow: /admin
 Disallow: /status
 
 Sitemap: https://superpista.com/sitemap.xml

@@ -1,6 +1,8 @@
 import {
   FILTROS_DE_VENDA,
+  acaoManualDaVenda,
   filtrarVendas,
+  mensagemDaSincronizacao,
   pedidosPagos,
   resumirVendas,
   vendaDaApi,
@@ -133,6 +135,55 @@ describe("components/vendas/vendas.js", () => {
         ["cancelled", "expired", "paid", "pending", "refunded"].sort(),
       );
     });
+
+    test("filters by search term across order code, customer and activation code", () => {
+      const lista = [
+        vendaDaApi(
+          pedidoDaLista({
+            id: "1",
+            code: "SP-AAAA11",
+            customer_name: "Marina Albuquerque",
+            customer_email: "marina@example.com",
+            customer_tax_id: "52998224725",
+            activation_codes: [{ code: "ABCD-1234" }],
+          }),
+        ),
+        vendaDaApi(
+          pedidoDaLista({
+            id: "2",
+            code: "SP-BBBB22",
+            status: "pending",
+            customer_name: "Carlos Silva",
+            customer_email: "carlos@example.com",
+            customer_phone: "11912345678",
+            customer_tax_id: "12345678909",
+            activation_codes: [{ code: "WXYZ-9876" }],
+          }),
+        ),
+      ];
+
+      expect(filtrarVendas(lista, null, "bbbb22")).toHaveLength(1);
+      expect(filtrarVendas(lista, null, "marina")).toHaveLength(1);
+      expect(filtrarVendas(lista, null, "carlos@example.com")).toHaveLength(1);
+      expect(filtrarVendas(lista, null, "12345678909")).toHaveLength(1);
+      expect(filtrarVendas(lista, null, "98765-4321")).toHaveLength(1);
+      expect(filtrarVendas(lista, null, "wxyz-9876")).toHaveLength(1);
+      expect(filtrarVendas(lista, ["paid"], "carlos")).toHaveLength(0);
+    });
+  });
+
+  describe(".acaoManualDaVenda()", () => {
+    test("returns cancel for pending, refund for paid and null for closed orders", () => {
+      expect(acaoManualDaVenda({ situacao: "pending" })).toMatchObject({
+        proximaSituacao: "cancelled",
+      });
+      expect(acaoManualDaVenda({ situacao: "paid" })).toMatchObject({
+        proximaSituacao: "refunded",
+      });
+      expect(acaoManualDaVenda({ situacao: "cancelled" })).toBeNull();
+      expect(acaoManualDaVenda({ situacao: "expired" })).toBeNull();
+      expect(acaoManualDaVenda({ situacao: "refunded" })).toBeNull();
+    });
   });
 
   describe(".pedidosPagos()", () => {
@@ -142,6 +193,27 @@ describe("components/vendas/vendas.js", () => {
       [2, "2 pedidos pagos"],
     ])("with %i", (quantidade, esperado) => {
       expect(pedidosPagos(quantidade)).toBe(esperado);
+    });
+  });
+
+  describe(".mensagemDaSincronizacao()", () => {
+    test("formats summary messages for empty, updated, unchanged and failed syncs", () => {
+      expect(
+        mensagemDaSincronizacao({ checked: 0, updated: 0, failed: 0 }),
+      ).toBe(
+        "Lista atualizada. Nenhum pedido aguardando pagamento para conferir.",
+      );
+      expect(
+        mensagemDaSincronizacao({ checked: 3, updated: 0, failed: 0 }),
+      ).toBe("Lista atualizada: 3 pedidos pendentes conferidos.");
+      expect(
+        mensagemDaSincronizacao({ checked: 1, updated: 1, failed: 0 }),
+      ).toBe("Lista atualizada: 1 pedido pendente conferido; 1 atualizado.");
+      expect(
+        mensagemDaSincronizacao({ checked: 4, updated: 2, failed: 1 }),
+      ).toBe(
+        "Lista atualizada: 4 pedidos pendentes conferidos; 2 atualizados; 1 não pôde ser conferido.",
+      );
     });
   });
 });

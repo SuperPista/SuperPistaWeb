@@ -127,7 +127,7 @@ Todo pull request dispara dois workflows no GitHub Actions:
 | `/aplicativo`  | Como ativar o aplicativo, para quem já comprou           |
 | `/duvidas`     | As perguntas de antes da compra                          |
 | `/tabuleiro`   | Landing do tabuleiro, que termina pondo ele na sacola    |
-| `/vendas`      | Os pedidos, para quem cuida da loja (veja "Vendas")      |
+| `/conta`       | Área logada; para administradores, abre direto o painel  |
 
 O catálogo está em `components/loja/catalogo.js`: quatro tabuleiros, cada um com uma
 cidade diferente, e dois kits, todos na mesma prateleira. Ainda não há API de produtos, e o
@@ -193,23 +193,37 @@ O webhook é cadastrado no painel da AbacatePay com a URL
 `checkout.refunded`, e um secret, que vai também em `ABACATEPAY_WEBHOOK_SECRET`. A
 AbacatePay só aceita URL HTTPS pública.
 
-### Vendas
+### Painel admin (`/conta`)
 
-A página `/vendas` lista os pedidos, do mais novo para o mais antigo, com quem comprou
-(e-mail, celular e CPF, para a nota), o endereço de entrega e o nome que sai em cada peça.
-Os botões de cima separam pagos, os que falta pagar e os encerrados, e o topo soma o que
-foi pago; pedido de teste aparece marcado e fica fora da soma.
+Quando uma conta com permissão administrativa entra em `/conta` (após o login ou pelo
+cabeçalho), o layout já abre diretamente no painel administrativo, com a aba **Pedidos**
+ativa e uma aba **Minha conta** para trocar senha ou gerenciar dados da própria conta. Os
+atalhos antigos `/vendas` e `/admin` redirecionam para `/conta`. A lista traz os pedidos
+do mais novo para o mais antigo, com quem comprou (e-mail, celular e CPF, para a nota),
+o endereço de entrega, o nome que sai em cada peça e busca por pedido/cliente. Os botões
+de filtro separam pagos, os que falta pagar e os encerrados, e o topo soma o que foi pago;
+pedido de teste aparece marcado e fica fora da soma.
 
-O site não tem conta de administrador. Quem cuida da loja cria uma conta normal, ativa
-pelo e-mail e ganha a feature `read:order:all` pelo script, uma conta de cada vez:
+O site não tem conta de administrador fixa. Quem cuida da loja cria uma conta normal, ativa
+pelo e-mail e recebe as permissões pelo script, uma conta de cada vez:
 
 ```bash
-npm run orders:grant-access:dev -- voce@exemplo.com   # banco local
-npm run orders:grant-access -- voce@exemplo.com       # com as variáveis POSTGRES_* do deploy
+npm run admin:grant-access:dev -- voce@exemplo.com   # banco local (leitura + controle)
+npm run admin:grant-access -- voce@exemplo.com       # deploy (leitura + controle)
+npm run orders:grant-access:dev -- voce@exemplo.com  # somente leitura dos pedidos
 ```
 
-Depois disso, a Minha conta mostra o botão "Ver as vendas". A lista vem inteira, sem
-paginação.
+Com `update:order:all`, o painel libera ainda o cancelamento manual de pedidos pendentes,
+a marcação manual de reembolso em pedidos pagos (bloqueando o código de ativação no
+servidor) e a ressincronização sob demanda com a AbacatePay — todas as ações ficam
+registradas em `audit_logs`.
+
+Em desenvolvimento local (`npm run dev`), o script sobe automaticamente uma conta
+administradora de dev (`admin@superpista.dev` / `admin1234`, controlada por
+`DEV_AUTO_ADMIN=true` apenas no comando `dev`) e já inicia a sessão ao abrir o site.
+Se clicar em **Sair**, a sessão permanece deslogada até entrar novamente ou reiniciar o
+navegador. Isso não é ativado em produção, preview nem nos testes. A lista vem inteira,
+sem paginação.
 
 ### Não verificado
 

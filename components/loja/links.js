@@ -1,6 +1,5 @@
-// Endereços da loja, usados no cabeçalho, na vitrine e nas telas da compra,
-// das páginas de apoio (aplicativo, dúvidas e manual do tabuleiro) e da
-// lista de vendas, que só abre para quem cuida da loja.
+// Endereços da loja, usados no cabeçalho, na vitrine e nas telas da compra e
+// das páginas de apoio (aplicativo, dúvidas e manual do tabuleiro).
 export const DOMINIO = "https://superpista.com";
 
 export const LINK_LOJA = "/loja";
@@ -10,7 +9,6 @@ export const LINK_MANUAL = "/manual";
 export const LINK_ENTREGA = "/entrega";
 export const LINK_SACOLA = "/sacola";
 export const LINK_FECHAR_PEDIDO = "/checkout";
-export const LINK_VENDAS = "/vendas";
 
 export const LINK_INSTAGRAM =
   "https://www.instagram.com/superpista.brinquedos/";

@@ -20,10 +20,80 @@ export const FILTROS_DE_VENDA = [
   { rotulo: "Encerrados", situacoes: ["expired", "cancelled", "refunded"] },
 ];
 
-export function filtrarVendas(vendas, situacoes) {
-  return situacoes
-    ? vendas.filter((venda) => situacoes.includes(venda.situacao))
-    : vendas;
+function correspondeABusca(venda, termo) {
+  const texto = typeof termo === "string" ? termo.trim().toLowerCase() : "";
+
+  if (!texto) {
+    return true;
+  }
+
+  const digitos = texto.replace(/\D/g, "");
+  const campos = [
+    venda.codigo,
+    venda.comprador?.nome,
+    venda.comprador?.email,
+    venda.comprador?.cpf,
+    venda.cobranca,
+    ...(venda.codigosAtivacao || []).map((item) => item.code),
+  ];
+
+  if (
+    campos.some(
+      (valor) =>
+        typeof valor === "string" && valor.toLowerCase().includes(texto),
+    )
+  ) {
+    return true;
+  }
+
+  if (!/[a-z]/i.test(texto) && digitos.length >= 3) {
+    const cpfLimpo = String(venda.comprador?.cpf || "").replace(/\D/g, "");
+    const celularLimpo = String(venda.comprador?.celular || "").replace(
+      /\D/g,
+      "",
+    );
+
+    return cpfLimpo.includes(digitos) || celularLimpo.includes(digitos);
+  }
+
+  return false;
+}
+
+export function filtrarVendas(vendas, situacoes, termo = "") {
+  return vendas.filter(
+    (venda) =>
+      (!situacoes || situacoes.includes(venda.situacao)) &&
+      correspondeABusca(venda, termo),
+  );
+}
+
+// Ação manual disponível no painel administrativo para a situação atual do pedido.
+export function acaoManualDaVenda(venda) {
+  if (venda?.situacao === "pending") {
+    return {
+      proximaSituacao: "cancelled",
+      rotuloBotao: "Cancelar pedido",
+      tituloConfirmacao: "Cancelar este pedido?",
+      avisoConfirmacao:
+        "O pedido deixa de aceitar pagamento e o código de ativação não será liberado para o cliente.",
+      rotuloConfirmar: "Confirmar cancelamento",
+      rotuloEmAndamento: "Cancelando...",
+    };
+  }
+
+  if (venda?.situacao === "paid") {
+    return {
+      proximaSituacao: "refunded",
+      rotuloBotao: "Marcar como reembolsado",
+      tituloConfirmacao: "Marcar pedido como reembolsado?",
+      avisoConfirmacao:
+        "O código de ativação é bloqueado na hora no servidor. Se ainda não estornou o pagamento, faça o estorno também no painel da AbacatePay.",
+      rotuloConfirmar: "Confirmar reembolso",
+      rotuloEmAndamento: "Reembolsando...",
+    };
+  }
+
+  return null;
 }
 
 // Uma venda de GET /api/v1/orders: o mesmo pedido da página do pedido, com o
@@ -57,4 +127,30 @@ export function resumirVendas(vendas) {
 
 export function pedidosPagos(quantidade) {
   return quantidade === 1 ? "1 pedido pago" : `${quantidade} pedidos pagos`;
+}
+
+export function mensagemDaSincronizacao(summary) {
+  const checked = summary?.checked ?? 0;
+  const updated = summary?.updated ?? 0;
+  const failed = summary?.failed ?? 0;
+
+  if (checked === 0) {
+    return "Lista atualizada. Nenhum pedido aguardando pagamento para conferir.";
+  }
+
+  const partes = [
+    `Lista atualizada: ${checked} ${checked === 1 ? "pedido pendente conferido" : "pedidos pendentes conferidos"}`,
+  ];
+
+  if (updated > 0) {
+    partes.push(`${updated} ${updated === 1 ? "atualizado" : "atualizados"}`);
+  }
+
+  if (failed > 0) {
+    partes.push(
+      `${failed} ${failed === 1 ? "não pôde ser conferido" : "não puderam ser conferidos"}`,
+    );
+  }
+
+  return `${partes.join("; ")}.`;
 }

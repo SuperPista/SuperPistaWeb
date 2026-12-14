@@ -374,6 +374,73 @@
   opacity: 0.6;
 }
 
+.adminTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.adminBusca {
+  display: grid;
+  gap: 8px;
+  max-width: 480px;
+  margin-top: 22px;
+}
+
+.adminContaPlaca {
+  max-width: 640px;
+  margin-top: 26px;
+}
+
+.adminAbasLinha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.adminAbasLinha .filtros {
+  margin-top: 0;
+}
+
+.botaoAtualizar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 11px;
+}
+
+.botaoAtualizar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.iconeGirando {
+  animation: girar 750ms linear infinite;
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconeGirando {
+    animation: none;
+  }
+}
+
+.adminFeedback {
+  margin-top: 18px;
+}
+
 /* ---------- página do produto ---------- */
 
 .produtoTopo {

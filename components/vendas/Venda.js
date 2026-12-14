@@ -1,13 +1,19 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
 import { tabuleirosDoCodigo } from "components/loja/tabuleirosDoCodigo.js";
 
 import landing from "components/landing/landing.module.css";
 import conta from "components/conta/conta.module.css";
 import estilos from "components/loja/loja.module.css";
+import Aviso from "components/conta/Aviso.js";
 import Resumo from "components/loja/Resumo.js";
+import { pedir } from "components/conta/pedir.js";
 import { linkDoPedido } from "components/loja/links.js";
-import { SITUACAO_DA_VENDA } from "components/vendas/vendas.js";
+import {
+  SITUACAO_DA_VENDA,
+  acaoManualDaVenda,
+  vendaDaApi,
+} from "components/vendas/vendas.js";
 
 const DATA_E_HORA = new Intl.DateTimeFormat("pt-BR", {
   day: "numeric",
@@ -21,12 +27,85 @@ function quando(data) {
   return DATA_E_HORA.format(new Date(data));
 }
 
-// Um pedido na lista de vendas, com as mesmas peças da página do pedido: de
-// um lado quem comprou e para onde vai, do outro o que foi pedido, com o nome
-// que sai em cada peça.
-function Venda({ venda }) {
+// Um pedido na lista do painel administrativo, com as mesmas peças da página do
+// pedido: de um lado quem comprou e para onde vai, do outro o que foi pedido,
+// com o nome que sai em cada peça.
+function Venda({ venda, podeGerenciar = false, aoAtualizarVenda }) {
   const idTitulo = useId();
+  const idConfirmacao = useId();
+  const [confirmando, setConfirmando] = useState(false);
+  const [salvando, setSalvando] = useState(false);
+  const [sincronizando, setSincronizando] = useState(false);
+  const [erroAcao, setErroAcao] = useState(null);
+  const [mensagemSucesso, setMensagemSucesso] = useState(null);
   const { comprador, entrega } = venda;
+  const acaoManual = podeGerenciar ? acaoManualDaVenda(venda) : null;
+  const ocupado = salvando || sincronizando;
+
+  async function confirmarAlteracao() {
+    if (!acaoManual || ocupado) {
+      return;
+    }
+
+    setSalvando(true);
+    setErroAcao(null);
+    setMensagemSucesso(null);
+
+    const resposta = await pedir(
+      `/api/v1/orders/${encodeURIComponent(venda.id)}`,
+      {
+        metodo: "PATCH",
+        corpo: { status: acaoManual.proximaSituacao },
+      },
+    );
+
+    setSalvando(false);
+
+    if (!resposta.ok) {
+      setErroAcao(resposta.corpo);
+      return;
+    }
+
+    const atualizada = vendaDaApi(resposta.corpo);
+    setConfirmando(false);
+    aoAtualizarVenda?.(atualizada);
+    setMensagemSucesso(
+      atualizada.situacao === "refunded"
+        ? "Pedido marcado como reembolsado. O código de ativação foi bloqueado no servidor."
+        : "Pedido marcado como cancelado.",
+    );
+  }
+
+  async function ressincronizar() {
+    if (!podeGerenciar || ocupado) {
+      return;
+    }
+
+    setSincronizando(true);
+    setErroAcao(null);
+    setMensagemSucesso(null);
+
+    const resposta = await pedir(
+      `/api/v1/orders/${encodeURIComponent(venda.id)}/sync`,
+      { metodo: "POST" },
+    );
+
+    setSincronizando(false);
+
+    if (!resposta.ok) {
+      setErroAcao(resposta.corpo);
+      return;
+    }
+
+    const atualizada = vendaDaApi(resposta.corpo);
+    setConfirmando(false);
+    aoAtualizarVenda?.(atualizada);
+    setMensagemSucesso(
+      atualizada.situacao !== venda.situacao
+        ? `Situação atualizada pela AbacatePay para ${SITUACAO_DA_VENDA[atualizada.situacao]}.`
+        : `Situação conferida na AbacatePay: continua ${SITUACAO_DA_VENDA[atualizada.situacao]}.`,
+    );
+  }
 
   return (
     <article className={estilos.duasColunas} aria-labelledby={idTitulo}>
@@ -111,6 +190,80 @@ function Venda({ venda }) {
             Cobrança na AbacatePay: {venda.cobranca}
           </p>
         </div>
+
+        {podeGerenciar && (
+          <div className={estilos.pedidoBloco}>
+            <h3 className={conta.secaoTitulo}>Controle administrativo</h3>
+
+            <Aviso erro={erroAcao} />
+
+            {mensagemSucesso && (
+              <div className={conta.confirmacao} role="status">
+                <p>{mensagemSucesso}</p>
+              </div>
+            )}
+
+            <div className={conta.linhaBotoes}>
+              <button
+                className={conta.botaoTexto}
+                type="button"
+                disabled={ocupado}
+                onClick={ressincronizar}
+              >
+                {sincronizando
+                  ? "Ressincronizando..."
+                  : "Ressincronizar com AbacatePay"}
+              </button>
+
+              {acaoManual && !confirmando && (
+                <button
+                  className={conta.botaoTexto}
+                  type="button"
+                  disabled={ocupado}
+                  onClick={() => {
+                    setErroAcao(null);
+                    setMensagemSucesso(null);
+                    setConfirmando(true);
+                  }}
+                >
+                  {acaoManual.rotuloBotao}
+                </button>
+              )}
+            </div>
+
+            {acaoManual && confirmando && (
+              <div className={conta.exclusao} aria-labelledby={idConfirmacao}>
+                <h4 className={conta.secaoTitulo} id={idConfirmacao}>
+                  {acaoManual.tituloConfirmacao}
+                </h4>
+                <p>{acaoManual.avisoConfirmacao}</p>
+                <div className={conta.linhaBotoes}>
+                  <button
+                    className={`${landing.botao} ${landing.botaoCompacto} ${conta.perigo}`}
+                    type="button"
+                    disabled={ocupado}
+                    onClick={confirmarAlteracao}
+                  >
+                    {salvando
+                      ? acaoManual.rotuloEmAndamento
+                      : acaoManual.rotuloConfirmar}
+                  </button>
+                  <button
+                    className={conta.botaoTexto}
+                    type="button"
+                    disabled={ocupado}
+                    onClick={() => {
+                      setConfirmando(false);
+                      setErroAcao(null);
+                    }}
+                  >
+                    Voltar
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       <Resumo titulo="O que foi pedido" contas={venda} comItens />
