@@ -51,10 +51,12 @@ function Resumo({ titulo = "Resumo", contas, comItens = false, children }) {
           <dt>Subtotal</dt>
           <dd>{formatarReais(contas.subtotal)}</dd>
         </div>
-        <div className={estilos.contaLinha}>
-          <dt>Frete</dt>
-          <dd>{contas.frete === 0 ? "Grátis" : formatarReais(contas.frete)}</dd>
-        </div>
+        {contas.frete > 0 && (
+          <div className={estilos.contaLinha}>
+            <dt>Frete</dt>
+            <dd>{formatarReais(contas.frete)}</dd>
+          </div>
+        )}
         <div className={`${estilos.contaLinha} ${estilos.contaTotal}`}>
           <dt>Total</dt>
           <dd>{formatarReais(contas.total)}</dd>

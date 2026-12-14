@@ -17,7 +17,7 @@ export const KITS = "kits";
 // O tabuleiro vermelho é o que aparece na landing e nas fotos do site.
 export const SLUG_DO_TABULEIRO = "tabuleiro-vermelho";
 
-// O frete é grátis para todo o Brasil, então não há cálculo por CEP.
+// O frete é 0 enquanto não há cálculo por CEP.
 export const FRETE = 0;
 
 // O conteúdo segue a descrição oficial do produto.
@@ -579,7 +579,6 @@ function tabuleiro({
     garantias: [
       "Com o aplicativo de Realidade Aumentada (consulte os aparelhos compatíveis na descrição)",
       "Feito sob encomenda (até 2 dias úteis para produção e despacho após confirmação do pagamento)",
-      "Frete grátis para todo o Brasil",
       "Sete dias para devolver",
     ],
   };
@@ -623,12 +622,10 @@ function kit({
       ? [
           "Com o aplicativo de Realidade Aumentada (consulte os aparelhos compatíveis na descrição)",
           "Feito sob encomenda (até 2 dias úteis para produção e despacho após confirmação do pagamento)",
-          "Frete grátis para todo o Brasil",
           "Sete dias para devolver",
         ]
       : [
           "Pronta entrega (até 2 dias úteis para preparação e despacho após confirmação do pagamento)",
-          "Frete grátis para todo o Brasil",
           "Sete dias para devolver",
         ],
   };

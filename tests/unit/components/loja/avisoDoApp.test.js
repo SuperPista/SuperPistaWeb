@@ -212,6 +212,8 @@ describe("Aviso de compatibilidade do aplicativo (Android hoje, Apple em breve)"
     const html = renderToStaticMarkup(<Checkout />);
     expect(html).toContain(TITULO_AVISO_APP);
     expect(html).toContain("Ir para o pagamento");
+    expect(html.toLowerCase()).not.toContain("frete grátis");
+    expect(html).not.toContain("Grátis");
   });
 
   test("Pedido (pós-checkout) exibe o aviso tanto pendente quanto pago com código", () => {

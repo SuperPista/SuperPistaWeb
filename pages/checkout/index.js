@@ -259,13 +259,13 @@ function Checkout() {
                     Onde entregar
                   </h2>
                   <p className={estilos.blocoTexto}>
-                    O frete é grátis para todo o Brasil. O prazo interno de
-                    produção, separação, conferência e despacho é de até 2 dias
-                    úteis após a confirmação do pagamento (pedidos concluídos
-                    até as 12 horas do dia útil, no fuso horário de Brasília,
-                    contam esse dia como marco inicial; despachos a partir de
-                    São Paulo - SP). O prazo de transporte dos Correios ou da
-                    transportadora passa a contar após o despacho. Confira a{" "}
+                    O prazo interno de produção, separação, conferência e
+                    despacho é de até 2 dias úteis após a confirmação do
+                    pagamento (pedidos concluídos até as 12 horas do dia útil,
+                    no fuso horário de Brasília, contam esse dia como marco
+                    inicial; despachos a partir de São Paulo - SP). O prazo de
+                    transporte dos Correios ou da transportadora passa a contar
+                    após o despacho. Confira a{" "}
                     <Link className={estilos.linkForte} href={LINK_ENTREGA}>
                       Política de Entrega e Prazo de Envio
                     </Link>

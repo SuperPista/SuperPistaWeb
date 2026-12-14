@@ -38,6 +38,9 @@ describe("components/loja/catalogo.js", () => {
         expect(produto.resumo.length).toBeGreaterThan(0);
         expect(Number.isInteger(produto.preco)).toBe(true);
         expect(produto.preco).toBeGreaterThan(0);
+        expect(produto.garantias.join(" ").toLowerCase()).not.toContain(
+          "frete grátis",
+        );
         // os cartões, a sacola e a galeria contam com a primeira foto
         expect(produto.fotos.length).toBeGreaterThan(0);
         produto.fotos.forEach((foto) => {

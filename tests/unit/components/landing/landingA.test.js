@@ -8,6 +8,7 @@ import DetalhesRetrateis, {
   abasDoTabuleiro,
 } from "components/landing/DetalhesRetrateis.js";
 import ComoFunciona from "components/landing/ComoFunciona.js";
+import Vantagens from "components/home/Vantagens.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 
 jest.mock("next/router", () => ({
@@ -103,5 +104,11 @@ describe("Ajustes da Landing A (/tabuleiro) e orientações da conta", () => {
     expect(htmlComo).toContain(
       "loja de aplicativos indicada na aba Aplicativo 3D",
     );
+
+    const htmlVantagens = renderToStaticMarkup(<Vantagens />);
+    const htmlOferta = renderToStaticMarkup(<Oferta />);
+    expect(html.toLowerCase()).not.toContain("frete grátis");
+    expect(htmlVantagens.toLowerCase()).not.toContain("frete grátis");
+    expect(htmlOferta.toLowerCase()).not.toContain("frete grátis");
   });
 });
