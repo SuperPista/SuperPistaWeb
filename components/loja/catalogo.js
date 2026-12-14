@@ -7,10 +7,10 @@
 // brinquedos ou conjuntos avulsos de carrinhos e blocos). Na vitrine todos
 // aparecem juntos, na mesma prateleira.
 //
-// Só o tabuleiro vermelho está à venda. Os demais levam `emBreve: true`:
-// aparecem na vitrine com o selo "Em breve" e sem botão de compra, e o servidor
-// recusa pedido que vier com eles. Os novos kits e brinquedos ficam sem preço
-// (`preco: null`) até a definição de valores.
+// Os tabuleiros verde e azul levam `emBreve: true`: aparecem na vitrine com o
+// selo "Em breve" e sem botão de compra, e o servidor recusa pedido que vier
+// com eles. Os tabuleiros vermelho e amarelo, os combos e os conjuntos
+// avulsos estão à venda.
 export const TABULEIROS = "tabuleiros";
 export const KITS = "kits";
 
@@ -594,7 +594,7 @@ function kit({
   precoAntes = null,
   economia = null,
   fotos,
-  emBreve = true,
+  emBreve = false,
   aceitaNome = false,
   comAplicativo = false,
   tabuleiros = null,
@@ -649,7 +649,6 @@ const PRODUTOS = [
     resumo:
       "A cidade amarela do Super Pista tem piscina, posto de gasolina, petshop com veterinária, apartamentos, praça e prédios comerciais em quatro peças de MDF. Com o aplicativo de Realidade Aumentada, ela aparece de pé em 3D no celular.",
     fotos: FOTOS_DO_AMARELO,
-    emBreve: true,
   }),
   tabuleiro({
     cor: "Verde",
@@ -699,14 +698,6 @@ const PRODUTOS = [
         tabuleiros: ["Amarelo", "Amarelo"],
       },
     ],
-    avisoLancamento: {
-      titulo: "Em breve na loja — Kit A (economize R$ 90,00)",
-      texto:
-        "Inclui 2 tabuleiros (1 Vermelho + 1 Amarelo, ou 2 do mesmo tema), 2 sacolas reforçadas, 1 pacote de Blocos de Montar 280 peças, 5 Hot Wheels e 5 Liga da Justiça.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "o estoque de Liga da Justiça é limitado (a fábrica encerrou a produção); se acabar, serão enviados 5 carrinhos Hot Wheels originais sortidos no lugar. Os modelos, cores e formas dos blocos podem variar.",
-    },
   }),
   kit({
     slug: "kit-tabuleiro-vermelho",
@@ -722,14 +713,6 @@ const PRODUTOS = [
     comAplicativo: true,
     tabuleiros: ["Vermelho"],
     cor: { nome: "Vermelho", tinta: "#e4002b" },
-    avisoLancamento: {
-      titulo: "Em breve na loja — Kit B (economize R$ 39,80)",
-      texto:
-        "Inclui 1 Tabuleiro Tema Vermelho com sacola reforçada, 5 carrinhos Hot Wheels originais sortidos e 1 pacote de Blocos de Montar com 280 peças.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "confira as artes do tema Vermelho antes de comprar; modelos e cores dos carrinhos e formas dos blocos podem variar.",
-    },
   }),
   kit({
     slug: "kit-tabuleiro-amarelo",
@@ -745,14 +728,6 @@ const PRODUTOS = [
     comAplicativo: true,
     tabuleiros: ["Amarelo"],
     cor: { nome: "Amarelo", tinta: "#ffd100" },
-    avisoLancamento: {
-      titulo: "Em breve na loja — Kit C (economize R$ 39,80)",
-      texto:
-        "Inclui 1 Tabuleiro Tema Amarelo com sacola reforçada, 5 carrinhos Hot Wheels originais sortidos e 1 pacote de Blocos de Montar com 280 peças.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "confira as artes do tema Amarelo antes de comprar; modelos e cores dos carrinhos e formas dos blocos podem variar.",
-    },
   }),
   kit({
     slug: "kit-de-carrinhos",
@@ -762,14 +737,6 @@ const PRODUTOS = [
       "Conjunto com 5 carrinhos originais Hot Wheels sortidos da Mattel na escala 1:64, lacrados de fábrica. Ideais para corridas e brincadeiras nas ruas e estacionamentos dos tabuleiros Super Pista.",
     preco: 9990,
     fotos: FOTOS_HOT_WHEELS_5,
-    avisoLancamento: {
-      titulo: "Em breve na loja — 5 Carrinhos Hot Wheels Sortidos",
-      texto:
-        "Produto novo, fechado e original Mattel na escala 1:64. Não exige pilhas nem montagem; indicado a partir de 3 anos.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "modelos, cores e decorações são sortidos de fábrica (não é possível escolher); não recomendável para menores de 3 anos por conter peças pequenas.",
-    },
   }),
   kit({
     slug: "carrinho-hot-wheels",
@@ -779,14 +746,6 @@ const PRODUTOS = [
       "Carrinho original Hot Wheels sortido da Mattel na escala 1:64, novo e fechado na cartela. Ideal para estimular a imaginação e completar as pistas da mini cidade Super Pista.",
     preco: 2990,
     fotos: FOTOS_HOT_WHEELS_1,
-    avisoLancamento: {
-      titulo: "Em breve na loja — Hot Wheels Sortido (1 unidade)",
-      texto:
-        "Produto novo, fechado e original Mattel na escala 1:64. Não exige pilhas nem montagem; indicado a partir de 3 anos.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "contém 1 veículo sortido (não é possível escolher cor ou modelo); não recomendável para menores de 3 anos por conter peças pequenas.",
-    },
   }),
   kit({
     slug: "kit-carrinhos-liga-da-justica",
@@ -796,14 +755,6 @@ const PRODUTOS = [
       "Kit com 5 mini carrinhos metálicos Candide Hero Machine com fricção (pull back) na escala 1:64, inspirados em Batman, Superman, Flash, Aquaman e Lanterna Verde.",
     preco: 6990,
     fotos: FOTOS_LIGA_DA_JUSTICA,
-    avisoLancamento: {
-      titulo: "Em breve na loja — Kit 5 Carrinhos Liga da Justiça",
-      texto:
-        "Produto novo, fechado e original Candide em metal com fricção pull back na escala 1:64. Indicado a partir de 3 anos.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "cores e modelos são sortidos (não é possível escolher); não recomendável para menores de 3 anos por conter peças pequenas.",
-    },
   }),
   kit({
     slug: "kit-de-blocos",
@@ -813,14 +764,6 @@ const PRODUTOS = [
       "Pacotão de bloquinhos de montar educativos Matrix com 280 peças atóxicas em cores sortidas, incluindo boneco, rodas, eixos e acessórios, com certificado INMETRO 005609/2022.",
     preco: 6990,
     fotos: FOTOS_BLOCOS,
-    avisoLancamento: {
-      titulo: "Em breve na loja — Blocos de Montar 280 Peças",
-      texto:
-        "Conjunto educativo Matrix com 280 peças grandes em plástico atóxico, figura de boneco, rodas e eixos, com registro INMETRO 005609/2022.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "imagens ilustrativas; trabalhamos com diversos fornecedores e as formas das peças podem variar. Menores de 6 anos devem ser assistidos por um adulto.",
-    },
   }),
 ];
 

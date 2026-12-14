@@ -130,10 +130,47 @@ describe("models/order.js", () => {
       expect(prepared.items[0].article).toBe("");
     });
 
+    test("accepts yellow board, combos and standalone kits for sale", () => {
+      const prepared = order.prepare(
+        validInput({
+          items: [
+            {
+              slug: "tabuleiro-amarelo",
+              quantity: 1,
+              child_name: "Murilo",
+              article: "do",
+            },
+            {
+              slug: "kit-super-duplo",
+              quantity: 1,
+              combination: "vermelho-amarelo",
+              child_names: [
+                { child_name: "Pedro", article: "do" },
+                { child_name: "Maria", article: "da" },
+              ],
+            },
+            {
+              slug: "kit-de-carrinhos",
+              quantity: 2,
+              child_name: "",
+              article: "",
+            },
+          ],
+        }),
+      );
+
+      expect(prepared.items.map((item) => item.slug)).toEqual([
+        "tabuleiro-amarelo",
+        "kit-super-duplo",
+        "kit-de-carrinhos",
+      ]);
+      expect(prepared.subtotal).toBe(24990 + 64950 + 9990 * 2);
+    });
+
     test("with a product that is coming soon", () => {
       expect(() =>
         order.prepare(
-          validInput({ items: [{ slug: "kit-de-carrinhos", quantity: 1 }] }),
+          validInput({ items: [{ slug: "tabuleiro-azul", quantity: 1 }] }),
         ),
       ).toThrow(
         new ValidationError({

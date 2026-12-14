@@ -50,11 +50,20 @@ describe("SEO e Metadados", () => {
       expect(esquema.offers.availability).toBe("https://schema.org/InStock");
     });
 
-    test("marca produtos em breve com PreOrder", () => {
-      const produto = produtoPorSlug("tabuleiro-amarelo");
-      const esquema = esquemaDoProduto(produto);
+    test("marca azul e verde com PreOrder e os produtos ativos com InStock", () => {
+      ["tabuleiro-azul", "tabuleiro-verde"].forEach((slug) => {
+        const esquema = esquemaDoProduto(produtoPorSlug(slug));
+        expect(esquema.offers.availability).toBe("https://schema.org/PreOrder");
+      });
 
-      expect(esquema.offers.availability).toBe("https://schema.org/PreOrder");
+      ["tabuleiro-amarelo", "kit-super-duplo", "kit-de-carrinhos"].forEach(
+        (slug) => {
+          const esquema = esquemaDoProduto(produtoPorSlug(slug));
+          expect(esquema.offers.availability).toBe(
+            "https://schema.org/InStock",
+          );
+        },
+      );
     });
   });
 

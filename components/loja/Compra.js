@@ -68,9 +68,8 @@ function mensagemNoCarrinho({ quantidade, produto, peca }) {
 
 // A coluna da compra na página do produto: nome, preço, o aplicativo quando o
 // produto vem com ele, o nome da criança quando o produto aceita (inclusive
-// com múltiplos nomes para várias unidades ou combos), a quantidade e o botão.
-// O que ainda não está à venda fica sem compra: nos kits já exibe preço e
-// condições previstas da descrição, junto do aviso de breve lançamento.
+// para cada tabuleiro nos combos), a quantidade e o botão. O que ainda não
+// está à venda fica sem compra e exibe o aviso de breve lançamento.
 function Compra({ produto, compacto = false, destinoCondicoes = null }) {
   const { nome, artigo, mudarNome, escolherArtigo } = useNomeDaCrianca();
   const adicionar = useSacola((estado) => estado.adicionar);
