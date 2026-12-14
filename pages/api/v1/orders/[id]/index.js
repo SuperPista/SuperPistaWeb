@@ -10,5 +10,6 @@ async function getHandler(request, response) {
   const foundOrder = await order.findOneById(request.query.id);
   const currentOrder = await payment.refresh(foundOrder);
 
+  controller.setNoStoreHeaders(response);
   return response.status(200).json(order.toPublic(currentOrder));
 }

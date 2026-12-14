@@ -7,6 +7,7 @@ import {
 } from "infra/errors.js";
 
 const MAX_DEVICES_PER_CODE = 2;
+const MAX_DEVICE_ID_LENGTH = 256;
 
 // Letras e números sem confusão visual ou auditiva: sem 0, O, 1, I.
 const CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -239,6 +240,13 @@ async function activate({ code, deviceId, userId = null }) {
     });
   }
 
+  if (cleanDeviceId.length > MAX_DEVICE_ID_LENGTH) {
+    throw new ValidationError({
+      message: "O identificador do aparelho é inválido.",
+      action: "Atualize o aplicativo e tente novamente.",
+    });
+  }
+
   return database.transaction(async (client) => {
     // Serializa as ativações de um código para garantir o limite de aparelhos.
     const codeResult = await client.query({
@@ -308,7 +316,7 @@ async function activate({ code, deviceId, userId = null }) {
 async function findActiveBoardsByDevice(deviceId) {
   const cleanDeviceId = typeof deviceId === "string" ? deviceId.trim() : "";
 
-  if (!cleanDeviceId) {
+  if (!cleanDeviceId || cleanDeviceId.length > MAX_DEVICE_ID_LENGTH) {
     return [];
   }
 

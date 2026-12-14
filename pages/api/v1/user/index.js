@@ -13,11 +13,7 @@ async function getHandler(request, response) {
   const sessionObject = request.context.session;
   const renewedSessionObject = await session.renew(sessionObject.id);
   controller.setSessionCookie(renewedSessionObject.token, response);
-
-  response.setHeader(
-    "Cache-Control",
-    "no-store, no-cache, max-age=0, must-revalidate",
-  );
+  controller.setNoStoreHeaders(response);
 
   const secureOutputValues = authorization.filterOutput(
     userTryingToGet,

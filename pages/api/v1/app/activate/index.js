@@ -18,5 +18,6 @@ async function postHandler(request, response) {
     userId,
   });
 
+  controller.setNoStoreHeaders(response);
   return response.status(200).json(result);
 }
