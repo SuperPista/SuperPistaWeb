@@ -2,6 +2,7 @@ import { createRouter } from "next-connect";
 import controller from "infra/controller.js";
 import authentication from "models/authentication.js";
 import authorization from "models/authorization.js";
+import devAdmin from "models/devAdmin.js";
 import session from "models/session.js";
 import auditLog from "models/auditLog.js";
 
@@ -63,6 +64,9 @@ async function postHandler(request, response) {
   ]);
 
   controller.setSessionCookie(newSession.token, response);
+  if (devAdmin.isEnabled()) {
+    devAdmin.clearLoggedOutCookie(response);
+  }
   controller.setNoStoreHeaders(response);
 
   const secureOutputValues = authorization.filterOutput(
@@ -93,6 +97,9 @@ async function deleteHandler(request, response) {
     }),
   ]);
   controller.clearSessionCookie(response);
+  if (devAdmin.isEnabled()) {
+    devAdmin.setLoggedOutCookie(response);
+  }
   controller.setNoStoreHeaders(response);
 
   const secureOutputValues = authorization.filterOutput(

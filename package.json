@@ -4,7 +4,8 @@
   "description": "Plataforma web da Super Pista: login e loja do tabuleiro com Realidade Aumentada",
   "main": "index.js",
   "scripts": {
-    "dev": "npm run services:up && npm run services:wait:database && npm run migrations:up:dev && next dev",
+    "dev": "npm run services:up && npm run services:wait:database && npm run migrations:up:dev && npm run dev:seed-admin && DEV_AUTO_ADMIN=true next dev",
+    "dev:seed-admin": "node --env-file=.env.development infra/scripts/seed-dev-admin.js",
     "vercel-build": "npm run migrations:up && next build",
     "test": "npm run services:up && ABACATEPAY_API_URL=http://localhost:4010/v2 ABACATEPAY_API_KEY=abc_test_key ABACATEPAY_WEBHOOK_SECRET=test_webhook_secret ABACATEPAY_PRODUCT_TABULEIRO_VERMELHO=prod_test_tabuleiro_vermelho ABACATEPAY_PRODUCT_TABULEIRO_AMARELO=prod_test_tabuleiro_amarelo ABACATEPAY_PRODUCT_KIT_SUPER_DUPLO=prod_test_kit_super_duplo ABACATEPAY_PRODUCT_KIT_TABULEIRO_VERMELHO=prod_test_kit_tabuleiro_vermelho ABACATEPAY_PRODUCT_KIT_TABULEIRO_AMARELO=prod_test_kit_tabuleiro_amarelo ABACATEPAY_PRODUCT_KIT_DE_CARRINHOS=prod_test_kit_de_carrinhos ABACATEPAY_PRODUCT_CARRINHO_HOT_WHEELS=prod_test_carrinho_hot_wheels ABACATEPAY_PRODUCT_KIT_CARRINHOS_LIGA_DA_JUSTICA=prod_test_kit_carrinhos_liga_da_justica ABACATEPAY_PRODUCT_KIT_DE_BLOCOS=prod_test_kit_de_blocos VIACEP_API_URL=http://localhost:4011/ws concurrently -n next,jest --hide next -k -s command-jest \"next dev\" \"jest --runInBand --verbose\"",
     "posttest": "npm run services:stop",
