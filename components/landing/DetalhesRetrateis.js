@@ -151,6 +151,13 @@ export function abasDoTabuleiro(slug = SLUG_DO_TABULEIRO) {
             mín. 1280 × 720 px ou 1 vídeo de até 30 segundos em HD ou Full HD).
             Nosso prazo de retorno é de <strong>até 2 dias úteis</strong>.
           </p>
+          <p>
+            Consulte prazos de preparação, retorno de encomenda e atendimento na{" "}
+            <Link href={LINK_ENTREGA} target="_blank" rel="noopener noreferrer">
+              Política de Entrega e Prazo de Envio completa
+            </Link>
+            .
+          </p>
         </>
       ),
     },

@@ -50,6 +50,9 @@ describe("Landing page alternativa (/tabuleirob)", () => {
     expect(html).toContain('href="/loja/descricao/tabuleiro-vermelho-3.jpg"');
     expect(html).toContain("Sayuri e Murilo com poucas letras");
     expect(html).toContain("Ampliar imagem");
+    expect(html).toContain(
+      "Consulte prazos de preparação, retorno de encomenda e atendimento",
+    );
     expect(html).toContain(`Foto 1 de ${tabuleiro.fotos.length}`);
     expect(html).toContain(TITULO_AVISO_APP);
     expect(html).toContain(TEXTO_AVISO_APP);
