@@ -14,6 +14,7 @@ function Seo({
   tipo = "website",
   indexar = true,
   dadosEstruturados,
+  preCarregarImagens = [],
 }) {
   const url = urlAbsoluta(caminho);
   const urlImagem = urlAbsoluta(imagem);
@@ -51,6 +52,10 @@ function Seo({
           <meta name="twitter:description" content={descricao} />
         )}
         {indexar && <meta name="twitter:image" content={urlImagem} />}
+
+        {preCarregarImagens.map((href) => (
+          <link key={href} rel="preload" as="image" href={href} />
+        ))}
       </Head>
 
       {/* Dados Estruturados Schema.org / Rich Snippets */}
@@ -59,7 +64,7 @@ function Seo({
           key={index}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(esquema),
+            __html: JSON.stringify(esquema).replace(/</g, "\\u003c"),
           }}
         />
       ))}

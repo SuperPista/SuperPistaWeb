@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/home/home.module.css";
@@ -15,11 +15,13 @@ import { linkDoProduto } from "components/loja/links.js";
 function PopupDoNome() {
   const dialogo = useRef(null);
   const idTitulo = useId();
+  const [foiAberto, setFoiAberto] = useState(false);
   const { nome, artigo, mudarNome, escolherArtigo } = useNomeDaCrianca();
   const nomeEscrito =
     nome && nome[0].toUpperCase() + nome.slice(1).toLowerCase();
 
   function abrir() {
+    setFoiAberto(true);
     dialogo.current.showModal();
   }
 
@@ -62,38 +64,42 @@ function PopupDoNome() {
             <span aria-hidden="true">×</span>
           </button>
 
-          <div>
-            <h2
-              id={idTitulo}
-              className={`${landing.h2} ${estilos.popupTitulo}`}
-            >
-              Veja como fica o nome
-            </h2>
-            <p className={`${landing.corpo} ${estilos.popupCorpo}`}>
-              Escreva o nome ou apelido da criança para ver como ele sai no
-              círculo amarelo da peça.
-            </p>
-            <CampoDoNome
-              nome={nome}
-              artigo={artigo}
-              aoMudar={mudarNome}
-              aoEscolherArtigo={escolherArtigo}
-            />
-            <div className={landing.chamada}>
-              <Link
-                className={landing.botao}
-                href={linkDoProduto(SLUG_DO_TABULEIRO)}
-              >
-                {nomeEscrito
-                  ? `Quero o nome ${nomeEscrito} no tabuleiro`
-                  : "Ver o tabuleiro"}
-              </Link>
-            </div>
-          </div>
+          {foiAberto && (
+            <>
+              <div>
+                <h2
+                  id={idTitulo}
+                  className={`${landing.h2} ${estilos.popupTitulo}`}
+                >
+                  Veja como fica o nome
+                </h2>
+                <p className={`${landing.corpo} ${estilos.popupCorpo}`}>
+                  Escreva o nome ou apelido da criança para ver como ele sai no
+                  círculo amarelo da peça.
+                </p>
+                <CampoDoNome
+                  nome={nome}
+                  artigo={artigo}
+                  aoMudar={mudarNome}
+                  aoEscolherArtigo={escolherArtigo}
+                />
+                <div className={landing.chamada}>
+                  <Link
+                    className={landing.botao}
+                    href={linkDoProduto(SLUG_DO_TABULEIRO)}
+                  >
+                    {nomeEscrito
+                      ? `Quero o nome ${nomeEscrito} no tabuleiro`
+                      : "Ver o tabuleiro"}
+                  </Link>
+                </div>
+              </div>
 
-          <div className={estilos.popupMedalhao}>
-            <Medalhao nome={nome} artigo={artigo} />
-          </div>
+              <div className={estilos.popupMedalhao}>
+                <Medalhao nome={nome} artigo={artigo} />
+              </div>
+            </>
+          )}
         </div>
       </dialog>
     </>

@@ -1,11 +1,18 @@
 import fs from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
-import {
+import Seo, {
   esquemaDoProduto,
   esquemaFaq,
   esquemaOrganizacaoEWebsite,
 } from "components/loja/Seo.js";
+
+jest.mock("next/head", () => ({
+  __esModule: true,
+  default: function Head({ children }) {
+    return <>{children}</>;
+  },
+}));
 import RedesSociais from "components/midia/RedesSociais.js";
 import { DOMINIO, urlAbsoluta } from "components/loja/links.js";
 import {
@@ -113,6 +120,22 @@ describe("SEO e Metadados", () => {
       expect(html).toContain('aria-label="Pinterest (em breve)"');
       expect(html).not.toContain("tiktok.com");
       expect(html).not.toContain("pinterest.com");
+    });
+
+    test("Seo escapa sinal menor em JSON-LD e adiciona preload de imagens", () => {
+      const html = renderToStaticMarkup(
+        <Seo
+          titulo="Super Pista"
+          preCarregarImagens={["/landing/sacola-chegou-poster.webp"]}
+          dadosEstruturados={{ "@type": "Thing", name: "</script><xss>" }}
+        />,
+      );
+
+      expect(html).toContain(
+        '<link rel="preload" as="image" href="/landing/sacola-chegou-poster.webp"/>',
+      );
+      expect(html).toContain("\\u003c/script>");
+      expect(html).not.toContain("</script><xss>");
     });
   });
 

@@ -33,6 +33,7 @@ function LandingTabuleiroB() {
         descricao="Dê uma cidade inteira com o nome da criança impresso em MDF e Realidade Aumentada 3D no celular."
         caminho="/tabuleirob"
         indexar={false}
+        preCarregarImagens={["/landing/sacola-chegou-poster.webp"]}
       />
 
       <div

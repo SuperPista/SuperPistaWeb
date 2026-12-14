@@ -1,7 +1,9 @@
+import dynamic from "next/dynamic";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/home/home.module.css";
 import VideoEmLoop from "components/midia/VideoEmLoop.js";
-import PopupDoNome from "components/home/PopupDoNome.js";
+
+const PopupDoNome = dynamic(() => import("components/home/PopupDoNome.js"));
 
 const VIDEOS = [
   {

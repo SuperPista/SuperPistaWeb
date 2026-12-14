@@ -44,6 +44,7 @@ function LandingDoTabuleiro() {
         descricao="Uma mini cidade com pista de carrinhos e o nome do seu filho em MDF. Com o app em Realidade Aumentada, a cidade ganha vida em 3D no celular."
         caminho="/tabuleiro"
         dadosEstruturados={dadosEstruturados}
+        preCarregarImagens={["/landing/sacola-chegou-poster.webp"]}
       />
 
       <div className={`${archivo.variable} ${estilos.pagina}`}>

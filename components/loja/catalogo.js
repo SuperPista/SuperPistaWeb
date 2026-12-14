@@ -771,12 +771,16 @@ export function todosOsProdutos() {
   return PRODUTOS;
 }
 
+const PRODUTO_POR_SLUG = new Map(
+  PRODUTOS.map((produto) => [produto.slug, produto]),
+);
+
 export function produtosDaColecao(colecao) {
   return PRODUTOS.filter((produto) => produto.colecao === colecao);
 }
 
 export function produtoPorSlug(slug) {
-  return PRODUTOS.find((produto) => produto.slug === slug) ?? null;
+  return PRODUTO_POR_SLUG.get(slug) ?? null;
 }
 
 export function combinacaoDeTabuleiros(produto, idCombinacao) {

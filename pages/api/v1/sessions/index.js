@@ -14,7 +14,7 @@ export default createRouter()
   .handler(controller.errorHandlers);
 
 async function postHandler(request, response) {
-  const userInputValues = request.body;
+  const userInputValues = request.body || {};
   const ip = controller.getClientIp(request);
 
   let authenticatedUser;
@@ -53,15 +53,17 @@ async function postHandler(request, response) {
     });
   }
 
-  const newSession = await session.create(authenticatedUser.id);
+  const [newSession] = await Promise.all([
+    session.create(authenticatedUser.id),
+    auditLog.record({
+      action: "session.created",
+      actorUserId: authenticatedUser.id,
+      ip,
+    }),
+  ]);
 
   controller.setSessionCookie(newSession.token, response);
-
-  await auditLog.record({
-    action: "session.created",
-    actorUserId: authenticatedUser.id,
-    ip,
-  });
+  controller.setNoStoreHeaders(response);
 
   const secureOutputValues = authorization.filterOutput(
     authenticatedUser,
@@ -82,14 +84,16 @@ async function deleteHandler(request, response) {
       action: "Verifique se este usuário está logado e tente novamente.",
     });
   }
-  const expiredSession = await session.expireById(sessionObject.id);
+  const [expiredSession] = await Promise.all([
+    session.expireById(sessionObject.id),
+    auditLog.record({
+      action: "session.deleted",
+      actorUserId: userTryingToDelete.id,
+      ip: controller.getClientIp(request),
+    }),
+  ]);
   controller.clearSessionCookie(response);
-
-  await auditLog.record({
-    action: "session.deleted",
-    actorUserId: userTryingToDelete.id,
-    ip: controller.getClientIp(request),
-  });
+  controller.setNoStoreHeaders(response);
 
   const secureOutputValues = authorization.filterOutput(
     userTryingToDelete,

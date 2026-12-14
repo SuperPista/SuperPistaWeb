@@ -1,3 +1,4 @@
+import { memo } from "react";
 import estilos from "components/nome/nome.module.css";
 
 // Fundo do espaço do nome conforme o tema do tabuleiro escolhido.
@@ -187,4 +188,4 @@ function Medalhao({ nome, artigo, corTema = "vermelho" }) {
   );
 }
 
-export default Medalhao;
+export default memo(Medalhao);

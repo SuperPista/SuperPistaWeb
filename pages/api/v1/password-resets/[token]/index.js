@@ -33,18 +33,18 @@ async function patchHandler(request, response) {
   // corrige e tenta de novo com o mesmo email.
   const updatedUser = await user.updatePasswordById(targetUser.id, newPassword);
 
-  await passwordReset.markAllAsUsedByUserId(updatedUser.id);
-
   // Quem pediu o link pode estar justamente tirando alguém da conta: todas as
   // sessões caem, no site e no aplicativo.
-  await session.expireAllByUserId(updatedUser.id);
-
-  await auditLog.record({
-    action: "user.password_reset",
-    actorUserId: updatedUser.id,
-    targetUserId: updatedUser.id,
-    ip: controller.getClientIp(request),
-  });
+  await Promise.all([
+    passwordReset.markAllAsUsedByUserId(updatedUser.id),
+    session.expireAllByUserId(updatedUser.id),
+    auditLog.record({
+      action: "user.password_reset",
+      actorUserId: updatedUser.id,
+      targetUserId: updatedUser.id,
+      ip: controller.getClientIp(request),
+    }),
+  ]);
 
   try {
     await password.sendChangedNoticeToUser(updatedUser);
@@ -55,10 +55,7 @@ async function patchHandler(request, response) {
     });
   }
 
-  response.setHeader(
-    "Cache-Control",
-    "no-store, no-cache, max-age=0, must-revalidate",
-  );
+  controller.setNoStoreHeaders(response);
   return response.status(200).json({
     id: updatedUser.id,
     username: updatedUser.username,
