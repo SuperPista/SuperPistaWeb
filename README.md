@@ -171,11 +171,19 @@ pedido é gravado; enquanto falta pagar, a página do pedido tem o botão para p
 
 ### Configuração
 
-| Variável                                | O que é                                                          |
-| --------------------------------------- | ---------------------------------------------------------------- |
-| `ABACATEPAY_API_KEY`                    | Chave de API. A do Dev mode simula os pagamentos                 |
-| `ABACATEPAY_WEBHOOK_SECRET`             | O secret cadastrado no webhook; sem ele, todo webhook é recusado |
-| `ABACATEPAY_PRODUCT_TABULEIRO_VERMELHO` | Id do produto no painel. Muda entre o Dev mode e a produção      |
+| Variável                                           | O que é                                                          |
+| -------------------------------------------------- | ---------------------------------------------------------------- |
+| `ABACATEPAY_API_KEY`                               | Chave de API. A do Dev mode simula os pagamentos                 |
+| `ABACATEPAY_WEBHOOK_SECRET`                        | O secret cadastrado no webhook; sem ele, todo webhook é recusado |
+| `ABACATEPAY_PRODUCT_TABULEIRO_VERMELHO`            | Id do Tabuleiro Vermelho no painel (muda entre Dev e produção)   |
+| `ABACATEPAY_PRODUCT_TABULEIRO_AMARELO`             | Id do Tabuleiro Amarelo no painel                                |
+| `ABACATEPAY_PRODUCT_KIT_SUPER_DUPLO`               | Id do Kit A — Combo Duplo no painel                              |
+| `ABACATEPAY_PRODUCT_KIT_TABULEIRO_VERMELHO`        | Id do Kit B — Tabuleiro Vermelho no painel                       |
+| `ABACATEPAY_PRODUCT_KIT_TABULEIRO_AMARELO`         | Id do Kit C — Tabuleiro Amarelo no painel                        |
+| `ABACATEPAY_PRODUCT_KIT_DE_CARRINHOS`              | Id do Kit 5 Carrinhos Hot Wheels no painel                       |
+| `ABACATEPAY_PRODUCT_CARRINHO_HOT_WHEELS`           | Id do Carrinho Hot Wheels (1 unidade) no painel                  |
+| `ABACATEPAY_PRODUCT_KIT_CARRINHOS_LIGA_DA_JUSTICA` | Id do Kit 5 Carrinhos Liga da Justiça no painel                  |
+| `ABACATEPAY_PRODUCT_KIT_DE_BLOCOS`                 | Id do Kit Blocos de Montar no painel                             |
 
 A chave precisa das permissões `PRODUCT:READ`, `CUSTOMER:CREATE`, `CHECKOUT:CREATE` e
 `CHECKOUT:READ`. As permissões de uma chave não mudam depois de criada.
