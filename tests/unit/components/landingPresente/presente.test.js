@@ -47,6 +47,9 @@ describe("Landing page alternativa (/tabuleirob)", () => {
     expect(html).toContain("Veja as condições");
     expect(html).toContain('href="#aba-nome-da-crianca"');
     expect(html).toContain("Todos os detalhes do produto");
+    expect(html).toContain('href="/loja/descricao/tabuleiro-vermelho-3.jpg"');
+    expect(html).toContain("Sayuri e Murilo com poucas letras");
+    expect(html).toContain("Ampliar imagem");
     expect(html).toContain(`Foto 1 de ${tabuleiro.fotos.length}`);
     expect(html).toContain(TITULO_AVISO_APP);
     expect(html).toContain(TEXTO_AVISO_APP);

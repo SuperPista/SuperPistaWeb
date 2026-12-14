@@ -13,7 +13,7 @@ export const condicoesDoNome = [
   "Não é permitido colocar mais que um nome ou caracteres especiais ou números ou símbolos ou desenhos.",
   "As letras contêm cores sortidas aleatórias, não é possível escolher as cores das letras.",
   "As letras têm altura aproximada de 3 cm.",
-  "As letras poderão vir alinhadas ou distribuídas de maneira que preencha o espaço disponível, veja os exemplos. (Sem aviso prévio).",
+  "As letras poderão vir alinhadas ou distribuídas de maneira que preencha o espaço disponível, veja os exemplos abaixo. (Sem aviso prévio).",
   "ATENÇÃO: Por padrão o produto já vem com o nome da marca SUPERPISTA. Em caso de alta na demanda de pedidos, os nomes poderão vir impressos direto no tabuleiro ou colados com adesivo sobreposto ao produto, sem aviso prévio.",
 ];
 
@@ -109,9 +109,20 @@ export function temDescricaoCompleta(slug) {
   return Boolean(DESCRICOES_POR_PRODUTO[slug]);
 }
 
-function Ilustracao({ src, largura, altura, descricao }) {
+export function Ilustracao({
+  src,
+  largura,
+  altura,
+  descricao,
+  tamanhos = "(min-width: 900px) 560px, 92vw",
+  className = "",
+}) {
+  const classeFigura = className
+    ? `${estilos.figura} ${className}`
+    : estilos.figura;
+
   return (
-    <figure className={estilos.figura}>
+    <figure className={classeFigura}>
       <a
         href={src}
         target="_blank"
@@ -123,7 +134,7 @@ function Ilustracao({ src, largura, altura, descricao }) {
           alt={descricao}
           width={largura}
           height={altura}
-          sizes="(min-width: 900px) 560px, 92vw"
+          sizes={tamanhos}
           className={estilos.imagem}
         />
       </a>

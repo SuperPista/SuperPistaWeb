@@ -5,6 +5,7 @@ import Descer from "components/landing/Descer.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
 import {
   DESCRICOES_POR_PRODUTO,
+  Ilustracao,
   condicoesDoNome,
 } from "components/loja/DescricaoCompleta.js";
 import { SLUG_DO_TABULEIRO } from "components/loja/catalogo.js";
@@ -57,11 +58,20 @@ export function abasDoTabuleiro(slug = SLUG_DO_TABULEIRO) {
       id: "nome-da-crianca",
       titulo: "Nome da criança",
       conteudo: (
-        <ul>
-          {condicoesDoNome.map((condicao) => (
-            <li key={condicao}>{condicao}</li>
-          ))}
-        </ul>
+        <>
+          <ul>
+            {condicoesDoNome.map((condicao) => (
+              <li key={condicao}>{condicao}</li>
+            ))}
+          </ul>
+          {detalhes.ilustracoes?.nomes && (
+            <Ilustracao
+              {...detalhes.ilustracoes.nomes}
+              className={estilos.detalheExemplo}
+              tamanhos="(min-width: 900px) 480px, 92vw"
+            />
+          )}
+        </>
       ),
     },
     {

@@ -79,6 +79,19 @@ describe("Ajustes da Landing A (/tabuleiro) e orientações da conta", () => {
     expect(html).toContain("fuso horário de Brasília");
     expect(html).toContain('href="/entrega"');
     expect(html).toContain('href="/manual"');
+    expect(html).toContain("veja os exemplos abaixo");
+    expect(html).toContain('href="/loja/descricao/tabuleiro-vermelho-3.jpg"');
+    expect(html).toContain("Sayuri e Murilo com poucas letras");
+    expect(html).toContain("Ampliar imagem");
+    expect(
+      fs.existsSync(
+        path.join(
+          process.cwd(),
+          "public",
+          "/loja/descricao/tabuleiro-vermelho-3.jpg",
+        ),
+      ),
+    ).toBe(true);
 
     const htmlComAbaSolicitada = renderToStaticMarkup(
       <DetalhesRetrateis
