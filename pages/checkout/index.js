@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/router";
 
 import landing from "components/landing/landing.module.css";
@@ -24,7 +25,11 @@ import {
   formatarCep,
   formatarCpf,
 } from "components/loja/campos.js";
-import { LINK_SACOLA, linkDoPedido } from "components/loja/links.js";
+import {
+  LINK_ENTREGA,
+  LINK_SACOLA,
+  linkDoPedido,
+} from "components/loja/links.js";
 
 // Quando a falha é do nosso lado ou da AbacatePay, a mensagem da API não diz
 // nada útil para quem está comprando. O que importa é saber que nada foi
@@ -213,7 +218,7 @@ function Checkout() {
                         name="email"
                         autoComplete="email"
                         inputMode="email"
-                        dica="É para ele que vão a confirmação e o código de rastreio."
+                        dica="É para ele que vão a confirmação e o código de rastreamento."
                         erro={erros.email}
                         value={valores.email}
                         onChange={aoMudar("email")}
@@ -227,6 +232,7 @@ function Checkout() {
                         autoComplete="tel-national"
                         inputMode="tel"
                         placeholder="(00) 00000-0000"
+                        dica="Também pode receber o código de rastreamento por WhatsApp."
                         erro={erros.celular}
                         value={valores.celular}
                         onChange={aoMudar("celular", formatarCelular)}
@@ -253,9 +259,17 @@ function Checkout() {
                     Onde entregar
                   </h2>
                   <p className={estilos.blocoTexto}>
-                    O frete é grátis para todo o Brasil. O tabuleiro é
-                    personalizado sob encomenda (até 2 dias úteis para
-                    produção).
+                    O prazo interno de produção, separação, conferência e
+                    despacho é de até 2 dias úteis após a confirmação do
+                    pagamento (pedidos concluídos até as 12 horas do dia útil,
+                    no fuso horário de Brasília, contam esse dia como marco
+                    inicial; despachos a partir de São Paulo - SP). O prazo de
+                    transporte dos Correios ou da transportadora passa a contar
+                    após o despacho. Confira a{" "}
+                    <Link className={estilos.linkForte} href={LINK_ENTREGA}>
+                      Política de Entrega e Prazo de Envio
+                    </Link>
+                    .
                   </p>
                   <div className={estilos.campos}>
                     <div className={estilos.terco}>
@@ -301,7 +315,8 @@ function Checkout() {
                         rotulo="Complemento (opcional)"
                         name="complemento"
                         autoComplete="address-line2"
-                        placeholder="Apartamento, bloco, casa dos fundos"
+                        placeholder="Apartamento, bloco, ponto de referência"
+                        dica="Se possível, informe um ponto de referência conhecido na região para ajudar na entrega."
                         value={valores.complemento}
                         onChange={aoMudar("complemento")}
                       />
@@ -354,7 +369,9 @@ function Checkout() {
                 </button>
                 <p className={`${estilos.resumoNota} ${landing.dado}`}>
                   Na próxima etapa, na página da AbacatePay, você escolhe Pix,
-                  boleto ou cartão.
+                  boleto ou cartão. O prazo de preparação e envio começa após a
+                  confirmação do pagamento (Pix tem confirmação mais rápida;
+                  boleto depende de compensação).
                 </p>
               </Resumo>
             </div>

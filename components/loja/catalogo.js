@@ -7,17 +7,17 @@
 // brinquedos ou conjuntos avulsos de carrinhos e blocos). Na vitrine todos
 // aparecem juntos, na mesma prateleira.
 //
-// Só o tabuleiro vermelho está à venda. Os demais levam `emBreve: true`:
-// aparecem na vitrine com o selo "Em breve" e sem botão de compra, e o servidor
-// recusa pedido que vier com eles. Os novos kits e brinquedos ficam sem preço
-// (`preco: null`) até a definição de valores.
+// Os tabuleiros verde e azul levam `emBreve: true`: aparecem na vitrine com o
+// selo "Em breve" e sem botão de compra, e o servidor recusa pedido que vier
+// com eles. Os tabuleiros vermelho e amarelo, os combos e os conjuntos
+// avulsos estão à venda.
 export const TABULEIROS = "tabuleiros";
 export const KITS = "kits";
 
 // O tabuleiro vermelho é o que aparece na landing e nas fotos do site.
 export const SLUG_DO_TABULEIRO = "tabuleiro-vermelho";
 
-// O frete é grátis para todo o Brasil, então não há cálculo por CEP.
+// O frete é 0 enquanto não há cálculo por CEP.
 export const FRETE = 0;
 
 // O conteúdo segue a descrição oficial do produto.
@@ -34,7 +34,7 @@ const ITENS_DO_TABULEIRO = [
   {
     quantidade: "App",
     descricao:
-      "código de ativação no pedido para usar o aplicativo em até 2 dispositivos Android permanentes (versão para Apple em breve)",
+      "código de ativação no pedido para usar o aplicativo em até 2 dispositivos permanentes",
   },
   {
     quantidade: "Grátis",
@@ -111,20 +111,12 @@ const FOTO_VERMELHO_BRINQUEDOS = {
     "Tabuleiro montado com carrinhos, pista elevada, casinhas e bonecos espalhados pelas ruas.",
 };
 
-const FOTO_VERMELHO_3D = {
-  src: "/loja/tabuleiro-vermelho-3d.webp",
-  largura: 1600,
-  altura: 1600,
-  descricao:
-    "A cidade do tabuleiro vermelho em 3D com Realidade Aumentada, com prédios, sol e nuvens de pé sobre as ruas.",
-};
-
 const FOTO_VERMELHO_PONTE = {
   src: "/loja/tabuleiro-vermelho-ponte.webp",
   largura: 1200,
   altura: 1200,
   descricao:
-    "A cidade do tabuleiro vermelho em 3D com Realidade Aumentada, exibindo o nome Daniel no círculo central.",
+    "A cidade do tabuleiro vermelho em 3D com Realidade Aumentada, com prédios, sol, nuvens e o círculo com o nome do Kauan.",
 };
 
 const FOTO_VERMELHO_PERSPECTIVA = {
@@ -174,14 +166,6 @@ const FOTO_AMARELO_PECAS = {
     "As quatro peças em MDF do tabuleiro amarelo separadas sobre o piso de madeira, antes de encaixar.",
 };
 
-const FOTO_AMARELO_3D = {
-  src: "/loja/tabuleiro-amarelo-3d.webp",
-  largura: 1600,
-  altura: 1600,
-  descricao:
-    "A cidade do tabuleiro amarelo em Realidade Aumentada 3D, com prédios, heliponto, torre cilíndrica e sol de pé sobre as ruas.",
-};
-
 const FOTO_AMARELO_CELULAR_3D = {
   src: "/loja/tabuleiro-amarelo-celular-3d.webp",
   largura: 1200,
@@ -217,7 +201,6 @@ const FOTOS_DO_VERMELHO = [
   FOTO_VERMELHO_SACOLA,
   FOTO_VERMELHO_PECAS,
   FOTO_VERMELHO_BRINQUEDOS,
-  FOTO_VERMELHO_3D,
   FOTO_VERMELHO_PONTE,
   FOTO_VERMELHO_PERSPECTIVA,
   FOTO_VERMELHO_MENINA,
@@ -229,7 +212,6 @@ const FOTOS_DO_AMARELO = [
   FOTO_AMARELO_MONTADO,
   FOTO_AMARELO_BRINQUEDOS,
   FOTO_AMARELO_PECAS,
-  FOTO_AMARELO_3D,
   FOTO_AMARELO_CELULAR_3D,
   FOTO_AMARELO_PERSPECTIVA,
   FOTO_AMARELO_MENINA,
@@ -295,9 +277,7 @@ const FOTOS_DO_KIT_A = [
   },
   FOTO_VERMELHO_MENINO,
   FOTO_AMARELO_MENINA,
-  FOTO_VERMELHO_3D,
   FOTO_VERMELHO_PONTE,
-  FOTO_AMARELO_3D,
   FOTO_AMARELO_CELULAR_3D,
   FOTO_CARRINHOS_MODELOS,
   FOTO_ANTIGAMENTE,
@@ -338,7 +318,6 @@ const FOTOS_DO_KIT_B = [
       "Duas crianças exibindo peças do tabuleiro vermelho personalizadas com os nomes do Murilo e da Yihán, junto aos blocos e carrinhos.",
   },
   FOTO_VERMELHO_MENINO,
-  FOTO_VERMELHO_3D,
   FOTO_VERMELHO_PONTE,
   FOTO_CARRINHOS_MODELOS,
   FOTO_ANTIGAMENTE,
@@ -384,7 +363,6 @@ const FOTOS_DO_KIT_C = [
       "Duas crianças exibindo peças do tabuleiro amarelo personalizadas com os nomes do Feliphe e da Ling Ling.",
   },
   FOTO_AMARELO_MENINA,
-  FOTO_AMARELO_3D,
   FOTO_AMARELO_CELULAR_3D,
   FOTO_CARRINHOS_MODELOS,
   FOTO_ANTIGAMENTE,
@@ -599,9 +577,8 @@ function tabuleiro({
     avisoLancamento,
     itens: ITENS_DO_TABULEIRO,
     garantias: [
-      "Com o aplicativo de Realidade Aumentada (Android na Play Store; Apple em breve)",
-      "Feito sob encomenda (até 2 dias úteis para produção)",
-      "Frete grátis para todo o Brasil",
+      "Com o aplicativo de Realidade Aumentada (consulte os aparelhos compatíveis na descrição)",
+      "Feito sob encomenda (até 2 dias úteis para produção e despacho após confirmação do pagamento)",
       "Sete dias para devolver",
     ],
   };
@@ -616,7 +593,7 @@ function kit({
   precoAntes = null,
   economia = null,
   fotos,
-  emBreve = true,
+  emBreve = false,
   aceitaNome = false,
   comAplicativo = false,
   tabuleiros = null,
@@ -643,12 +620,14 @@ function kit({
     avisoLancamento,
     garantias: comAplicativo
       ? [
-          "Com o aplicativo de Realidade Aumentada (Android na Play Store; Apple em breve)",
-          "Feito sob encomenda (até 2 dias úteis para produção)",
-          "Frete grátis para todo o Brasil",
+          "Com o aplicativo de Realidade Aumentada (consulte os aparelhos compatíveis na descrição)",
+          "Feito sob encomenda (até 2 dias úteis para produção e despacho após confirmação do pagamento)",
           "Sete dias para devolver",
         ]
-      : ["Frete grátis para todo o Brasil", "Sete dias para devolver"],
+      : [
+          "Pronta entrega (até 2 dias úteis para preparação e despacho após confirmação do pagamento)",
+          "Sete dias para devolver",
+        ],
   };
 }
 
@@ -658,22 +637,21 @@ const PRODUTOS = [
     cor: "Vermelho",
     tinta: "#e4002b",
     resumo:
-      "A cidade vermelha tem praça, banco, hospital, escola, academia e estádio, em quatro peças de MDF. A criança brinca com os brinquedos que já tem e, com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), vê a cidade de pé em 3D no celular.",
+      "A cidade vermelha tem praça, banco, hospital, escola, academia e estádio, em quatro peças de MDF. A criança brinca com os brinquedos que já tem e, com o aplicativo de Realidade Aumentada, vê a cidade de pé em 3D no celular.",
     fotos: FOTOS_DO_VERMELHO,
   }),
   tabuleiro({
     cor: "Amarelo",
     tinta: "#ffd100",
     resumo:
-      "A cidade amarela do Super Pista tem piscina, posto de gasolina, petshop com veterinária, apartamentos, praça e prédios comerciais em quatro peças de MDF. Com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), ela aparece de pé em 3D no celular.",
+      "A cidade amarela do Super Pista tem piscina, posto de gasolina, petshop com veterinária, apartamentos, praça e prédios comerciais em quatro peças de MDF. Com o aplicativo de Realidade Aumentada, ela aparece de pé em 3D no celular.",
     fotos: FOTOS_DO_AMARELO,
-    emBreve: true,
   }),
   tabuleiro({
     cor: "Verde",
     tinta: "#00a94f",
     resumo:
-      "A cidade verde do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), ela aparece de pé em 3D no celular.",
+      "A cidade verde do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada, ela aparece de pé em 3D no celular.",
     fotos: [arteDeLancamento("verde")],
     emBreve: true,
     avisoLancamento: lancamentoDoTema("Verde"),
@@ -682,7 +660,7 @@ const PRODUTOS = [
     cor: "Azul",
     tinta: "#0057d8",
     resumo:
-      "A cidade azul do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada (disponível para Android; Apple em breve), ela aparece de pé em 3D no celular.",
+      "A cidade azul do Super Pista, diferente das outras três, com pista de carrinhos em quatro peças de MDF. Com o aplicativo de Realidade Aumentada, ela aparece de pé em 3D no celular.",
     fotos: [arteDeLancamento("azul")],
     emBreve: true,
     avisoLancamento: lancamentoDoTema("Azul"),
@@ -692,7 +670,7 @@ const PRODUTOS = [
     nome: "Kit A — Tabuleiro Vermelho e Amarelo + Blocos + 5 Hot Wheels + 5 Liga da Justiça",
     nomeCurto: "Kit A — Combo Duplo",
     resumo:
-      "Combo completo com 1 Tabuleiro Vermelho e 1 Tabuleiro Amarelo (ou 2 do mesmo tema), 1 pacote de Blocos de Montar com 280 peças, 5 carrinhos Hot Wheels originais e 5 carrinhos Liga da Justiça Candide. Com aplicativo de Realidade Aumentada (disponível para Android; Apple em breve) e personalização gratuita dos nomes.",
+      "Combo completo com 1 Tabuleiro Vermelho e 1 Tabuleiro Amarelo (ou 2 do mesmo tema), 1 pacote de Blocos de Montar com 280 peças, 5 carrinhos Hot Wheels originais e 5 carrinhos Liga da Justiça Candide. Com aplicativo de Realidade Aumentada e personalização gratuita dos nomes.",
     preco: 64950,
     precoAntes: 73950,
     economia: 9000,
@@ -717,21 +695,13 @@ const PRODUTOS = [
         tabuleiros: ["Amarelo", "Amarelo"],
       },
     ],
-    avisoLancamento: {
-      titulo: "Em breve na loja — Kit A (economize R$ 90,00)",
-      texto:
-        "Inclui 2 tabuleiros (1 Vermelho + 1 Amarelo, ou 2 do mesmo tema), 2 sacolas reforçadas, 1 pacote de Blocos de Montar 280 peças, 5 Hot Wheels e 5 Liga da Justiça.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "o estoque de Liga da Justiça é limitado (a fábrica encerrou a produção); se acabar, serão enviados 5 carrinhos Hot Wheels originais sortidos no lugar. Os modelos, cores e formas dos blocos podem variar.",
-    },
   }),
   kit({
     slug: "kit-tabuleiro-vermelho",
     nome: "Kit B — Tabuleiro Vermelho + Blocos + 5 Carrinhos",
     nomeCurto: "Kit B — Tabuleiro Vermelho",
     resumo:
-      "Kit com 1 Tabuleiro Super Pista Vermelho em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 280 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada (disponível para Android; Apple em breve).",
+      "Kit com 1 Tabuleiro Super Pista Vermelho em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 280 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada.",
     preco: 37990,
     precoAntes: 41970,
     economia: 3980,
@@ -740,21 +710,13 @@ const PRODUTOS = [
     comAplicativo: true,
     tabuleiros: ["Vermelho"],
     cor: { nome: "Vermelho", tinta: "#e4002b" },
-    avisoLancamento: {
-      titulo: "Em breve na loja — Kit B (economize R$ 39,80)",
-      texto:
-        "Inclui 1 Tabuleiro Tema Vermelho com sacola reforçada, 5 carrinhos Hot Wheels originais sortidos e 1 pacote de Blocos de Montar com 280 peças.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "confira as artes do tema Vermelho antes de comprar; modelos e cores dos carrinhos e formas dos blocos podem variar.",
-    },
   }),
   kit({
     slug: "kit-tabuleiro-amarelo",
     nome: "Kit C — Tabuleiro Amarelo + Blocos + 5 Carrinhos",
     nomeCurto: "Kit C — Tabuleiro Amarelo",
     resumo:
-      "Kit com 1 Tabuleiro Super Pista Amarelo em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 280 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada (disponível para Android; Apple em breve).",
+      "Kit com 1 Tabuleiro Super Pista Amarelo em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 280 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada.",
     preco: 37990,
     precoAntes: 41970,
     economia: 3980,
@@ -763,14 +725,6 @@ const PRODUTOS = [
     comAplicativo: true,
     tabuleiros: ["Amarelo"],
     cor: { nome: "Amarelo", tinta: "#ffd100" },
-    avisoLancamento: {
-      titulo: "Em breve na loja — Kit C (economize R$ 39,80)",
-      texto:
-        "Inclui 1 Tabuleiro Tema Amarelo com sacola reforçada, 5 carrinhos Hot Wheels originais sortidos e 1 pacote de Blocos de Montar com 280 peças.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "confira as artes do tema Amarelo antes de comprar; modelos e cores dos carrinhos e formas dos blocos podem variar.",
-    },
   }),
   kit({
     slug: "kit-de-carrinhos",
@@ -780,14 +734,6 @@ const PRODUTOS = [
       "Conjunto com 5 carrinhos originais Hot Wheels sortidos da Mattel na escala 1:64, lacrados de fábrica. Ideais para corridas e brincadeiras nas ruas e estacionamentos dos tabuleiros Super Pista.",
     preco: 9990,
     fotos: FOTOS_HOT_WHEELS_5,
-    avisoLancamento: {
-      titulo: "Em breve na loja — 5 Carrinhos Hot Wheels Sortidos",
-      texto:
-        "Produto novo, fechado e original Mattel na escala 1:64. Não exige pilhas nem montagem; indicado a partir de 3 anos.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "modelos, cores e decorações são sortidos de fábrica (não é possível escolher); não recomendável para menores de 3 anos por conter peças pequenas.",
-    },
   }),
   kit({
     slug: "carrinho-hot-wheels",
@@ -797,14 +743,6 @@ const PRODUTOS = [
       "Carrinho original Hot Wheels sortido da Mattel na escala 1:64, novo e fechado na cartela. Ideal para estimular a imaginação e completar as pistas da mini cidade Super Pista.",
     preco: 2990,
     fotos: FOTOS_HOT_WHEELS_1,
-    avisoLancamento: {
-      titulo: "Em breve na loja — Hot Wheels Sortido (1 unidade)",
-      texto:
-        "Produto novo, fechado e original Mattel na escala 1:64. Não exige pilhas nem montagem; indicado a partir de 3 anos.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "contém 1 veículo sortido (não é possível escolher cor ou modelo); não recomendável para menores de 3 anos por conter peças pequenas.",
-    },
   }),
   kit({
     slug: "kit-carrinhos-liga-da-justica",
@@ -814,14 +752,6 @@ const PRODUTOS = [
       "Kit com 5 mini carrinhos metálicos Candide Hero Machine com fricção (pull back) na escala 1:64, inspirados em Batman, Superman, Flash, Aquaman e Lanterna Verde.",
     preco: 6990,
     fotos: FOTOS_LIGA_DA_JUSTICA,
-    avisoLancamento: {
-      titulo: "Em breve na loja — Kit 5 Carrinhos Liga da Justiça",
-      texto:
-        "Produto novo, fechado e original Candide em metal com fricção pull back na escala 1:64. Indicado a partir de 3 anos.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "cores e modelos são sortidos (não é possível escolher); não recomendável para menores de 3 anos por conter peças pequenas.",
-    },
   }),
   kit({
     slug: "kit-de-blocos",
@@ -831,14 +761,6 @@ const PRODUTOS = [
       "Pacotão de bloquinhos de montar educativos Matrix com 280 peças atóxicas em cores sortidas, incluindo boneco, rodas, eixos e acessórios, com certificado INMETRO 005609/2022.",
     preco: 6990,
     fotos: FOTOS_BLOCOS,
-    avisoLancamento: {
-      titulo: "Em breve na loja — Blocos de Montar 280 Peças",
-      texto:
-        "Conjunto educativo Matrix com 280 peças grandes em plástico atóxico, figura de boneco, rodas e eixos, com registro INMETRO 005609/2022.",
-      atencaoTitulo: "Atenção:",
-      atencaoTexto:
-        "imagens ilustrativas; trabalhamos com diversos fornecedores e as formas das peças podem variar. Menores de 6 anos devem ser assistidos por um adulto.",
-    },
   }),
 ];
 
@@ -846,12 +768,16 @@ export function todosOsProdutos() {
   return PRODUTOS;
 }
 
+const PRODUTO_POR_SLUG = new Map(
+  PRODUTOS.map((produto) => [produto.slug, produto]),
+);
+
 export function produtosDaColecao(colecao) {
   return PRODUTOS.filter((produto) => produto.colecao === colecao);
 }
 
 export function produtoPorSlug(slug) {
-  return PRODUTOS.find((produto) => produto.slug === slug) ?? null;
+  return PRODUTO_POR_SLUG.get(slug) ?? null;
 }
 
 export function combinacaoDeTabuleiros(produto, idCombinacao) {

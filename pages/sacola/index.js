@@ -14,6 +14,7 @@ import useSacola, { useResumoDaSacola } from "components/loja/useSacola.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import {
+  LINK_ENTREGA,
   LINK_FECHAR_PEDIDO,
   LINK_LOJA,
   linkDoProduto,
@@ -82,16 +83,10 @@ function Sacola() {
                             <p
                               className={`${estilos.linhaPeca} ${landing.dado}`}
                             >
-                              {peca ? (
-                                <>
-                                  Nome na peça
-                                  <span className={estilos.etiqueta}>
-                                    {peca}
-                                  </span>
-                                </>
-                              ) : (
-                                "Sem nome na peça"
-                              )}
+                              Nome na peça
+                              <span className={estilos.etiqueta}>
+                                {peca || "Sem nome na peça"}
+                              </span>
                             </p>
                           )}
                           <div className={estilos.linhaAcoes}>
@@ -133,7 +128,13 @@ function Sacola() {
                   Fechar pedido
                 </Link>
                 <p className={`${estilos.resumoNota} ${landing.dado}`}>
-                  Pagamento por Pix, boleto ou cartão. Sete dias para devolver.
+                  Pagamento por Pix, boleto ou cartão. Preparação e despacho em
+                  até 2 dias úteis após confirmação do pagamento. Sete dias para
+                  devolver. Veja a{" "}
+                  <Link className={estilos.linkForte} href={LINK_ENTREGA}>
+                    Política de Entrega e Prazo de Envio
+                  </Link>
+                  .
                 </p>
               </Resumo>
             </div>

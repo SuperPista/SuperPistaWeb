@@ -1,55 +1,76 @@
 import fs from "node:fs";
 import path from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
 import LandingTabuleiroB from "pages/tabuleirob/index.js";
-import Seo from "components/loja/Seo.js";
-import Perguntas from "components/landing/Perguntas.js";
 import CabecalhoPresente from "components/landingPresente/CabecalhoPresente.js";
 import HeroPresente, {
   MIDIAS_DO_PALCO,
 } from "components/landingPresente/HeroPresente.js";
 import PilaresPresente from "components/landingPresente/PilaresPresente.js";
-import DoisJeitos from "components/landingPresente/DoisJeitos.js";
 import ProvasESacola, {
   VIDEOS_PROVA,
 } from "components/landingPresente/ProvasESacola.js";
 import HistoriaCompacta from "components/landingPresente/HistoriaCompacta.js";
 import FechamentoPresente from "components/landingPresente/FechamentoPresente.js";
+import {
+  TEXTO_AVISO_APP,
+  TITULO_AVISO_APP,
+} from "components/loja/AvisoDoApp.js";
+import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 
-function encontrarNaArvore(no, predicado) {
-  if (!no || typeof no !== "object") return null;
-  if (Array.isArray(no)) {
-    for (const item of no) {
-      const achado = encontrarNaArvore(item, predicado);
-      if (achado) return achado;
-    }
-    return null;
-  }
-  if (predicado(no)) return no;
-  return encontrarNaArvore(no.props?.children, predicado);
-}
+jest.mock("next/head", () => ({
+  __esModule: true,
+  default: function Head({ children }) {
+    return <>{children}</>;
+  },
+}));
+
+jest.mock("next/router", () => ({
+  useRouter: () => ({
+    pathname: "/tabuleirob",
+    isReady: true,
+    query: {},
+    events: { on: jest.fn(), off: jest.fn() },
+    push: jest.fn(),
+    replace: jest.fn(),
+  }),
+}));
 
 describe("Landing page alternativa (/tabuleirob)", () => {
   test("renderiza desindexada no SEO e com a estrutura completa da variante B", () => {
-    const arvore = LandingTabuleiroB();
+    const html = renderToStaticMarkup(<LandingTabuleiroB />);
+    const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
 
-    const seo = encontrarNaArvore(arvore, (no) => no.type === Seo);
-    expect(seo).not.toBeNull();
-    expect(seo.props.caminho).toBe("/tabuleirob");
-    expect(seo.props.indexar).toBe(false);
+    expect(html).toContain('name="robots" content="noindex, nofollow"');
+    expect(html).not.toContain('rel="canonical"');
+    expect(html).not.toContain("<footer");
+    expect(html).toContain("Veja as condições");
+    expect(html).toContain('href="#aba-nome-da-crianca"');
+    expect(html).toContain("Todos os detalhes do produto");
+    expect(html).toContain('href="/loja/descricao/tabuleiro-vermelho-3.jpg"');
+    expect(html).toContain("Sayuri e Murilo com poucas letras");
+    expect(html).toContain("Ampliar imagem");
+    expect(html).toContain(
+      "Consulte prazos de preparação, retorno de encomenda e atendimento",
+    );
+    expect(html).toContain(`Foto 1 de ${tabuleiro.fotos.length}`);
+    expect(html).toContain(TITULO_AVISO_APP);
+    expect(html).toContain(TEXTO_AVISO_APP);
+    expect(html).toContain("A chegada");
+    expect(html).toContain('id="perguntas"');
+    expect(html).toContain("Ainda ficou com dúvida?");
 
     [
-      CabecalhoPresente,
-      HeroPresente,
-      PilaresPresente,
-      DoisJeitos,
-      ProvasESacola,
-      HistoriaCompacta,
-      Perguntas,
-      FechamentoPresente,
-    ].forEach((Componente) => {
-      expect(
-        encontrarNaArvore(arvore, (no) => no.type === Componente),
-      ).not.toBeNull();
+      renderToStaticMarkup(<CabecalhoPresente />),
+      renderToStaticMarkup(
+        <HeroPresente destinoCondicoes="#aba-nome-da-crianca" />,
+      ),
+      renderToStaticMarkup(<PilaresPresente />),
+      renderToStaticMarkup(<HistoriaCompacta />),
+      renderToStaticMarkup(<ProvasESacola />),
+      renderToStaticMarkup(<FechamentoPresente />),
+    ].forEach((blocoHtml) => {
+      expect(blocoHtml.toLowerCase()).not.toContain("frete grátis");
     });
   });
 

@@ -32,7 +32,7 @@ function CabecalhoPresente() {
               {tabuleiro.parcelas.vezes}x de{" "}
               {formatarReais(tabuleiro.parcelas.valor)}
             </strong>
-            <span>Frete grátis · Nome sem custo</span>
+            <span>Feito sob encomenda · Nome sem custo</span>
           </p>
           <a
             className={`${landing.botao} ${landing.botaoCompacto}`}

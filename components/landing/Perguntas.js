@@ -30,7 +30,7 @@ export const PERGUNTAS = [
   {
     pergunta: "Posso escolher as cores das letras?",
     resposta:
-      "Não. As letras saem com cores sortidas, têm cerca de 3 cm de altura e podem vir alinhadas ou espalhadas para ocupar o espaço da peça. Cabe um nome só, com até 10 letras, sem números, símbolos ou desenhos.",
+      "Não. As letras saem com cores sortidas, têm cerca de 3 cm de altura e podem vir alinhadas ou espalhadas para ocupar o espaço da peça. Cabe um nome só, com até 10 letras (com ou sem acento), sem números, símbolos ou desenhos.",
   },
   {
     pergunta: "O nome vem impresso ou em adesivo?",
@@ -45,7 +45,7 @@ export const PERGUNTAS = [
   {
     pergunta: "Em quantos aparelhos posso usar o aplicativo?",
     resposta:
-      "O código de ativação do seu pedido (disponível em Minha conta) permite ativar o aplicativo em até 2 dispositivos Android permanentes (por exemplo, no celular e no tablet da família; a versão para Apple ainda não está disponível e chegará em breve). Além disso, qualquer outro aparelho Android compatível pode baixar o app e usar por até 3 dias grátis — uma opção excelente para quando um amigo vier brincar em casa e quiser testar a Realidade Aumentada com o seu tabuleiro.",
+      "O código de ativação do seu pedido (disponível em Minha conta) permite ativar o aplicativo em até 2 dispositivos permanentes (por exemplo, no celular e no tablet da família). Além disso, qualquer outro aparelho compatível pode baixar o app e usar por até 3 dias grátis — uma opção excelente para quando um amigo vier brincar em casa e quiser testar a Realidade Aumentada com o seu tabuleiro. Consulte as plataformas e os requisitos técnicos na descrição do produto ou na aba Aplicativo 3D.",
   },
   {
     pergunta: "O que fazer se eu perder ou trocar de celular ou tablet?",
@@ -55,22 +55,22 @@ export const PERGUNTAS = [
   {
     pergunta: "Como ativo o aplicativo?",
     resposta:
-      "Baixe o app Super Pista na Google Play Store — no momento disponível apenas para Android (a versão para Apple ainda não está disponível e chegará em breve). Você pode testar grátis por 3 dias em aparelhos Android compatíveis. Após a confirmação do pagamento, enviamos o código de ativação para o e-mail informado na compra. Ele também fica disponível no seu pedido e em Minha conta. Para liberar o acesso definitivo em até 2 dispositivos, faça login no aplicativo e digite esse código.",
+      "Baixe o app Super Pista na loja de aplicativos indicada na descrição do produto ou na aba Aplicativo 3D. Você pode testar grátis por 3 dias em aparelhos compatíveis. Após a confirmação do pagamento, enviamos o código de ativação para o e-mail informado na compra. Ele também fica disponível no seu pedido e em Minha conta. Para liberar o acesso definitivo em até 2 dispositivos, faça login no aplicativo e digite esse código.",
   },
   {
     pergunta: "Funciona no meu celular?",
     resposta:
-      "No momento, o aplicativo Super Pista está disponível apenas para Android na Google Play Store (celular e tablet). A versão para Apple (iOS / App Store) ainda não está disponível e chegará em breve. Antes de comprar, confira na Play Store se o seu aparelho Android é compatível. Mesmo sem o aplicativo, o tabuleiro funciona normalmente como brinquedo físico.",
+      "Confira as plataformas disponíveis e os requisitos mínimos de aparelho na descrição do produto ou na aba Aplicativo 3D antes de comprar, e verifique também a compatibilidade diretamente na loja de aplicativos do seu celular ou tablet. Mesmo sem o aplicativo, o tabuleiro funciona normalmente como brinquedo físico.",
   },
   {
     pergunta: "Precisa de internet?",
     resposta:
-      "Para o tabuleiro físico, não precisa de nenhuma tela ou conexão. Para o aplicativo (disponível para Android; Apple em breve), a internet só é necessária na primeira vez para baixar na Google Play Store, criar a conta e ativar o código. Depois de ativado, a Realidade Aumentada funciona 100% offline, direto no aparelho, sem precisar de Wi-Fi ou dados móveis — perfeito para viagens e passeios.",
+      "Para o tabuleiro físico, não precisa de nenhuma tela ou conexão. Para o aplicativo, a internet só é necessária na primeira vez para baixar o app, criar a conta e ativar o código. Depois de ativado, a Realidade Aumentada funciona 100% offline, direto no aparelho, sem precisar de Wi-Fi ou dados móveis — perfeito para viagens e passeios.",
   },
   {
     pergunta: "Em quanto tempo chega?",
     resposta:
-      "O Super Pista é produzido sob encomenda (são até 2 dias úteis para produção), e o prazo total soma a produção e o transporte para a sua região. O código de rastreio vai por e-mail assim que o pedido é enviado.",
+      "Todos os pedidos possuem prazo interno de até 2 dias úteis para produção, separação, conferência e despacho após a confirmação do pagamento. Pedidos concluídos até as 12 horas do dia útil (fuso horário de Brasília) contam esse dia como marco inicial para os próximos 2 dias úteis; nossos despachos saem de São Paulo - SP e feriados locais podem interferir. O prazo de entrega dos Correios ou da transportadora passa a contar após o despacho, somando-se ao prazo interno de preparação. Após o envio, o código de rastreamento é enviado por e-mail ou WhatsApp (quando informado).",
   },
   {
     pergunta: "E se não for o que eu esperava?",

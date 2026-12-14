@@ -8,22 +8,28 @@ import VideoEmLoop from "components/midia/VideoEmLoop.js";
 
 const CRIANCAS = [
   {
-    arquivo: "nome-celinha",
+    src: "/home/nome-sandrinho.mp4",
+    poster: "/home/nome-sandrinho-poster.webp",
+    rotulo: "Menino mostrando a peça do tabuleiro que tem o nome Sandrinho.",
+  },
+  {
+    src: "/landing/nome-celinha.mp4",
+    poster: "/landing/nome-celinha-poster.webp",
     rotulo: "Menina sorrindo com a peça do tabuleiro que tem o nome Celinha.",
   },
   {
-    arquivo: "nome-yumi",
-    rotulo: "Menina segurando a peça do tabuleiro com o nome Yumi.",
-  },
-  {
-    arquivo: "nome-amanda",
-    rotulo: "Menina mostrando a peça do tabuleiro com o nome Amanda.",
+    src: "/home/nome-rafinha.mp4",
+    poster: "/home/nome-rafinha-poster.webp",
+    rotulo: "Dois meninos mostrando a peça do tabuleiro com o nome Rafinha.",
   },
 ];
 
 // O botão usa o nome que acabou de ser escrito: é a cidade que a pessoa está
 // imaginando. Só o visual: nada é enviado ainda.
-function Personalizacao() {
+function Personalizacao({
+  destinoCondicoes = "#aba-nome-da-crianca",
+  aoAbrirCondicoes = null,
+}) {
   const { nome, artigo, mudarNome, escolherArtigo } = useNomeDaCrianca();
   const nomeEscrito =
     nome && nome[0].toUpperCase() + nome.slice(1).toLowerCase();
@@ -51,8 +57,20 @@ function Personalizacao() {
             aoEscolherArtigo={escolherArtigo}
           />
 
+          {destinoCondicoes && (
+            <div className={estilos.condicoesAtalho}>
+              <a
+                className={estilos.botaoCondicoes}
+                href={destinoCondicoes}
+                onClick={() => aoAbrirCondicoes?.()}
+              >
+                Veja as condições
+              </a>
+            </div>
+          )}
+
           <div className={estilos.chamada}>
-            <BotaoComprar>
+            <BotaoComprar className={estilos.botaoGrande}>
               {nomeEscrito
                 ? `Quero o nome ${nomeEscrito} na cidade`
                 : "Quero esse nome na cidade"}
@@ -70,12 +88,12 @@ function Personalizacao() {
           {CRIANCAS.map((crianca) => (
             <li
               className={`${estilos.caixaMidia} ${estilos.crianca}`}
-              key={crianca.arquivo}
+              key={crianca.src}
             >
               <VideoEmLoop
                 className={estilos.preencher}
-                src={`/landing/${crianca.arquivo}.mp4`}
-                poster={`/landing/${crianca.arquivo}-poster.webp`}
+                src={crianca.src}
+                poster={crianca.poster}
                 rotulo={crianca.rotulo}
               />
             </li>

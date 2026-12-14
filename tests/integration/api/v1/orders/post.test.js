@@ -208,7 +208,7 @@ describe("POST /api/v1/orders", () => {
 
       const response = await postOrder(
         orchestrator.buildOrderInput({
-          items: [{ slug: "kit-de-carrinhos", quantity: 1 }],
+          items: [{ slug: "tabuleiro-azul", quantity: 1 }],
         }),
       );
 

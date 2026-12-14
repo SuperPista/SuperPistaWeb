@@ -115,10 +115,7 @@ async function getHandler(request, response) {
     "Content-Disposition",
     `attachment; filename="${filename}"`,
   );
-  response.setHeader(
-    "Cache-Control",
-    "no-store, no-cache, max-age=0, must-revalidate",
-  );
+  controller.setNoStoreHeaders(response);
 
   await auditLog.record({
     action: "user.exported",

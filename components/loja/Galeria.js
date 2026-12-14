@@ -7,15 +7,18 @@ import { classeDaFoto } from "components/loja/Retrato.js";
 // As fotos do produto: uma grande e, quando há mais de uma, as miniaturas
 // embaixo. A arte recortada, sem fundo, aparece inteira; as fotos preenchem a
 // moldura. Imagem que ainda não é a foto de verdade leva o aviso embaixo.
-function Galeria({ produto }) {
+function Galeria({ produto, escuro = false }) {
   const { fotos } = produto;
   const [indice, setIndice] = useState(0);
   const foto = fotos[indice];
 
-  const classeGaleria =
-    fotos.length > 1
-      ? `${estilos.galeria} ${estilos.galeriaComMiniaturas}`
-      : estilos.galeria;
+  const classeGaleria = [
+    estilos.galeria,
+    fotos.length > 1 ? estilos.galeriaComMiniaturas : "",
+    escuro ? estilos.galeriaEscura : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div className={classeGaleria}>

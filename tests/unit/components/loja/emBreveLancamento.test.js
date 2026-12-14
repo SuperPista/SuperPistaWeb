@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import CartaoDoProduto from "components/loja/CartaoDoProduto.js";
 import Compra, {
   artigoDaEntrada,
   criarUnidade,
@@ -29,18 +30,19 @@ describe("Cards de breve lançamento, valores previstos e personalização em Co
       );
       expect(html).toContain(`--cor-tema:${cor}`);
       expect(html).toContain(`href="${linkDoProduto(SLUG_DO_TABULEIRO)}"`);
+      expect(html).not.toContain("Colocar no carrinho");
     },
   );
 
-  test("tabuleiro-amarelo mantém o card padrão de Em breve intacto", () => {
+  test("tabuleiro-amarelo está à venda com prévia tema amarelo e botão de carrinho", () => {
     const html = renderToStaticMarkup(
       <Compra produto={produtoPorSlug("tabuleiro-amarelo")} compacto />,
     );
 
-    expect(html).toContain(
-      "Em breve na loja: este produto ainda não está à venda.",
-    );
-    expect(html).not.toContain("Atenção para não comprar errado:");
+    expect(html).toContain("Colocar no carrinho");
+    expect(html).toContain('fill="#7de8d8"');
+    expect(html).toContain("12x de");
+    expect(html).not.toContain("Em breve na loja");
   });
 
   test.each([
@@ -52,16 +54,15 @@ describe("Cards de breve lançamento, valores previstos e personalização em Co
     ["kit-carrinhos-liga-da-justica", formatarReais(6990)],
     ["kit-de-blocos", formatarReais(6990)],
   ])(
-    "%s exibe valor previsto (%s), aviso e pagamento futuro sem liberar carrinho",
+    "%s está à venda (%s) com botão de carrinho e sem bloco Em breve",
     (slug, valorEsperado) => {
       const html = renderToStaticMarkup(
         <Compra produto={produtoPorSlug(slug)} compacto />,
       );
 
       expect(html).toContain(valorEsperado);
-      expect(html).toContain("Atenção:");
-      expect(html).toContain("Pix, boleto ou cartão em até 12x");
-      expect(html).not.toContain("Colocar no carrinho");
+      expect(html).toContain("Colocar no carrinho");
+      expect(html).not.toContain("Em breve na loja");
     },
   );
 
@@ -77,7 +78,7 @@ describe("Cards de breve lançamento, valores previstos e personalização em Co
     expect(html).toContain(economia);
   });
 
-  test("kit-super-duplo informa as três combinações possíveis mesmo em Em breve", () => {
+  test("kit-super-duplo à venda exibe combinação, prévia por tema e botão de carrinho", () => {
     const html = renderToStaticMarkup(
       <Compra produto={produtoPorSlug("kit-super-duplo")} compacto />,
     );
@@ -85,23 +86,53 @@ describe("Cards de breve lançamento, valores previstos e personalização em Co
     expect(html).toContain("1 Tabuleiro Vermelho + 1 Tabuleiro Amarelo");
     expect(html).toContain("2 Tabuleiros Vermelhos");
     expect(html).toContain("2 Tabuleiros Amarelos");
+    expect(html).toContain('fill="#ffd100"');
+    expect(html).toContain('fill="#7de8d8"');
+    expect(html).toContain("Colocar no carrinho");
   });
 
-  test("permite escolher nomes diferentes para várias unidades no produto à venda", () => {
+  test("vitrine libera compra direta para brinquedos avulsos e mantém Em breve só para verde e azul", () => {
+    const htmlAvulso = renderToStaticMarkup(
+      <CartaoDoProduto produto={produtoPorSlug("kit-de-carrinhos")} />,
+    );
+    expect(htmlAvulso).toContain("Colocar no carrinho");
+    expect(htmlAvulso).not.toContain("Em breve");
+
+    ["tabuleiro-amarelo", "kit-super-duplo", "kit-tabuleiro-amarelo"].forEach(
+      (slug) => {
+        const htmlItem = renderToStaticMarkup(
+          <CartaoDoProduto produto={produtoPorSlug(slug)} />,
+        );
+        expect(htmlItem).toContain("Ver produto");
+        expect(htmlItem).not.toContain("Em breve");
+      },
+    );
+
+    ["tabuleiro-verde", "tabuleiro-azul"].forEach((slug) => {
+      const htmlEmBreve = renderToStaticMarkup(
+        <CartaoDoProduto produto={produtoPorSlug(slug)} />,
+      );
+      expect(htmlEmBreve).toContain("Em breve");
+      expect(htmlEmBreve).toContain("Ver produto");
+    });
+  });
+
+  test("orienta compra separada para múltiplos nomes e exibe sem nome na prévia vazia", () => {
     const html = renderToStaticMarkup(
       <Compra produto={produtoPorSlug(SLUG_DO_TABULEIRO)} compacto />,
     );
 
-    expect(html).toContain("Escolher nomes diferentes para cada unidade");
+    expect(html).not.toContain("Escolher nomes diferentes para cada unidade");
+    expect(html).toContain(
+      "Para presentear crianças diferentes ou combinar temas",
+    );
+    expect(html).toContain("SEM NOME");
+    expect(html).toContain("DEFINIDO");
   });
 
   test("combo com dois tabuleiros exibe seletor de combinação e um campo de nome por tabuleiro", () => {
-    const comboDisponivel = {
-      ...produtoPorSlug("kit-super-duplo"),
-      emBreve: false,
-    };
     const html = renderToStaticMarkup(
-      <Compra produto={comboDisponivel} compacto />,
+      <Compra produto={produtoPorSlug("kit-super-duplo")} compacto />,
     );
 
     expect(html).toContain("Combinação dos tabuleiros do kit");

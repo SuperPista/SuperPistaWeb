@@ -23,6 +23,12 @@ const DESENHOS = {
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   fechar: <path d="M6 6l12 12M18 6 6 18" />,
   seta: <path d="M6 9.5l6 6 6-6" />,
+  atualizar: (
+    <>
+      <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+      <path d="M21 3v6h-6" />
+    </>
+  ),
   instagram: (
     <>
       <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5" />

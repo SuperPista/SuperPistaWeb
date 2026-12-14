@@ -53,7 +53,8 @@ describe("Manual do tabuleiro (/manual)", () => {
     const html = renderToStaticMarkup(<ManualDoUsuario />);
 
     expect(html).toContain(TITULO_AVISO_APP);
-    expect(html).toContain("Apple em breve");
+    expect(html).toContain("lançamento para Apple (iOS)");
+    expect(html).toContain("versão Apple — em breve");
     expect(html).toContain("A partir de 4 anos");
     expect(html).toContain("A partir de 6 anos");
     expect(html).toContain("Android 7.0 (Nougat) ou superior");

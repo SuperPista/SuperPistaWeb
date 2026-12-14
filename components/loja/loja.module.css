@@ -374,6 +374,73 @@
   opacity: 0.6;
 }
 
+.adminTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.adminBusca {
+  display: grid;
+  gap: 8px;
+  max-width: 480px;
+  margin-top: 22px;
+}
+
+.adminContaPlaca {
+  max-width: 640px;
+  margin-top: 26px;
+}
+
+.adminAbasLinha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.adminAbasLinha .filtros {
+  margin-top: 0;
+}
+
+.botaoAtualizar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 11px;
+}
+
+.botaoAtualizar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.iconeGirando {
+  animation: girar 750ms linear infinite;
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconeGirando {
+    animation: none;
+  }
+}
+
+.adminFeedback {
+  margin-top: 18px;
+}
+
 /* ---------- página do produto ---------- */
 
 .produtoTopo {
@@ -437,6 +504,9 @@
 .fotoNota {
   margin: 0;
   color: var(--cinza);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .miniaturas {
@@ -468,6 +538,32 @@
   inset: auto 0 0;
   height: 7px;
   background-color: var(--vermelho);
+}
+
+.galeriaEscura {
+  position: static;
+}
+
+.galeriaEscura .fotoPrincipal {
+  border-color: var(--branco);
+  box-shadow: 10px 10px 0 var(--amarelo);
+}
+
+.galeriaEscura .fotoNota {
+  color: rgb(255 255 255 / 80%);
+}
+
+.galeriaEscura .miniatura {
+  border-color: var(--branco);
+}
+
+.galeriaEscura .miniatura[aria-pressed="true"]::after {
+  background-color: var(--amarelo);
+}
+
+.galeriaEscura .miniatura:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
 }
 
 .compra {
@@ -601,6 +697,25 @@
   .nomeCampo {
     grid-column: 1 / -1;
   }
+}
+
+.condicoesAtalho {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+
+.nomeCaixa a:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 4px;
+}
+
+.nomeCaixaNota {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: rgb(255 255 255 / 86%);
+  font-size: 0.96rem;
+  line-height: 1.45;
 }
 
 .nomeOpcao {
@@ -1155,8 +1270,19 @@
 .resumoItem {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2px 16px;
-  line-height: 1.35;
+  gap: 4px 16px;
+  line-height: 1.4;
+}
+
+@media (min-width: 900px) {
+  .resumoItens {
+    gap: 16px;
+  }
+
+  .resumoItem + .resumoItem {
+    padding-top: 14px;
+    border-top: 1px dashed rgb(0 0 0 / 28%);
+  }
 }
 
 .resumoItem strong {

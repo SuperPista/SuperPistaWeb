@@ -28,7 +28,7 @@ function HistoriaCompacta() {
             </p>
             <p className={landing.corpo}>
               Cada unidade é feita sob encomenda, revisada antes do envio e
-              entregue com frete grátis e sete dias corridos para devolução.
+              conta com sete dias corridos para devolução.
             </p>
           </div>
         </div>

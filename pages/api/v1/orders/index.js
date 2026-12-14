@@ -27,6 +27,7 @@ async function getHandler(request, response) {
     orders,
   );
 
+  controller.setNoStoreHeaders(response);
   return response.status(200).json(secureOutputValues);
 }
 
@@ -37,5 +38,6 @@ async function postHandler(request, response) {
   const checkout = await payment.openCheckout(prepared);
   const createdOrder = await order.create(prepared, checkout);
 
+  controller.setNoStoreHeaders(response);
   return response.status(201).json(order.toPublic(createdOrder));
 }

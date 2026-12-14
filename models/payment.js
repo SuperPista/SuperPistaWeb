@@ -164,6 +164,45 @@ async function openCheckout(prepared) {
   };
 }
 
+async function sendPendingActivationEmail(orderObject) {
+  if (orderObject.status !== "paid" || orderObject.activation_email_sent_at) {
+    return;
+  }
+
+  try {
+    await orderEmail.sendActivationCodes(orderObject.abacatepay_checkout_id);
+  } catch (error) {
+    // A página continua mostrando o pagamento confirmado e o código.
+    // Outra consulta ou a reentrega do webhook pode tentar o envio de novo.
+    console.error({
+      name: "ActivationEmailError",
+      orderId: orderObject.id,
+      underlyingErrorName: error?.name,
+    });
+  }
+}
+
+async function applyCheckoutStatus(foundOrder) {
+  const checkout = await abacatepay.getCheckout(
+    foundOrder.abacatepay_checkout_id,
+  );
+  const status = STATUS_FROM_CHECKOUT[checkout?.status];
+  let currentOrder = foundOrder;
+
+  if (status) {
+    currentOrder =
+      (await order.transitionByCheckoutId(
+        foundOrder.abacatepay_checkout_id,
+        status,
+      )) || (await order.findOneById(foundOrder.id));
+  }
+
+  return {
+    order: currentOrder,
+    checkoutStatus: checkout?.status || null,
+  };
+}
+
 // Pergunta à AbacatePay como está o pagamento de um pedido que ainda espera
 // por ele. O webhook não chega ao localhost e pode atrasar, então a página do
 // pedido não depende só dele. Uma falha aqui não impede de mostrar o pedido.
@@ -172,18 +211,7 @@ async function refresh(foundOrder) {
 
   if (foundOrder.status === "pending") {
     try {
-      const checkout = await abacatepay.getCheckout(
-        foundOrder.abacatepay_checkout_id,
-      );
-      const status = STATUS_FROM_CHECKOUT[checkout?.status];
-
-      if (status) {
-        currentOrder =
-          (await order.transitionByCheckoutId(
-            foundOrder.abacatepay_checkout_id,
-            status,
-          )) || (await order.findOneById(foundOrder.id));
-      }
+      ({ order: currentOrder } = await applyCheckoutStatus(foundOrder));
     } catch (error) {
       console.error({
         name: "PaymentRefreshError",
@@ -192,24 +220,60 @@ async function refresh(foundOrder) {
     }
   }
 
-  if (
-    currentOrder.status === "paid" &&
-    !currentOrder.activation_email_sent_at
-  ) {
-    try {
-      await orderEmail.sendActivationCodes(currentOrder.abacatepay_checkout_id);
-    } catch (error) {
-      // A página continua mostrando o pagamento confirmado e o código.
-      // Outra consulta ou a reentrega do webhook pode tentar o envio de novo.
-      console.error({
-        name: "ActivationEmailError",
-        orderId: currentOrder.id,
-        underlyingErrorName: error?.name,
-      });
+  await sendPendingActivationEmail(currentOrder);
+
+  return currentOrder;
+}
+
+// Consulta a AbacatePay sob demanda no painel administrativo, inclusive para
+// pedidos já pagos (por exemplo, para recuperar um webhook de estorno perdido).
+async function syncOrder(foundOrder) {
+  const previousStatus = foundOrder.status;
+  const { order: currentOrder, checkoutStatus } =
+    await applyCheckoutStatus(foundOrder);
+
+  await sendPendingActivationEmail(currentOrder);
+
+  return {
+    order: currentOrder,
+    previousStatus,
+    checkoutStatus,
+    changed: currentOrder.status !== previousStatus,
+  };
+}
+
+const BULK_SYNC_BATCH_SIZE = 5;
+
+// Confere na AbacatePay todos os pedidos que ainda estão como `pending`.
+// Útil em desenvolvimento (sem webhook) e para recuperar confirmações em lote.
+async function syncPendingOrders() {
+  const pendingOrders = await order.findByStatus("pending");
+  const changes = [];
+  let failed = 0;
+
+  for (let i = 0; i < pendingOrders.length; i += BULK_SYNC_BATCH_SIZE) {
+    const batch = pendingOrders.slice(i, i + BULK_SYNC_BATCH_SIZE);
+    const results = await Promise.allSettled(
+      batch.map((pendingOrder) => syncOrder(pendingOrder)),
+    );
+
+    for (const result of results) {
+      if (result.status === "fulfilled") {
+        if (result.value.changed) {
+          changes.push(result.value);
+        }
+      } else {
+        failed += 1;
+      }
     }
   }
 
-  return currentOrder;
+  return {
+    checked: pendingOrders.length,
+    updated: changes.length,
+    failed,
+    changes,
+  };
 }
 
 // Trata um evento do webhook, já autenticado. Evento de outro tipo, ou de um
@@ -240,6 +304,8 @@ async function handleWebhookEvent(event) {
 const payment = {
   openCheckout,
   refresh,
+  syncOrder,
+  syncPendingOrders,
   handleWebhookEvent,
   maxInstallments,
   productIdVariable,

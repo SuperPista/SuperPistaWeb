@@ -18,15 +18,15 @@ async function patchHandler(request, response) {
 
   await activation.activateUserByUserId(validActivationToken.user_id);
 
-  const usedActivationToken =
-    await activation.markTokenAsUsed(activationTokenId);
-
-  await auditLog.record({
-    action: "user.activated",
-    actorUserId: validActivationToken.user_id,
-    targetUserId: validActivationToken.user_id,
-    ip: controller.getClientIp(request),
-  });
+  const [usedActivationToken] = await Promise.all([
+    activation.markTokenAsUsed(activationTokenId),
+    auditLog.record({
+      action: "user.activated",
+      actorUserId: validActivationToken.user_id,
+      targetUserId: validActivationToken.user_id,
+      ip: controller.getClientIp(request),
+    }),
+  ]);
 
   const secureOutputValues = authorization.filterOutput(
     userTryingToPatch,
@@ -34,9 +34,6 @@ async function patchHandler(request, response) {
     usedActivationToken,
   );
 
-  response.setHeader(
-    "Cache-Control",
-    "no-store, no-cache, max-age=0, must-revalidate",
-  );
+  controller.setNoStoreHeaders(response);
   return response.status(200).json(secureOutputValues);
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/loja/descricao.module.css";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
-import { LINK_MANUAL } from "components/loja/links.js";
+import { LINK_ENTREGA, LINK_MANUAL } from "components/loja/links.js";
 
 const SPEC_HOT_WHEELS_1 = {
   titulo: "Carrinho Hot Wheels Sortido (1 unidade)",
@@ -185,6 +185,7 @@ function DetalhesDoKit({ produto }) {
               <a href="#conteudo-kit">Conteúdo do kit</a>
               <a href="#detalhes-tabuleiros">Sobre os tabuleiros</a>
               <a href="#devolucao">Devolução e atendimento</a>
+              <Link href={LINK_ENTREGA}>Entrega e envio</Link>
               <Link href={LINK_MANUAL}>Manual completo</Link>
             </nav>
           )}
@@ -216,7 +217,9 @@ function DetalhesDoKit({ produto }) {
                 <p>
                   Cada tabuleiro tem 4 peças de 38 × 38 cm (76 × 76 cm montado),
                   acompanha 1 sacola reforçada com QR Code para o manual e é
-                  produzido sob encomenda (sem estoque em lojas físicas).
+                  produzido sob encomenda (até 2 dias úteis para fabricação,
+                  preparação e despacho após a confirmação do pagamento; sem
+                  estoque em lojas físicas).
                 </p>
               </div>
               <div className={estilos.instrucao}>
@@ -231,9 +234,10 @@ function DetalhesDoKit({ produto }) {
               <div className={estilos.instrucao}>
                 <h4>Nome da criança gratuito</h4>
                 <p>
-                  Opcional e sem custo extra: até 10 letras (de A a Z, sem
-                  acentos ou símbolos), com cerca de 3 cm em cores sortidas na
-                  peça 4. Sem nome, vai com a marca Super Pista.
+                  Opcional e sem custo extra: até 10 letras (de A a Z, com ou
+                  sem acento, sem números ou símbolos), com cerca de 3 cm em
+                  cores sortidas na peça 4. Sem nome, vai com a marca Super
+                  Pista.
                 </p>
               </div>
               <div className={estilos.instrucao}>
@@ -271,7 +275,11 @@ function DetalhesDoKit({ produto }) {
           <p>
             Fale com a equipe Super Pista pelo e-mail{" "}
             <a href="mailto:contato@superpista.com">contato@superpista.com</a>{" "}
-            (retorno em até 2 dias úteis).
+            (retorno em até 2 dias úteis). Consulte também a nossa{" "}
+            <Link href={LINK_ENTREGA}>
+              Política de Entrega e Prazo de Envio
+            </Link>
+            .
           </p>
         </section>
       </div>

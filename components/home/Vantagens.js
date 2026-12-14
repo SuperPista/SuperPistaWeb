@@ -5,10 +5,11 @@ import estilos from "components/home/home.module.css";
 // Fica numa faixa de asfalto colada no herói, com um traço amarelo de pista
 // antes de cada item.
 const VANTAGENS = [
-  { titulo: "Frete grátis", texto: "Para todo o Brasil." },
+  { titulo: "Entrega nacional", texto: "Envio para todo o Brasil." },
   {
     titulo: "Feito sob encomenda",
-    texto: "Com o nome da criança, sem custo.",
+    texto:
+      "Nome da criança sem custo; preparo e despacho em até 2 dias úteis após o pagamento.",
   },
   {
     titulo: "Sete dias para devolver",

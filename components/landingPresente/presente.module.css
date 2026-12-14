@@ -183,8 +183,10 @@
 
 .quadroLegenda {
   margin: 0;
-  color: rgb(255 255 255 / 72%);
-  font-size: 0.92rem;
+  color: var(--branco);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 /* ---------- cartão interativo de compra no hero ---------- */
@@ -235,9 +237,13 @@
 
 .personalizarTexto p {
   margin: 0;
-  color: rgb(255 255 255 / 76%);
-  font-size: 0.94rem;
-  line-height: 1.45;
+  color: rgb(255 255 255 / 86%);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.condicoesAtalho {
+  margin-top: 16px;
 }
 
 .campoEnvoltorio {
@@ -346,8 +352,8 @@
 .pilar p {
   margin: 0;
   color: var(--cinza);
-  font-size: 0.94rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 /* ---------- dois jeitos de brincar (comparativo) ---------- */
@@ -427,6 +433,8 @@
   margin: 0;
   padding: 20px 22px 22px 38px;
   color: var(--cinza);
+  font-size: 1.02rem;
+  line-height: 1.55;
 }
 
 .modoLista strong {
@@ -480,8 +488,10 @@
 }
 
 .cartaoVideo figcaption {
-  color: rgb(255 255 255 / 80%);
-  font-size: 0.9rem;
+  color: var(--branco);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .sacolaGrade {
@@ -564,14 +574,16 @@
 }
 
 .cenariosTags li {
-  padding: 5px 11px;
-  border: 2px solid rgb(255 255 255 / 35%);
-  font-size: 0.9rem;
+  padding: 6px 12px;
+  border: 2px solid rgb(255 255 255 / 45%);
+  font-size: 0.98rem;
 }
 
 .notaSacola {
   margin: 0;
-  color: rgb(255 255 255 / 65%);
+  color: rgb(255 255 255 / 86%);
+  font-size: 1.02rem;
+  line-height: 1.45;
 }
 
 /* ---------- história curta do criador ---------- */
@@ -620,18 +632,23 @@
 
 @media (min-width: 860px) {
   .fechamento {
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   }
 }
 
 .fechamentoPrevia {
   display: grid;
   justify-items: center;
-  gap: 14px;
+  gap: 18px;
+}
+
+.fechamentoGaleria {
+  width: 100%;
+  text-align: left;
 }
 
 .fechamentoMedalhao {
-  width: min(250px, 100%);
+  width: min(210px, 100%);
 }
 
 .editarNomeLink {

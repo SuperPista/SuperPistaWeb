@@ -156,6 +156,33 @@ describe("models/authorization.js", () => {
       });
       expect(result).not.toHaveProperty("payment_url");
     });
+
+    test("`update:order:all` formats a single order without the payment link", () => {
+      const result = authorization.filterOutput(
+        { features: ["update:order:all"] },
+        "update:order:all",
+        {
+          id: "order",
+          code: "SP-7KQ2MX",
+          status: "refunded",
+          customer_email: "marina@example.com",
+          customer_phone: "11987654321",
+          customer_tax_id: "52998224725",
+          payment_url: "https://app.abacatepay.com/pay/bill_abc",
+        },
+      );
+
+      expect(result).toMatchObject({
+        id: "order",
+        code: "SP-7KQ2MX",
+        status: "refunded",
+        customer_email: "marina@example.com",
+        customer_phone: "11987654321",
+        customer_tax_id: "52998224725",
+        activation_codes: [],
+      });
+      expect(result).not.toHaveProperty("payment_url");
+    });
   });
 
   describe(".can() with `delete:user`", () => {
