@@ -228,27 +228,30 @@ de R$ 20,83.
 
 ## API
 
-| Endpoint                                | Descrição                           |
-| --------------------------------------- | ----------------------------------- |
-| `GET /api/v1/status`                    | Status do sistema e do banco        |
-| `POST /api/v1/users`                    | Cria uma conta                      |
-| `GET /api/v1/users/[username]`          | Dados de um usuário (com sessão)    |
-| `PATCH /api/v1/users/[username]`        | Atualiza username ou e-mail         |
-| `DELETE /api/v1/users/[username]`       | Exclui a conta                      |
-| `GET /api/v1/user`                      | Usuário da sessão atual             |
-| `POST /api/v1/user/password`            | Troca a senha, pedindo a atual      |
-| `GET /api/v1/user/export`               | Baixa os dados da conta (LGPD)      |
-| `POST /api/v1/sessions`                 | Login                               |
-| `DELETE /api/v1/sessions`               | Logout                              |
-| `PATCH /api/v1/activations/[token_id]`  | Ativa a conta pelo token do e-mail  |
-| `POST /api/v1/password-resets`          | Envia o link de senha nova          |
-| `PATCH /api/v1/password-resets/[token]` | Grava a senha nova pelo link        |
-| `POST /api/v1/orders`                   | Grava o pedido e abre o pagamento   |
-| `GET /api/v1/orders`                    | Lista os pedidos (`read:order:all`) |
-| `GET /api/v1/orders/[id]`               | Pedido, para quem tem o link        |
-| `POST /api/v1/webhooks/abacatepay`      | Avisos de pagamento da AbacatePay   |
-| `GET /api/v1/zip-codes/[zip_code]`      | Endereço de um CEP, pela ViaCEP     |
-| `POST /api/v1/migrations`               | Aplica migrations                   |
+| Endpoint                                | Descrição                                                       |
+| --------------------------------------- | --------------------------------------------------------------- |
+| `GET /api/v1/status`                    | Status do sistema e do banco                                    |
+| `POST /api/v1/users`                    | Cria uma conta                                                  |
+| `GET /api/v1/users/[username]`          | Dados de um usuário (com sessão)                                |
+| `PATCH /api/v1/users/[username]`        | Atualiza username ou e-mail                                     |
+| `DELETE /api/v1/users/[username]`       | Exclui a conta                                                  |
+| `GET /api/v1/user`                      | Usuário da sessão atual                                         |
+| `POST /api/v1/user/password`            | Troca a senha, pedindo a atual                                  |
+| `GET /api/v1/user/export`               | Baixa os dados da conta (LGPD)                                  |
+| `POST /api/v1/sessions`                 | Login                                                           |
+| `DELETE /api/v1/sessions`               | Logout                                                          |
+| `PATCH /api/v1/activations/[token_id]`  | Ativa a conta pelo token do e-mail                              |
+| `POST /api/v1/password-resets`          | Envia o link de senha nova                                      |
+| `PATCH /api/v1/password-resets/[token]` | Grava a senha nova pelo link                                    |
+| `POST /api/v1/orders`                   | Grava o pedido e abre o pagamento                               |
+| `GET /api/v1/orders`                    | Lista os pedidos (`read:order:all`)                             |
+| `POST /api/v1/orders/sync`              | Confere pendentes na AbacatePay e atualiza (`update:order:all`) |
+| `GET /api/v1/orders/[id]`               | Pedido, para quem tem o link                                    |
+| `PATCH /api/v1/orders/[id]`             | Cancela ou estorna manualmente (`update:order:all`)             |
+| `POST /api/v1/orders/[id]/sync`         | Ressincroniza pedido com a AbacatePay (`update:order:all`)      |
+| `POST /api/v1/webhooks/abacatepay`      | Avisos de pagamento da AbacatePay                               |
+| `GET /api/v1/zip-codes/[zip_code]`      | Endereço de um CEP, pela ViaCEP                                 |
+| `POST /api/v1/migrations`               | Aplica migrations                                               |
 
 O cadastro e o pedido de senha nova respondem igual exista a conta ou não, para não
 revelar quem é cliente. Os dois mandam no máximo um e-mail a cada 5 minutos por conta.
