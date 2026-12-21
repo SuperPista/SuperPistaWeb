@@ -75,11 +75,9 @@ describe("Landing page alternativa (/tabuleirob)", () => {
     );
     const htmlFechamento = renderToStaticMarkup(<FechamentoPresente />);
 
-    expect(htmlCabecalho).toContain(`total ${totalEsperado}`);
     expect(htmlCabecalho).toContain("à vista");
-    expect(htmlCabecalho).toContain("encargos financeiros");
 
-    [htmlHero, htmlFechamento].forEach((blocoPreco) => {
+    [htmlCabecalho, htmlHero, htmlFechamento].forEach((blocoPreco) => {
       expect(blocoPreco).toContain(`Valor total parcelado ${totalEsperado}`);
       expect(blocoPreco).toContain(AVISO_ENCARGOS_PARCELAMENTO);
     });

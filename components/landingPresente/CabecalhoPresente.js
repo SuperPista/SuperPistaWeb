@@ -3,7 +3,10 @@ import landing from "components/landing/landing.module.css";
 import estilos from "components/landingPresente/presente.module.css";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
-import { totalParcelado } from "components/loja/Preco.js";
+import {
+  AVISO_ENCARGOS_PARCELAMENTO,
+  totalParcelado,
+} from "components/loja/Preco.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 
@@ -31,12 +34,13 @@ function CabecalhoPresente() {
           <p className={`${estilos.cabecalhoPreco} ${landing.dado}`}>
             <strong>
               {tabuleiro.parcelas.vezes}x de{" "}
-              {formatarReais(tabuleiro.parcelas.valor)} (total{" "}
-              {formatarReais(totalParcelado(tabuleiro.parcelas))})
+              {formatarReais(tabuleiro.parcelas.valor)} ou{" "}
+              {formatarReais(tabuleiro.preco)} à vista
             </strong>
             <span>
-              ou {formatarReais(tabuleiro.preco)} à vista · com encargos
-              financeiros
+              Valor total parcelado{" "}
+              {formatarReais(totalParcelado(tabuleiro.parcelas))} ·{" "}
+              {AVISO_ENCARGOS_PARCELAMENTO}
             </span>
           </p>
           <a
