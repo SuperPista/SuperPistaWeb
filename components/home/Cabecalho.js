@@ -51,7 +51,7 @@ const GAVETA = "gaveta";
 // confunde as duas e avisa no console que a maior imagem está atrasada.
 function Cabecalho() {
   const router = useRouter();
-  const { entrou } = useConta();
+  const { entrou, usuario } = useConta();
   const idVitrine = useId();
   const idGaveta = useId();
   const cabecalho = useRef(null);
@@ -63,8 +63,12 @@ function Cabecalho() {
   const [vitrineJaAbriu, setVitrineJaAbriu] = useState(false);
 
   const produtos = todosOsProdutos();
+  const ehAdmin = Boolean(
+    usuario?.features?.includes("read:order:all") ||
+    usuario?.features?.includes("update:order:all"),
+  );
   const conta = entrou
-    ? { rotulo: "Minha conta", destino: LINK_CONTA }
+    ? { rotulo: ehAdmin ? "Painel admin" : "Minha conta", destino: LINK_CONTA }
     : { rotulo: "Login", destino: LINK_LOGIN };
 
   // "page" na própria página; "true" quando se está dentro dela, como na
@@ -241,7 +245,7 @@ function Cabecalho() {
                               <span className={landing.dado}>
                                 {produto.emBreve
                                   ? "Em breve"
-                                  : formatarReais(produto.preco)}
+                                  : `${formatarReais(produto.preco)} à vista`}
                               </span>
                             </Link>
                           </li>

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import payment from "models/payment.js";
 import {
   KITS,
   SLUG_DO_TABULEIRO,
@@ -38,6 +39,16 @@ describe("components/loja/catalogo.js", () => {
         expect(produto.resumo.length).toBeGreaterThan(0);
         expect(Number.isInteger(produto.preco)).toBe(true);
         expect(produto.preco).toBeGreaterThan(0);
+        expect(produto.parcelas).toEqual({
+          vezes: payment.maxInstallments(produto.preco),
+          valor: expect.any(Number),
+          total: expect.any(Number),
+        });
+        expect(Number.isInteger(produto.parcelas.valor)).toBe(true);
+        expect(Number.isInteger(produto.parcelas.total)).toBe(true);
+        expect(produto.garantias.join(" ").toLowerCase()).not.toContain(
+          "frete grátis",
+        );
         // os cartões, a sacola e a galeria contam com a primeira foto
         expect(produto.fotos.length).toBeGreaterThan(0);
         produto.fotos.forEach((foto) => {
@@ -78,12 +89,26 @@ describe("components/loja/catalogo.js", () => {
       });
     });
 
-    test("only the red board is for sale", () => {
+    test("red and yellow boards and all kits are for sale, keeping green and blue as Em breve", () => {
       const aVenda = todosOsProdutos()
         .filter((produto) => !produto.emBreve)
         .map((produto) => produto.slug);
+      const emBreve = todosOsProdutos()
+        .filter((produto) => produto.emBreve)
+        .map((produto) => produto.slug);
 
-      expect(aVenda).toEqual([SLUG_DO_TABULEIRO]);
+      expect(aVenda).toEqual([
+        SLUG_DO_TABULEIRO,
+        "tabuleiro-amarelo",
+        "kit-super-duplo",
+        "kit-tabuleiro-vermelho",
+        "kit-tabuleiro-amarelo",
+        "kit-de-carrinhos",
+        "carrinho-hot-wheels",
+        "kit-carrinhos-liga-da-justica",
+        "kit-de-blocos",
+      ]);
+      expect(emBreve).toEqual(["tabuleiro-verde", "tabuleiro-azul"]);
     });
 
     test("green and blue boards use 4:3 launch artwork and theme launch cards, keeping yellow untouched", () => {
@@ -103,6 +128,7 @@ describe("components/loja/catalogo.js", () => {
       });
 
       const amarelo = produtoPorSlug("tabuleiro-amarelo");
+      expect(amarelo.emBreve).toBe(false);
       expect(amarelo.avisoLancamento).toBeNull();
       expect(amarelo.fotos.length).toBeGreaterThan(4);
     });
@@ -121,10 +147,11 @@ describe("components/loja/catalogo.js", () => {
       ]);
 
       expect(produtoPorSlug("kit-super-duplo")).toMatchObject({
-        preco: 64950,
-        precoAntes: 73950,
-        economia: 9000,
-        emBreve: true,
+        preco: 73450,
+        precoAntes: 84990,
+        parcelas: { vezes: 12, valor: 7414, total: 88963 },
+        economia: 11540,
+        emBreve: false,
         aceitaNome: true,
         comAplicativo: true,
         tabuleiros: ["Vermelho", "Amarelo"],
@@ -137,21 +164,40 @@ describe("components/loja/catalogo.js", () => {
       ).toEqual(["Vermelho", "Vermelho"]);
 
       expect(produtoPorSlug("kit-tabuleiro-vermelho")).toMatchObject({
-        preco: 37990,
-        precoAntes: 41970,
-        economia: 3980,
-        emBreve: true,
+        preco: 41470,
+        precoAntes: 48990,
+        parcelas: { vezes: 12, valor: 4189, total: 50260 },
+        economia: 7520,
+        emBreve: false,
       });
       expect(produtoPorSlug("kit-tabuleiro-amarelo")).toMatchObject({
-        preco: 37990,
-        precoAntes: 41970,
-        economia: 3980,
-        emBreve: true,
+        preco: 41470,
+        precoAntes: 48990,
+        parcelas: { vezes: 12, valor: 4189, total: 50260 },
+        economia: 7520,
+        emBreve: false,
       });
-      expect(produtoPorSlug("kit-de-carrinhos").preco).toBe(9990);
-      expect(produtoPorSlug("carrinho-hot-wheels").preco).toBe(2990);
-      expect(produtoPorSlug("kit-carrinhos-liga-da-justica").preco).toBe(6990);
-      expect(produtoPorSlug("kit-de-blocos").preco).toBe(6990);
+      expect(produtoPorSlug("kit-de-carrinhos")).toMatchObject({
+        preco: 9990,
+        precoAntes: null,
+        parcelas: { vezes: 9, valor: 1305, total: 11738 },
+      });
+      expect(produtoPorSlug("carrinho-hot-wheels")).toMatchObject({
+        preco: 2790,
+        precoAntes: null,
+        parcelas: { vezes: 2, valor: 1531, total: 3062 },
+      });
+      expect(produtoPorSlug("kit-carrinhos-liga-da-justica")).toMatchObject({
+        preco: 6990,
+        precoAntes: null,
+        parcelas: { vezes: 6, valor: 1319, total: 7912 },
+      });
+      expect(produtoPorSlug("kit-de-blocos")).toMatchObject({
+        preco: 6490,
+        precoAntes: null,
+        parcelas: { vezes: 6, valor: 1226, total: 7351 },
+      });
+      expect(produtoPorSlug("kit-de-blocos").resumo).toContain("284 peças");
 
       [
         "kit-de-carrinhos",
@@ -162,7 +208,7 @@ describe("components/loja/catalogo.js", () => {
         const kit = produtoPorSlug(slug);
         expect(kit.aceitaNome).toBe(false);
         expect(kit.comAplicativo).toBe(false);
-        expect(kit.emBreve).toBe(true);
+        expect(kit.emBreve).toBe(false);
       });
     });
 

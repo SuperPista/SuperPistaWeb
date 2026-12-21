@@ -136,7 +136,8 @@ export function conferirDados(dados) {
     erros.nome = "Escreva o nome e o sobrenome de quem vai receber.";
   }
   if (!/^\S+@\S+\.\S+$/.test(dados.email.trim())) {
-    erros.email = "Confira o e-mail: é para ele que vai o rastreio.";
+    erros.email =
+      "Confira o e-mail: é para ele que vão a confirmação e o código de rastreamento.";
   }
   if (digitos(dados.celular, 11).length < 10) {
     erros.celular = "Escreva o número com o DDD.";

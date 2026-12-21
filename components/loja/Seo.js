@@ -3,7 +3,7 @@ import { REDES_SOCIAIS, urlAbsoluta } from "components/loja/links.js";
 
 const IMAGEM_PADRAO = "/loja/tabuleiro-vermelho-montado.webp";
 
-// Metatags de SEO, Open Graph (redes sociais e WhatsApp), Twitter Card e
+// Metatags de SEO, Open Graph (redes sociais), Twitter Card e
 // dados estruturados JSON-LD (Schema.org). Centraliza a presença orgânica
 // de todas as páginas públicas e privadas do Super Pista.
 function Seo({
@@ -14,6 +14,7 @@ function Seo({
   tipo = "website",
   indexar = true,
   dadosEstruturados,
+  preCarregarImagens = [],
 }) {
   const url = urlAbsoluta(caminho);
   const urlImagem = urlAbsoluta(imagem);
@@ -33,7 +34,7 @@ function Seo({
 
         {indexar && <link rel="canonical" href={url} />}
 
-        {/* Open Graph / WhatsApp / Facebook */}
+        {/* Open Graph / Facebook */}
         {indexar && <meta property="og:site_name" content="Super Pista" />}
         {indexar && <meta property="og:locale" content="pt_BR" />}
         {indexar && <meta property="og:type" content={tipo} />}
@@ -51,6 +52,10 @@ function Seo({
           <meta name="twitter:description" content={descricao} />
         )}
         {indexar && <meta name="twitter:image" content={urlImagem} />}
+
+        {preCarregarImagens.map((href) => (
+          <link key={href} rel="preload" as="image" href={href} />
+        ))}
       </Head>
 
       {/* Dados Estruturados Schema.org / Rich Snippets */}
@@ -59,7 +64,7 @@ function Seo({
           key={index}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(esquema),
+            __html: JSON.stringify(esquema).replace(/</g, "\\u003c"),
           }}
         />
       ))}

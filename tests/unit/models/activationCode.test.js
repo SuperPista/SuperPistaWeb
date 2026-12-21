@@ -235,6 +235,7 @@ describe("ativação de um código com vários tabuleiros", () => {
   test.each([
     ["", "a"],
     [code.code, ""],
+    [code.code, "a".repeat(257)],
     [null, null],
   ])("valida código e aparelho", async (input, deviceId) => {
     await expect(
@@ -245,6 +246,9 @@ describe("ativação de um código com vários tabuleiros", () => {
 
   test("consultas sem aparelho ou email retornam lista vazia", async () => {
     expect(await activationCode.findActiveBoardsByDevice("")).toEqual([]);
+    expect(
+      await activationCode.findActiveBoardsByDevice("a".repeat(257)),
+    ).toEqual([]);
     expect(await activationCode.findAllByCustomerEmail("")).toEqual([]);
     expect(database.query).not.toHaveBeenCalled();
   });

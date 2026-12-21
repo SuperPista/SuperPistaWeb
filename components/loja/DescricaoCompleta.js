@@ -3,17 +3,18 @@ import Link from "next/link";
 import estilos from "components/loja/descricao.module.css";
 import landing from "components/landing/landing.module.css";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
-import { LINK_MANUAL } from "components/loja/links.js";
+import ResumoDeDevolucao from "components/devolucao/ResumoDeDevolucao.js";
+import { LINK_ENTREGA, LINK_MANUAL } from "components/loja/links.js";
 
-const condicoesDoNome = [
+export const condicoesDoNome = [
   "Não haverá custos para adicionar o nome ou apelido da criança.",
   "Pode vir ou não com o nome da criança (é opcional). Descreva o nome ou apelido da criança no ato do pedido.",
-  "É indicado até 10 letras (de A à Z).",
+  "É indicado até 10 letras (de A a Z, com ou sem acento).",
   "O nome fica somente sobre uma das 4 partes do produto.",
   "Não é permitido colocar mais que um nome ou caracteres especiais ou números ou símbolos ou desenhos.",
   "As letras contêm cores sortidas aleatórias, não é possível escolher as cores das letras.",
   "As letras têm altura aproximada de 3 cm.",
-  "As letras poderão vir alinhadas ou distribuídas de maneira que preencha o espaço disponível, veja os exemplos. (Sem aviso prévio).",
+  "As letras poderão vir alinhadas ou distribuídas de maneira que preencha o espaço disponível, veja os exemplos abaixo. (Sem aviso prévio).",
   "ATENÇÃO: Por padrão o produto já vem com o nome da marca SUPERPISTA. Em caso de alta na demanda de pedidos, os nomes poderão vir impressos direto no tabuleiro ou colados com adesivo sobreposto ao produto, sem aviso prévio.",
 ];
 
@@ -109,9 +110,20 @@ export function temDescricaoCompleta(slug) {
   return Boolean(DESCRICOES_POR_PRODUTO[slug]);
 }
 
-function Ilustracao({ src, largura, altura, descricao }) {
+export function Ilustracao({
+  src,
+  largura,
+  altura,
+  descricao,
+  tamanhos = "(min-width: 900px) 560px, 92vw",
+  className = "",
+}) {
+  const classeFigura = className
+    ? `${estilos.figura} ${className}`
+    : estilos.figura;
+
   return (
-    <figure className={estilos.figura}>
+    <figure className={classeFigura}>
       <a
         href={src}
         target="_blank"
@@ -123,7 +135,7 @@ function Ilustracao({ src, largura, altura, descricao }) {
           alt={descricao}
           width={largura}
           height={altura}
-          sizes="(min-width: 900px) 560px, 92vw"
+          sizes={tamanhos}
           className={estilos.imagem}
         />
       </a>
@@ -167,6 +179,7 @@ export default function DescricaoCompleta({
             <a href="#temas">{cidade}</a>
             <a href="#modo-de-usar">Aplicativo 3D</a>
             <a href="#devolucao">Devolução</a>
+            <Link href={LINK_ENTREGA}>Entrega e envio</Link>
             <Link href={LINK_MANUAL}>Manual completo</Link>
           </nav>
         </header>
@@ -221,29 +234,26 @@ export default function DescricaoCompleta({
         </section>
         <section className={estilos.bloco} id="modo-de-usar">
           <h3>Como ver a mini cidade em 3D</h3>
-          <p>
-            Ativando a Realidade Aumentada no celular ou tablet Android (versão
-            para Apple em breve).
-          </p>
+          <p>Ativando a Realidade Aumentada no celular ou tablet compatível.</p>
           <AvisoDoApp variante="amarelo" />
           <div className={estilos.instrucoes}>
             <div className={estilos.instrucao}>
               <h4>Verifique se o seu dispositivo é compatível</h4>
               <p>
-                No momento, o aplicativo Super Pista está disponível apenas para
-                Android na Google Play Store. A versão para Apple (iOS / App
-                Store) ainda não está disponível e chegará em breve.
+                Confira acima as plataformas disponíveis e os requisitos mínimos
+                do aparelho antes de comprar.
               </p>
               <p>
-                Antes de comprar, confira na Google Play Store se o seu aparelho
-                Android é compatível com o aplicativo Super Pista.
+                Verifique também diretamente na loja de aplicativos do seu
+                celular ou tablet se ele é compatível com o aplicativo Super
+                Pista.
               </p>
             </div>
             <div className={estilos.instrucao}>
               <h4>Baixe o app SUPERPISTA</h4>
               <p>
-                Na Google Play Store (apenas Android por enquanto; versão para
-                Apple em breve).
+                Na loja de aplicativos compatível com o seu aparelho (conforme a
+                disponibilidade informada acima).
               </p>
             </div>
             <div className={estilos.instrucao}>
@@ -285,20 +295,8 @@ export default function DescricaoCompleta({
           className={`${estilos.bloco} ${estilos.devolucao}`}
           id="devolucao"
         >
-          <h3>Devolução e reembolso</h3>
-          <p>
-            Você tem até 7 dias corridos para devolver o produto. A partir do
-            dia em que recebeu o produto.
-          </p>
-          <p>
-            <strong>Consulte condições:</strong> leia na descrição do produto.
-          </p>
-          <p>
-            Você tem sete dias corridos depois de receber para devolver e
-            receber o valor de volta, inclusive o frete. Para falar com a
-            equipe, escreva para{" "}
-            <a href="mailto:contato@superpista.com">contato@superpista.com</a>.
-          </p>
+          <h3>Devolução, trocas e reembolso</h3>
+          <ResumoDeDevolucao />
         </section>
       </div>
     </section>

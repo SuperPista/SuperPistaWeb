@@ -42,7 +42,7 @@ function CartaoDoProduto({ produto, adiantado = false }) {
       {produto.emBreve ? (
         <p className={`${estilos.cartaoSelo} ${landing.dado}`}>Em breve</p>
       ) : (
-        <Preco produto={produto} semAntes />
+        <Preco produto={produto} />
       )}
 
       <div className={estilos.cartaoAcao}>

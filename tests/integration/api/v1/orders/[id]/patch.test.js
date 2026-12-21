@@ -1,0 +1,273 @@
+import orchestrator from "tests/orchestrator.js";
+import database from "infra/database.js";
+import order from "models/order.js";
+import webserver from "infra/webserver.js";
+
+beforeAll(async () => {
+  await orchestrator.waitForAllServices();
+  await orchestrator.clearDatabase();
+  await orchestrator.runPendingMigrations();
+});
+
+function patchOrder(id, body, sessionObject) {
+  return fetch(`${webserver.origin}/api/v1/orders/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      ...(sessionObject
+        ? { Cookie: `session_id=${sessionObject.token}` }
+        : undefined),
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+async function createUserWithFeatures(features = []) {
+  const createdUser = await orchestrator.createUser();
+  const activatedUser = await orchestrator.activateUser(createdUser);
+  if (features.length > 0) {
+    await orchestrator.addFeaturesToUser(createdUser, features);
+  }
+  const sessionObject = await orchestrator.createSession(activatedUser);
+  return { user: activatedUser, sessionObject };
+}
+
+async function findOrderAuditLogs(orderId, action) {
+  const result = await database.query({
+    text: `
+      SELECT *
+      FROM audit_logs
+      WHERE target_order_id = $1 AND action = $2
+      ORDER BY created_at DESC
+    ;`,
+    values: [orderId, action],
+  });
+  return result.rows;
+}
+
+const FORBIDDEN = {
+  name: "ForbiddenError",
+  message: "Você não possui permissão para executar esta ação.",
+  action: 'Verifique se o seu usuário possui a feature "update:order:all"',
+  status_code: 403,
+};
+
+describe("PATCH /api/v1/orders/[id]", () => {
+  describe("Anonymous user", () => {
+    test("Cancelling an order", async () => {
+      const createdOrder = await orchestrator.createOrder();
+
+      const response = await patchOrder(createdOrder.id, {
+        status: "cancelled",
+      });
+
+      expect(response.status).toBe(403);
+      expect(await response.json()).toEqual(FORBIDDEN);
+    });
+  });
+
+  describe("Default or read-only user", () => {
+    test("With default features", async () => {
+      const { sessionObject } = await createUserWithFeatures();
+      const createdOrder = await orchestrator.createOrder();
+
+      const response = await patchOrder(
+        createdOrder.id,
+        { status: "cancelled" },
+        sessionObject,
+      );
+
+      expect(response.status).toBe(403);
+      expect(await response.json()).toEqual(FORBIDDEN);
+    });
+
+    test("With only `read:order:all`", async () => {
+      const { sessionObject } = await createUserWithFeatures([
+        "read:order:all",
+      ]);
+      const createdOrder = await orchestrator.createOrder();
+
+      const response = await patchOrder(
+        createdOrder.id,
+        { status: "cancelled" },
+        sessionObject,
+      );
+
+      expect(response.status).toBe(403);
+      expect(await response.json()).toEqual(FORBIDDEN);
+    });
+  });
+
+  describe("Admin user (`update:order:all`)", () => {
+    test("Cancels a pending order, keeps code blocked and records audit log", async () => {
+      const { user, sessionObject } = await createUserWithFeatures([
+        "read:order:all",
+        "update:order:all",
+      ]);
+      const createdOrder = await orchestrator.createOrder();
+      const code = createdOrder.activation_codes[0].code;
+
+      const response = await patchOrder(
+        createdOrder.id,
+        { status: "cancelled" },
+        sessionObject,
+      );
+
+      expect(response.status).toBe(200);
+      const body = await response.json();
+      expect(body.status).toBe("cancelled");
+      expect(body).not.toHaveProperty("payment_url");
+      expect(body.activation_codes).toHaveLength(1);
+
+      const activateResponse = await fetch(
+        `${webserver.origin}/api/v1/app/activate`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, device_id: "cancelled-device" }),
+        },
+      );
+      expect(activateResponse.status).toBe(403);
+
+      const logs = await findOrderAuditLogs(createdOrder.id, "order.cancelled");
+      expect(logs).toHaveLength(1);
+      expect(logs[0].actor_user_id).toBe(user.id);
+      expect(logs[0].metadata).toEqual({
+        order_code: createdOrder.code,
+        from_status: "pending",
+        to_status: "cancelled",
+      });
+    });
+
+    test("Refunds a paid order, revokes app access and records audit log", async () => {
+      const { user, sessionObject } = await createUserWithFeatures([
+        "update:order:all",
+      ]);
+      const createdOrder = await orchestrator.createOrder();
+      await order.transitionByCheckoutId(
+        createdOrder.abacatepay_checkout_id,
+        "paid",
+      );
+
+      const code = createdOrder.activation_codes[0].code;
+      const deviceId = "refund-admin-device";
+      const firstActivate = await fetch(
+        `${webserver.origin}/api/v1/app/activate`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, device_id: deviceId }),
+        },
+      );
+      expect(firstActivate.status).toBe(200);
+
+      const response = await patchOrder(
+        createdOrder.id,
+        { status: "refunded" },
+        sessionObject,
+      );
+
+      expect(response.status).toBe(200);
+      expect((await response.json()).status).toBe("refunded");
+
+      const checkResponse = await fetch(
+        `${webserver.origin}/api/v1/app/check-access?device_id=${deviceId}`,
+      );
+      expect(await checkResponse.json()).toEqual({
+        success: true,
+        device_id: deviceId,
+        boards: [],
+      });
+
+      const reactivateResponse = await fetch(
+        `${webserver.origin}/api/v1/app/activate`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, device_id: deviceId }),
+        },
+      );
+      expect(reactivateResponse.status).toBe(403);
+
+      const logs = await findOrderAuditLogs(createdOrder.id, "order.refunded");
+      expect(logs).toHaveLength(1);
+      expect(logs[0].actor_user_id).toBe(user.id);
+      expect(logs[0].metadata).toEqual({
+        order_code: createdOrder.code,
+        from_status: "paid",
+        to_status: "refunded",
+      });
+    });
+
+    test("Rejects invalid transitions and invalid status values", async () => {
+      const { sessionObject } = await createUserWithFeatures([
+        "update:order:all",
+      ]);
+      const pendingOrder = await orchestrator.createOrder();
+      const paidOrder = await orchestrator.createOrder();
+      await order.transitionByCheckoutId(
+        paidOrder.abacatepay_checkout_id,
+        "paid",
+      );
+
+      const refundPending = await patchOrder(
+        pendingOrder.id,
+        { status: "refunded" },
+        sessionObject,
+      );
+      expect(refundPending.status).toBe(400);
+
+      const cancelPaid = await patchOrder(
+        paidOrder.id,
+        { status: "cancelled" },
+        sessionObject,
+      );
+      expect(cancelPaid.status).toBe(400);
+
+      const forcePaid = await patchOrder(
+        pendingOrder.id,
+        { status: "paid" },
+        sessionObject,
+      );
+      expect(forcePaid.status).toBe(400);
+
+      await patchOrder(pendingOrder.id, { status: "cancelled" }, sessionObject);
+      const cancelAgain = await patchOrder(
+        pendingOrder.id,
+        { status: "cancelled" },
+        sessionObject,
+      );
+      expect(cancelAgain.status).toBe(400);
+    });
+
+    test("Returns 404 for unknown order id", async () => {
+      const { sessionObject } = await createUserWithFeatures([
+        "update:order:all",
+      ]);
+
+      const response = await patchOrder(
+        "6f1c2a8e-3b5d-4e7f-9a0b-1c2d3e4f5a6b",
+        { status: "cancelled" },
+        sessionObject,
+      );
+
+      expect(response.status).toBe(404);
+    });
+  });
+
+  describe("Legacy /vendas and /admin routes", () => {
+    test("Redirects /vendas and /admin to /conta", async () => {
+      const vendasResponse = await fetch(`${webserver.origin}/vendas`, {
+        redirect: "manual",
+      });
+      expect(vendasResponse.status).toBe(307);
+      expect(vendasResponse.headers.get("location")).toMatch(/\/conta$/);
+
+      const adminResponse = await fetch(`${webserver.origin}/admin`, {
+        redirect: "manual",
+      });
+      expect(adminResponse.status).toBe(307);
+      expect(adminResponse.headers.get("location")).toMatch(/\/conta$/);
+    });
+  });
+});

@@ -11,10 +11,6 @@ async function getHandler(request, response) {
   const user = request.context.user;
   const activations = await activationCode.findAllByCustomerEmail(user.email);
 
-  response.setHeader(
-    "Cache-Control",
-    "no-store, no-cache, max-age=0, must-revalidate",
-  );
-
+  controller.setNoStoreHeaders(response);
   return response.status(200).json(activations);
 }

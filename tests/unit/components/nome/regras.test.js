@@ -9,7 +9,9 @@ describe("components/nome/regras.js", () => {
     test.each([
       ["Celinha", "Celinha"],
       ["Ana Clara", "AnaClara"],
-      ["João", "Joo"],
+      ["João", "João"],
+      ["Joa\u0303o", "João"],
+      ["Conceição", "Conceição"],
       ["Rafa2", "Rafa"],
       ["Maria-Eduarda", "MariaEduar"],
       ["", ""],
@@ -19,18 +21,26 @@ describe("components/nome/regras.js", () => {
   });
 
   describe(".nomeImprimivel()", () => {
-    test.each(["Celinha", "DANIEL", "a", "A".repeat(LIMITE_DE_LETRAS)])(
-      "accepts %p",
-      (nome) => {
-        expect(nomeImprimivel(nome)).toBe(true);
-      },
-    );
+    test.each([
+      "Celinha",
+      "DANIEL",
+      "João",
+      "Júlia",
+      "Inês",
+      "Kauã",
+      "Conceição",
+      "a",
+      "A".repeat(LIMITE_DE_LETRAS),
+    ])("accepts %p", (nome) => {
+      expect(nomeImprimivel(nome)).toBe(true);
+    });
 
     test.each([
       ["empty", ""],
-      ["accent", "João"],
       ["space", "Ana Clara"],
       ["digit", "Rafa2"],
+      ["symbol", "João!"],
+      ["non-latin", "Иван"],
       ["too long", "A".repeat(LIMITE_DE_LETRAS + 1)],
     ])("rejects %s", (_rotulo, nome) => {
       expect(nomeImprimivel(nome)).toBe(false);

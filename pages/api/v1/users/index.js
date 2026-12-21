@@ -21,7 +21,7 @@ export default createRouter()
   .handler(controller.errorHandlers);
 
 async function postHandler(request, response) {
-  const userInputValues = request.body;
+  const userInputValues = request.body || {};
   const ip = controller.getClientIp(request);
 
   let newUser;
@@ -39,14 +39,15 @@ async function postHandler(request, response) {
   }
 
   const activationToken = await activation.create(newUser.id);
-  await activation.sendEmailToUser(newUser, activationToken);
-
-  await auditLog.record({
-    action: "user.created",
-    actorUserId: newUser.id,
-    targetUserId: newUser.id,
-    ip,
-  });
+  await Promise.all([
+    activation.sendEmailToUser(newUser, activationToken),
+    auditLog.record({
+      action: "user.created",
+      actorUserId: newUser.id,
+      targetUserId: newUser.id,
+      ip,
+    }),
+  ]);
 
   return response.status(201).json(GENERIC_SIGNUP_RESPONSE);
 }
@@ -58,14 +59,16 @@ async function postHandler(request, response) {
 async function handleDuplicateEmail(email, ip) {
   try {
     const existingUser = await user.findOneByEmail(email);
-    await passwordReset.sendAccessEmailToUser(existingUser, {
-      reason: "signup",
-    });
-    await auditLog.record({
-      action: "user.signup_duplicate_email",
-      targetUserId: existingUser.id,
-      ip,
-    });
+    await Promise.all([
+      passwordReset.sendAccessEmailToUser(existingUser, {
+        reason: "signup",
+      }),
+      auditLog.record({
+        action: "user.signup_duplicate_email",
+        targetUserId: existingUser.id,
+        ip,
+      }),
+    ]);
   } catch (error) {
     console.error({
       name: "DuplicateSignupEmailError",

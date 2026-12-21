@@ -64,6 +64,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 /* os dois botões dividem a borda do meio */
@@ -112,10 +113,47 @@
   letter-spacing: 0.04em;
 }
 
+.entrada:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 3px;
+}
+
+.campoEmpilhado {
+  gap: 10px;
+}
+
+.campoEmpilhado .artigos {
+  justify-self: start;
+}
+
+.campoEmpilhado .artigoTexto {
+  min-width: 3rem;
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+.campoEmpilhado .entrada {
+  padding: 12px 14px;
+  font-size: 1.06rem;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 479px) {
+  .linha {
+    display: grid;
+    gap: 10px;
+  }
+
+  .artigos {
+    justify-self: start;
+  }
+}
+
 .regra {
   margin: 0;
-  color: rgb(255 255 255 / 66%);
-  font-size: 0.9rem;
+  color: rgb(255 255 255 / 86%);
+  font-size: 0.98rem;
+  line-height: 1.45;
 }
 
 .medalhao {

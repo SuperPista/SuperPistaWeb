@@ -9,7 +9,7 @@ function PaginaDoManual() {
   return (
     <Moldura
       titulo="Manual do Tabuleiro"
-      descricao="Manual completo dos tabuleiros Super Pista: informações importantes, idade recomendada, requisitos mínimos para celular ou tablet, montagem das peças, ativação do aplicativo 3D (Android; Apple em breve), conservação e atendimento."
+      descricao="Manual completo dos tabuleiros Super Pista: informações importantes, idade recomendada, requisitos mínimos para celular ou tablet, montagem das peças, ativação do aplicativo 3D, conservação e atendimento."
       caminho={LINK_MANUAL}
       indexar
     >

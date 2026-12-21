@@ -13,16 +13,20 @@ import Titulo from "components/conta/Titulo.js";
 import Percurso from "components/loja/Percurso.js";
 import Resumo from "components/loja/Resumo.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import AvisoLojaPausada from "components/loja/AvisoLojaPausada.js";
+import useLojaPausada, {
+  ROTULO_VENDAS_PAUSADAS,
+} from "components/loja/useLojaPausada.js";
 import { produtoPorSlug } from "components/loja/catalogo.js";
 import usePedido, { ETAPAS_DO_PEDIDO } from "components/loja/usePedido.js";
-import { LINK_LOJA, LINK_MANUAL } from "components/loja/links.js";
+import { LINK_ENTREGA, LINK_LOJA, LINK_MANUAL } from "components/loja/links.js";
 
 // O que a pessoa precisa saber enquanto o pedido está em cada etapa.
 const O_QUE_ACONTECE = [
-  "Assim que o pagamento for confirmado, a produção começa.",
-  "A produção começa em seguida.",
-  "As peças estão sendo feitas para a sua família.",
-  "O código de rastreio foi para o seu e-mail.",
+  "O prazo de produção e envio começa após a confirmação do pagamento.",
+  "Prazo de até 2 dias úteis para produção, separação, conferência e despacho (corte às 12h de dia útil, horário de Brasília; São Paulo - SP).",
+  "As peças estão sendo preparadas e conferidas para despacho.",
+  "O código de rastreamento foi enviado por e-mail.",
   "Boa brincadeira!",
 ];
 
@@ -69,6 +73,7 @@ function TelaSemPedido({ titulo, children }) {
 // pagamento é confirmado (components/loja/usePedido.js).
 function Pedido() {
   const router = useRouter();
+  const { vendasPausadas } = useLojaPausada();
   const { pedido, erro, carregando } = usePedido(
     router.isReady ? router.query.id : null,
   );
@@ -197,10 +202,10 @@ function Pedido() {
                   <AvisoDoApp variante="amarelo" />
                   <p>
                     {pedido.codigosAtivacao.length === 1
-                      ? "Use o código abaixo no aplicativo Super Pista (disponível para Android na Google Play Store; versão para Apple em breve) para liberar todos os tabuleiros comprados neste pedido."
-                      : "Use os códigos abaixo no aplicativo Super Pista (disponível para Android na Google Play Store; versão para Apple em breve). Cada código libera os tabuleiros indicados ao lado dele."}{" "}
+                      ? "Use o código abaixo no aplicativo Super Pista para liberar todos os tabuleiros comprados neste pedido."
+                      : "Use os códigos abaixo no aplicativo Super Pista. Cada código libera os tabuleiros indicados ao lado dele."}{" "}
                     Cada código ativa o aplicativo em{" "}
-                    <strong>até 2 aparelhos Android permanentes</strong>:
+                    <strong>até 2 aparelhos permanentes</strong>:
                   </p>
                   <ul>
                     {pedido.codigosAtivacao.map((item) => (
@@ -253,6 +258,11 @@ function Pedido() {
                   <br />
                   CEP {entrega.cep}
                 </address>
+                <p className={conta.dica}>
+                  <Link className={estilos.linkForte} href={LINK_ENTREGA}>
+                    Consultar Política de Entrega e Prazo de Envio
+                  </Link>
+                </p>
               </div>
 
               <div className={conta.acoes}>
@@ -265,10 +275,19 @@ function Pedido() {
             <Resumo titulo="O que você pediu" contas={pedido} comItens>
               {pendente && (
                 <>
+                  {vendasPausadas && (
+                    <AvisoLojaPausada variante="claro" compacto />
+                  )}
                   {temAplicativo && <AvisoDoApp compacto />}
-                  <a className={landing.botao} href={pedido.linkDePagamento}>
-                    Pagar agora
-                  </a>
+                  {vendasPausadas ? (
+                    <button className={landing.botao} type="button" disabled>
+                      {ROTULO_VENDAS_PAUSADAS}
+                    </button>
+                  ) : (
+                    <a className={landing.botao} href={pedido.linkDePagamento}>
+                      Pagar agora
+                    </a>
+                  )}
                   <p className={`${estilos.resumoNota} ${landing.dado}`}>
                     Pix, boleto ou cartão, na página da AbacatePay. Já pagou? A
                     confirmação aparece aqui sozinha, em instantes.

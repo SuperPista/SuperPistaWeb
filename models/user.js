@@ -102,14 +102,29 @@ async function create(userInputValues) {
   validatePrivacyAcceptance(userInputValues);
   validatePasswordComplexity(userInputValues.password);
   validateUsernameFormat(userInputValues.username);
-  await validateUniqueUsername(userInputValues.username);
-  // Formato e domínio que recebe email antes de gravar e mandar a ativação:
-  // evita criar conta (e mandar email) para endereço com erro de digitação.
-  userInputValues.email = await emailValidation.assertValidEmail(
-    userInputValues.email,
-  );
+
+  const [usernameResult, emailResult, passwordHashResult] =
+    await Promise.allSettled([
+      validateUniqueUsername(userInputValues.username),
+      // Formato e domínio que recebe email antes de gravar e mandar a ativação:
+      // evita criar conta (e mandar email) para endereço com erro de digitação.
+      emailValidation.assertValidEmail(userInputValues.email),
+      password.hash(userInputValues.password),
+    ]);
+
+  if (usernameResult.status === "rejected") {
+    throw usernameResult.reason;
+  }
+  if (emailResult.status === "rejected") {
+    throw emailResult.reason;
+  }
+  if (passwordHashResult.status === "rejected") {
+    throw passwordHashResult.reason;
+  }
+
+  userInputValues.email = emailResult.value;
   await validateUniqueEmail(userInputValues.email);
-  await hashPasswordInObject(userInputValues);
+  userInputValues.password = passwordHashResult.value;
   injectDefaultFeaturesInObject(userInputValues);
   stampPrivacyAcceptedAt(userInputValues);
 
@@ -343,11 +358,6 @@ async function validateUniqueEmail(email) {
       action: "Utilize outro email para realizar esta operação.",
     });
   }
-}
-
-async function hashPasswordInObject(userInputValues) {
-  const hashedPassword = await password.hash(userInputValues.password);
-  userInputValues.password = hashedPassword;
 }
 
 async function remove(username) {

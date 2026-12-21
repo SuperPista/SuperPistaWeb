@@ -21,9 +21,9 @@ function FaixaDoApp() {
             Já tem o seu Super Pista?
           </h2>
           <p className={estilos.faixaAppTexto}>
-            Ative o aplicativo (disponível para Android na Play Store; Apple em
-            breve) com o código do seu pedido em Minha conta e veja a cidade de
-            pé em 3D na tela do celular.
+            Ative o aplicativo com o código do seu pedido em Minha conta e veja
+            a cidade de pé em 3D na tela do celular. Consulte os aparelhos
+            compatíveis na descrição do produto ou na aba Aplicativo 3D.
           </p>
         </div>
         <div className={estilos.appAcoes}>

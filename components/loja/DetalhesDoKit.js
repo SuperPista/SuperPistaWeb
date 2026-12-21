@@ -2,7 +2,8 @@ import Link from "next/link";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/loja/descricao.module.css";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
-import { LINK_MANUAL } from "components/loja/links.js";
+import ResumoDeDevolucao from "components/devolucao/ResumoDeDevolucao.js";
+import { LINK_ENTREGA, LINK_MANUAL } from "components/loja/links.js";
 
 const SPEC_HOT_WHEELS_1 = {
   titulo: "Carrinho Hot Wheels Sortido (1 unidade)",
@@ -61,11 +62,11 @@ const SPEC_LIGA_JUSTICA_5 = {
     "Não recomendável para menores de 3 anos por conter peças pequenas que podem ser engolidas. Não é possível escolher cores ou modelos.",
 };
 
-const SPEC_BLOCOS_280 = {
-  titulo: "Bloquinhos de Montar Educativos 280 Peças (Pacotão Matrix)",
+const SPEC_BLOCOS_284 = {
+  titulo: "Bloquinhos de Montar Educativos 284 Peças (Pacotão Matrix)",
   fichas: [
     { rotulo: "Marca", valor: "Matrix" },
-    { rotulo: "Quantidade", valor: "280 peças plásticas atóxicas" },
+    { rotulo: "Quantidade", valor: "284 peças plásticas atóxicas" },
     { rotulo: "Inclui", valor: "Boneco, rodas, eixos e olhinhos adesivos" },
     { rotulo: "Medidas aproximadas", valor: "Menor peça: 2 cm · Maior: 10 cm" },
     { rotulo: "Peso aproximado", valor: "650 g" },
@@ -85,7 +86,7 @@ const DETALHES_KITS = {
     conteudo: [
       "1 Tabuleiro Tema Vermelho + 1 Tabuleiro Tema Amarelo (ou 2 tabuleiros do mesmo tema selecionável)",
       "2 sacolas reforçadas (1 para cada tabuleiro), com QR Code de acesso ao manual",
-      "1 pacote com 280 bloquinhos de montar educativos Matrix (INMETRO 005609/2022)",
+      "1 pacote com 284 bloquinhos de montar educativos Matrix (INMETRO 005609/2022)",
       "5 carrinhos originais Hot Wheels Mattel (sortidos)",
       "5 carrinhos originais Liga da Justiça Candide em metal",
       "Código único de ativação no App Super Pista válido em até 2 dispositivos",
@@ -94,7 +95,7 @@ const DETALHES_KITS = {
       "O estoque para os carrinhos Liga da Justiça é limitado (a fábrica encerrou a produção): caso acabe, enviaremos 5 carrinhos Hot Wheels originais sortidos no lugar.",
       "Você pode optar pelo Kit A com 1 Vermelho + 1 Amarelo ou 2 tabuleiros do mesmo tema (2× Vermelho ou 2× Amarelo) e personalizar nomes diferentes para cada um.",
     ],
-    brinquedos: [SPEC_HOT_WHEELS_5, SPEC_LIGA_JUSTICA_5, SPEC_BLOCOS_280],
+    brinquedos: [SPEC_HOT_WHEELS_5, SPEC_LIGA_JUSTICA_5, SPEC_BLOCOS_284],
     comTabuleiro: true,
   },
   "kit-tabuleiro-vermelho": {
@@ -102,13 +103,13 @@ const DETALHES_KITS = {
       "1 Tabuleiro Tema Vermelho em 4 peças de MDF (76 × 76 cm montado)",
       "1 sacola reforçada para guardar e transportar, com QR Code do manual",
       "5 carrinhos originais Hot Wheels Mattel (sortidos)",
-      "1 pacote com 280 bloquinhos de montar educativos Matrix (INMETRO 005609/2022)",
+      "1 pacote com 284 bloquinhos de montar educativos Matrix (INMETRO 005609/2022)",
       "Código único de ativação no App Super Pista válido em até 2 dispositivos",
     ],
     observacoes: [
       "Confira as artes impressas e os prédios 3D do Tema Vermelho nas fotos antes da compra para não escolher o tema errado.",
     ],
-    brinquedos: [SPEC_HOT_WHEELS_5, SPEC_BLOCOS_280],
+    brinquedos: [SPEC_HOT_WHEELS_5, SPEC_BLOCOS_284],
     comTabuleiro: true,
   },
   "kit-tabuleiro-amarelo": {
@@ -116,13 +117,13 @@ const DETALHES_KITS = {
       "1 Tabuleiro Tema Amarelo em 4 peças de MDF (76 × 76 cm montado)",
       "1 sacola reforçada para guardar e transportar, com QR Code do manual",
       "5 carrinhos originais Hot Wheels Mattel (sortidos)",
-      "1 pacote com 280 bloquinhos de montar educativos Matrix (INMETRO 005609/2022)",
+      "1 pacote com 284 bloquinhos de montar educativos Matrix (INMETRO 005609/2022)",
       "Código único de ativação no App Super Pista válido em até 2 dispositivos",
     ],
     observacoes: [
       "Confira as artes impressas e os prédios 3D do Tema Amarelo nas fotos antes da compra para não escolher o tema errado.",
     ],
-    brinquedos: [SPEC_HOT_WHEELS_5, SPEC_BLOCOS_280],
+    brinquedos: [SPEC_HOT_WHEELS_5, SPEC_BLOCOS_284],
     comTabuleiro: true,
   },
   "kit-de-carrinhos": { brinquedos: [SPEC_HOT_WHEELS_5], comTabuleiro: false },
@@ -134,7 +135,7 @@ const DETALHES_KITS = {
     brinquedos: [SPEC_LIGA_JUSTICA_5],
     comTabuleiro: false,
   },
-  "kit-de-blocos": { brinquedos: [SPEC_BLOCOS_280], comTabuleiro: false },
+  "kit-de-blocos": { brinquedos: [SPEC_BLOCOS_284], comTabuleiro: false },
 };
 
 export function temDetalhesDoKit(slug) {
@@ -185,6 +186,7 @@ function DetalhesDoKit({ produto }) {
               <a href="#conteudo-kit">Conteúdo do kit</a>
               <a href="#detalhes-tabuleiros">Sobre os tabuleiros</a>
               <a href="#devolucao">Devolução e atendimento</a>
+              <Link href={LINK_ENTREGA}>Entrega e envio</Link>
               <Link href={LINK_MANUAL}>Manual completo</Link>
             </nav>
           )}
@@ -216,7 +218,9 @@ function DetalhesDoKit({ produto }) {
                 <p>
                   Cada tabuleiro tem 4 peças de 38 × 38 cm (76 × 76 cm montado),
                   acompanha 1 sacola reforçada com QR Code para o manual e é
-                  produzido sob encomenda (sem estoque em lojas físicas).
+                  produzido sob encomenda (até 2 dias úteis para fabricação,
+                  preparação e despacho após a confirmação do pagamento; sem
+                  estoque em lojas físicas).
                 </p>
               </div>
               <div className={estilos.instrucao}>
@@ -231,9 +235,10 @@ function DetalhesDoKit({ produto }) {
               <div className={estilos.instrucao}>
                 <h4>Nome da criança gratuito</h4>
                 <p>
-                  Opcional e sem custo extra: até 10 letras (de A a Z, sem
-                  acentos ou símbolos), com cerca de 3 cm em cores sortidas na
-                  peça 4. Sem nome, vai com a marca Super Pista.
+                  Opcional e sem custo extra: até 10 letras (de A a Z, com ou
+                  sem acento, sem números ou símbolos), com cerca de 3 cm em
+                  cores sortidas na peça 4. Sem nome, vai com a marca Super
+                  Pista.
                 </p>
               </div>
               <div className={estilos.instrucao}>
@@ -263,16 +268,8 @@ function DetalhesDoKit({ produto }) {
           className={`${estilos.bloco} ${estilos.devolucao}`}
           id="devolucao"
         >
-          <h3>Devolução e atendimento ao cliente</h3>
-          <p>
-            Você tem até 7 dias corridos após o recebimento para devolver o
-            produto e receber o reembolso integral, inclusive o frete.
-          </p>
-          <p>
-            Fale com a equipe Super Pista pelo e-mail{" "}
-            <a href="mailto:contato@superpista.com">contato@superpista.com</a>{" "}
-            (retorno em até 2 dias úteis).
-          </p>
+          <h3>Devolução, trocas e atendimento ao cliente</h3>
+          <ResumoDeDevolucao />
         </section>
       </div>
     </section>

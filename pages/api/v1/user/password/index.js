@@ -11,8 +11,6 @@ export default createRouter()
   .post(controller.canRequest("update:user"), postHandler)
   .handler(controller.errorHandlers);
 
-const NO_STORE = "no-store, no-cache, max-age=0, must-revalidate";
-
 async function postHandler(request, response) {
   const { current_password, new_password } = request.body || {};
   const ip = controller.getClientIp(request);
@@ -88,7 +86,7 @@ async function postHandler(request, response) {
     });
   }
 
-  response.setHeader("Cache-Control", NO_STORE);
+  controller.setNoStoreHeaders(response);
   return response.status(200).json({
     id: updatedUser.id,
     username: updatedUser.username,
