@@ -143,7 +143,10 @@ async function openCheckout(prepared) {
     returnUrl: orderUrl,
     completionUrl: orderUrl,
     methods: METHODS,
-    card: { maxInstallments: maxInstallments(prepared.total) },
+    card: {
+      maxInstallments: maxInstallments(prepared.total),
+      passFeesToCustomer: true,
+    },
     metadata: { pedido: prepared.code },
   });
 

@@ -121,7 +121,7 @@ describe("POST /api/v1/orders", () => {
         returnUrl: orderUrl,
         completionUrl: orderUrl,
         methods: ["PIX", "CARD", "BOLETO"],
-        card: { maxInstallments: 12 },
+        card: { maxInstallments: 12, passFeesToCustomer: true },
         metadata: { pedido: responseBody.code },
       });
 

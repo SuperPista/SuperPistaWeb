@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import payment from "models/payment.js";
 import {
   KITS,
   SLUG_DO_TABULEIRO,
@@ -39,7 +40,7 @@ describe("components/loja/catalogo.js", () => {
         expect(Number.isInteger(produto.preco)).toBe(true);
         expect(produto.preco).toBeGreaterThan(0);
         expect(produto.parcelas).toEqual({
-          vezes: 12,
+          vezes: payment.maxInstallments(produto.preco),
           valor: expect.any(Number),
           total: expect.any(Number),
         });
@@ -148,7 +149,7 @@ describe("components/loja/catalogo.js", () => {
       expect(produtoPorSlug("kit-super-duplo")).toMatchObject({
         preco: 73450,
         precoAntes: 84990,
-        parcelas: { vezes: 12, valor: 6150, total: 73800 },
+        parcelas: { vezes: 12, valor: 7414, total: 88963 },
         economia: 11540,
         emBreve: false,
         aceitaNome: true,
@@ -165,36 +166,36 @@ describe("components/loja/catalogo.js", () => {
       expect(produtoPorSlug("kit-tabuleiro-vermelho")).toMatchObject({
         preco: 41470,
         precoAntes: 48990,
-        parcelas: { vezes: 12, valor: 4858, total: 58200 },
+        parcelas: { vezes: 12, valor: 4189, total: 50260 },
         economia: 7520,
         emBreve: false,
       });
       expect(produtoPorSlug("kit-tabuleiro-amarelo")).toMatchObject({
         preco: 41470,
         precoAntes: 48990,
-        parcelas: { vezes: 12, valor: 4858, total: 58200 },
+        parcelas: { vezes: 12, valor: 4189, total: 50260 },
         economia: 7520,
         emBreve: false,
       });
       expect(produtoPorSlug("kit-de-carrinhos")).toMatchObject({
         preco: 9990,
         precoAntes: null,
-        parcelas: { vezes: 12, valor: 1013, total: 12163 },
+        parcelas: { vezes: 9, valor: 1305, total: 11738 },
       });
       expect(produtoPorSlug("carrinho-hot-wheels")).toMatchObject({
         preco: 2790,
         precoAntes: null,
-        parcelas: { vezes: 12, valor: 270, total: 3250 },
+        parcelas: { vezes: 2, valor: 1531, total: 3062 },
       });
       expect(produtoPorSlug("kit-carrinhos-liga-da-justica")).toMatchObject({
         preco: 6990,
         precoAntes: null,
-        parcelas: { vezes: 12, valor: 711, total: 8532 },
+        parcelas: { vezes: 6, valor: 1319, total: 7912 },
       });
       expect(produtoPorSlug("kit-de-blocos")).toMatchObject({
         preco: 6490,
         precoAntes: null,
-        parcelas: { vezes: 12, valor: 659, total: 7916 },
+        parcelas: { vezes: 6, valor: 1226, total: 7351 },
       });
       expect(produtoPorSlug("kit-de-blocos").resumo).toContain("284 peças");
 

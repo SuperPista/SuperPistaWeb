@@ -55,22 +55,27 @@ describe("Cards de breve lançamento, valores previstos e personalização em Co
   });
 
   test.each([
-    ["kit-super-duplo", formatarReais(73450), formatarReais(73800)],
-    ["kit-tabuleiro-vermelho", formatarReais(41470), formatarReais(58200)],
-    ["kit-tabuleiro-amarelo", formatarReais(41470), formatarReais(58200)],
-    ["kit-de-carrinhos", formatarReais(9990), formatarReais(12163)],
-    ["carrinho-hot-wheels", formatarReais(2790), formatarReais(3250)],
-    ["kit-carrinhos-liga-da-justica", formatarReais(6990), formatarReais(8532)],
-    ["kit-de-blocos", formatarReais(6490), formatarReais(7916)],
+    ["kit-super-duplo", formatarReais(73450), 12, formatarReais(88963)],
+    ["kit-tabuleiro-vermelho", formatarReais(41470), 12, formatarReais(50260)],
+    ["kit-tabuleiro-amarelo", formatarReais(41470), 12, formatarReais(50260)],
+    ["kit-de-carrinhos", formatarReais(9990), 9, formatarReais(11738)],
+    ["carrinho-hot-wheels", formatarReais(2790), 2, formatarReais(3062)],
+    [
+      "kit-carrinhos-liga-da-justica",
+      formatarReais(6990),
+      6,
+      formatarReais(7912),
+    ],
+    ["kit-de-blocos", formatarReais(6490), 6, formatarReais(7351)],
   ])(
-    "%s está à venda (%s à vista / %s parcelado) com parcelamento e aviso legal",
-    (slug, valorEsperado, totalEsperado) => {
+    "%s está à venda (%s à vista / %ix parcelado total %s) com parcelamento e aviso legal",
+    (slug, valorEsperado, vezesEsperadas, totalEsperado) => {
       const html = renderToStaticMarkup(
         <Compra produto={produtoPorSlug(slug)} compacto />,
       );
 
       expect(html).toContain(valorEsperado);
-      expect(html).toContain("12x de");
+      expect(html).toContain(`${vezesEsperadas}x de`);
       expect(html).toContain(`Valor total parcelado ${totalEsperado}`);
       expect(html).toContain(AVISO_ENCARGOS_PARCELAMENTO);
       expect(html).toContain("Colocar no carrinho");
