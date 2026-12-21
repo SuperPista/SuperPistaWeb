@@ -513,25 +513,6 @@
   font-stretch: 87%;
 }
 
-/* ---------- personalização ---------- */
-
-.personalize {
-  display: grid;
-  gap: clamp(36px, 4vw, 64px);
-  align-items: center;
-}
-
-@media (min-width: 860px) {
-  .personalize {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-  }
-}
-
-.medalhaoCaixa {
-  display: grid;
-  place-items: center;
-}
-
 /* ---------- moldura de foto ---------- */
 
 .foto {

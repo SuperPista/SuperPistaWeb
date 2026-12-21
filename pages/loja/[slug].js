@@ -10,7 +10,7 @@ import EmCasa from "components/home/EmCasa.js";
 import NomeDaCrianca from "components/home/NomeDaCrianca.js";
 import Moldura from "components/conta/Moldura.js";
 import Galeria from "components/loja/Galeria.js";
-import Compra from "components/loja/Compra.js";
+import Compra, { AreaDeCompra, FaixaDosNomes } from "components/loja/Compra.js";
 import DescricaoCompleta, {
   temDescricaoCompleta,
 } from "components/loja/DescricaoCompleta.js";
@@ -46,6 +46,7 @@ function PaginaDoProduto({ produto }) {
   const temKit = temDetalhesDoKit(produto.slug);
   const mostrarFichaTabuleiro =
     temDetalhes || (produto.comAplicativo && temKit);
+  const temFaixaDeNomes = produto.aceitaNome && !produto.emBreve;
   const destinoCondicoes = temDetalhes
     ? "#personalizacao"
     : temKit && produto.comAplicativo
@@ -71,69 +72,78 @@ function PaginaDoProduto({ produto }) {
       indexar
       classe={`${estilos.pagina} ${estilos.paginaDoProduto}`}
     >
-      <section className={estilos.produtoTopo}>
-        <div className={landing.container}>
-          <nav aria-label="Você está em">
-            <ol className={`${estilos.trilha} ${landing.dado}`}>
-              <li>
-                <Link href={LINK_LOJA}>Loja</Link>
-              </li>
-              <li aria-current="page">{produto.nome}</li>
-            </ol>
-          </nav>
+      <AreaDeCompra produto={produto} key={produto.slug}>
+        <section className={estilos.produtoTopo}>
+          <div className={landing.container}>
+            <nav aria-label="Você está em">
+              <ol className={`${estilos.trilha} ${landing.dado}`}>
+                <li>
+                  <Link href={LINK_LOJA}>Loja</Link>
+                </li>
+                <li aria-current="page">{produto.nome}</li>
+              </ol>
+            </nav>
 
-          <div className={estilos.produto} key={produto.slug}>
-            <div className={estilos.colunaGaleria}>
-              <Galeria produto={produto} />
-              {mostrarFichaTabuleiro && (
-                <section
-                  className={estilos.fichaGaleria}
-                  aria-label="Medidas e indicação de uso"
-                >
-                  <dl>
-                    <div>
-                      <dt>Tabuleiro montado</dt>
-                      <dd>76 × 76 cm</dd>
-                    </div>
-                    <div>
-                      <dt>Brincadeira sem tela</dt>
-                      <dd>A partir de 4 anos</dd>
-                    </div>
-                    <div>
-                      <dt>Com celular ou tablet</dt>
-                      <dd>A partir de 6 anos</dd>
-                    </div>
-                  </dl>
-                  <p>
-                    Com celular ou tablet, sempre com um adulto responsável por
-                    perto. Consulte os aparelhos compatíveis na descrição do
-                    produto. Depois de ativado, funciona sem internet.
-                  </p>
-                  <p>
-                    <strong>Cuidados com o tabuleiro:</strong> a impressão
-                    recebe uma camada protetora; a tinta não é tóxica e não
-                    solta. Guarde em lugar seco, longe da umidade.
-                  </p>
+            <div className={estilos.produto}>
+              <div className={estilos.colunaGaleria}>
+                <Galeria produto={produto} />
+                {mostrarFichaTabuleiro && (
+                  <section
+                    className={estilos.fichaGaleria}
+                    aria-label="Medidas e indicação de uso"
+                  >
+                    <dl>
+                      <div>
+                        <dt>Tabuleiro montado</dt>
+                        <dd>76 × 76 cm</dd>
+                      </div>
+                      <div>
+                        <dt>Brincadeira sem tela</dt>
+                        <dd>A partir de 4 anos</dd>
+                      </div>
+                      <div>
+                        <dt>Com celular ou tablet</dt>
+                        <dd>A partir de 6 anos</dd>
+                      </div>
+                    </dl>
+                    <p>
+                      Com celular ou tablet, sempre com um adulto responsável
+                      por perto. Consulte os aparelhos compatíveis na descrição
+                      do produto. Depois de ativado, funciona sem internet.
+                    </p>
+                    <p>
+                      <strong>Cuidados com o tabuleiro:</strong> a impressão
+                      recebe uma camada protetora; a tinta não é tóxica e não
+                      solta. Guarde em lugar seco, longe da umidade.
+                    </p>
+                  </section>
+                )}
+              </div>
+              <div className={estilos.apresentacao}>
+                <h1 className={estilos.produtoTitulo}>{produto.nome}</h1>
+                {!temHistoria && produto.resumo && (
+                  <p className={estilos.compraResumo}>{produto.resumo}</p>
+                )}
+                <section id="comprar" aria-label="Personalizar e comprar">
+                  <Compra
+                    produto={produto}
+                    compacto
+                    destinoCondicoes={destinoCondicoes}
+                    ocultarPersonalizacao={temFaixaDeNomes}
+                  />
                 </section>
-              )}
-            </div>
-            <div className={estilos.apresentacao}>
-              <h1 className={estilos.produtoTitulo}>{produto.nome}</h1>
-              {!temHistoria && produto.resumo && (
-                <p className={estilos.compraResumo}>{produto.resumo}</p>
-              )}
-              <section id="comprar" aria-label="Personalizar e comprar">
-                <Compra
-                  produto={produto}
-                  compacto
-                  destinoCondicoes={destinoCondicoes}
-                  key={produto.slug}
-                />
-              </section>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {temFaixaDeNomes && (
+          <FaixaDosNomes
+            produto={produto}
+            destinoCondicoes={destinoCondicoes}
+          />
+        )}
+      </AreaDeCompra>
 
       <Faixa />
 

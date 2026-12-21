@@ -40,25 +40,37 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  min-width: 0;
+}
+
+@media (max-width: 479px) {
+  .paginaPresente .cabecalhoAcao a {
+    white-space: normal;
+    line-height: 1.15;
+    font-size: 0.85rem;
+    padding: 8px 14px;
+  }
 }
 
 .cabecalhoPreco {
   display: none;
   margin: 0;
+  min-width: 0;
   text-align: right;
   line-height: 1.2;
 }
 
 .cabecalhoPreco strong {
   display: block;
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 900;
 }
 
 .cabecalhoPreco span {
   display: block;
   color: var(--cinza);
-  font-size: 0.84rem;
+  font-size: 0.76rem;
+  line-height: 1.28;
 }
 
 @media (min-width: 720px) {
@@ -201,32 +213,12 @@
   box-shadow: 7px 7px 0 var(--amarelo);
 }
 
-.personalizarTopo {
+.personalizarChamada {
   display: grid;
-  grid-template-columns: 116px minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
+  gap: 10px;
 }
 
-@media (max-width: 460px) {
-  .personalizarTopo {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-}
-
-.medalhaoMini {
-  width: 116px;
-  flex-shrink: 0;
-}
-
-.personalizarTexto {
-  display: grid;
-  gap: 6px;
-}
-
-.personalizarTexto h2 {
+.personalizarChamada h2 {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 900;
@@ -235,19 +227,42 @@
   text-transform: uppercase;
 }
 
-.personalizarTexto p {
+.personalizarChamada p {
   margin: 0;
   color: rgb(255 255 255 / 86%);
   font-size: 1.02rem;
   line-height: 1.5;
 }
 
-.condicoesAtalho {
-  margin-top: 16px;
+.atalhoPersonalizar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border: 3px solid var(--branco);
+  background-color: var(--branco);
+  box-shadow: 5px 5px 0 var(--amarelo);
+  color: var(--preto);
+  font-weight: 800;
+  font-stretch: 112%;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
 }
 
-.campoEnvoltorio {
-  margin-top: -18px;
+.atalhoPersonalizar:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--amarelo);
+  background-color: var(--amarelo);
+}
+
+.atalhoPersonalizar:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--amarelo);
 }
 
 .precoCaixa {
@@ -658,7 +673,7 @@
 }
 
 .fechamentoMedalhao {
-  width: min(210px, 100%);
+  width: min(260px, 100%);
 }
 
 .editarNomeLink {

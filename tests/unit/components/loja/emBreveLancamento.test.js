@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import CartaoDoProduto from "components/loja/CartaoDoProduto.js";
 import Compra, {
+  FaixaDosNomes,
   artigoDaEntrada,
   criarUnidade,
   sincronizarUnidades,
@@ -180,7 +181,7 @@ describe("Cards de breve lançamento, valores previstos e personalização em Co
     expect(html).toContain("DEFINIDO");
   });
 
-  test("combo com dois tabuleiros exibe seletor de combinação e um campo de nome por tabuleiro", () => {
+  test("combo com dois tabuleiros exibe seletor de combinação e campos lado a lado sem repetir regras", () => {
     const html = renderToStaticMarkup(
       <Compra produto={produtoPorSlug("kit-super-duplo")} compacto />,
     );
@@ -189,6 +190,42 @@ describe("Cards de breve lançamento, valores previstos e personalização em Co
     expect(html).toContain("2 Tabuleiros Vermelhos");
     expect(html).toContain("Nome — Tabuleiro Vermelho");
     expect(html).toContain("Nome — Tabuleiro Amarelo");
+    expect(html).toContain("nomeLista");
+    expect(html).toContain("nomeUnidadeCampo");
+    expect(html).toContain("campoEmpilhado");
+    expect(html).toContain('spellCheck="false"');
+    expect(html).toContain("nomeRegras");
+    expect(html.match(/Um nome só, com até 10 letras/g)).toHaveLength(1);
+    expect(html.match(/As letras têm cerca de 3 cm/g)).toHaveLength(1);
+
+    const htmlFaixa = renderToStaticMarkup(
+      <FaixaDosNomes
+        produto={produtoPorSlug("kit-super-duplo")}
+        destinoCondicoes="#detalhes-tabuleiros"
+      />,
+    );
+    expect(htmlFaixa).toContain('id="personalizar-nomes"');
+    expect(htmlFaixa).toContain("faixaNomesGrade");
+    expect(htmlFaixa).toContain("faixaNomesCartao");
+    expect(htmlFaixa).toContain("faixaNomesPrevia");
+    expect(htmlFaixa).toContain("Nome — Tabuleiro Vermelho");
+    expect(htmlFaixa).toContain("Nome — Tabuleiro Amarelo");
+    expect(htmlFaixa).toContain("Colocar no carrinho");
+    expect(htmlFaixa.match(/Um nome só, com até 10 letras/g)).toHaveLength(1);
+
+    const htmlFaixaUnitario = renderToStaticMarkup(
+      <FaixaDosNomes
+        produto={produtoPorSlug(SLUG_DO_TABULEIRO)}
+        destinoCondicoes="#personalizacao"
+      />,
+    );
+    expect(htmlFaixaUnitario).toContain("faixaNomesCartaoUnico");
+    expect(htmlFaixaUnitario).toContain("faixaNomesPreviaUnica");
+    expect(htmlFaixaUnitario).toContain("Veja as condições");
+    expect(htmlFaixaUnitario).toContain("Colocar no carrinho");
+    expect(
+      htmlFaixaUnitario.match(/Um nome só, com até 10 letras/g),
+    ).toHaveLength(1);
   });
 
   test("sincronizarUnidades preserva nomes existentes ao ajustar a quantidade", () => {

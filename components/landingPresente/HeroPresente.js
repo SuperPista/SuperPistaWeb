@@ -3,8 +3,6 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/landingPresente/presente.module.css";
-import CampoDoNome from "components/nome/CampoDoNome.js";
-import Medalhao from "components/nome/Medalhao.js";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
 import VideoEmLoop from "components/midia/VideoEmLoop.js";
 import useSacola from "components/loja/useSacola.js";
@@ -60,15 +58,12 @@ export const MIDIAS_DO_PALCO = [
   },
 ];
 
-// 1ª dobra da variante B: entrega o produto, a personalização ao vivo, o preço
-// e o botão de compra direta logo na abertura.
-function HeroPresente({
-  destinoCondicoes = "#aba-nome-da-crianca",
-  aoAbrirCondicoes = null,
-}) {
+// 1ª dobra da variante B: entrega o produto, o atalho para personalizar o nome
+// na faixa dedicada, o preço e o botão de compra direta logo na abertura.
+function HeroPresente() {
   const router = useRouter();
   const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
-  const { nome, artigo, mudarNome, escolherArtigo } = useNomeDaCrianca();
+  const { nome, artigo } = useNomeDaCrianca();
   const adicionar = useSacola((estado) => estado.adicionar);
   const [indiceAtivo, setIndiceAtivo] = useState(0);
   const referenciasAbas = useRef([]);
@@ -102,7 +97,7 @@ function HeroPresente({
   }
 
   return (
-    <section className={estilos.hero} id="personalizar-presente">
+    <section className={estilos.hero} id="apresentacao-presente">
       <div className={landing.container}>
         <div className={estilos.heroTopo}>
           <p className={`${estilos.selo} ${landing.dado}`}>
@@ -183,37 +178,20 @@ function HeroPresente({
           </div>
 
           <div className={estilos.cartaoCompra}>
-            <div className={estilos.personalizarTopo}>
-              <div className={estilos.medalhaoMini}>
-                <Medalhao nome={nome} artigo={artigo} />
-              </div>
-              <div className={estilos.personalizarTexto}>
-                <h2>Veja o nome na peça agora</h2>
-                <p>
-                  Escreva abaixo para testar. É opcional e sai impresso na peça
-                  4 sem nenhum custo extra.
-                </p>
-              </div>
-            </div>
-
-            <div className={estilos.campoEnvoltorio}>
-              <CampoDoNome
-                nome={nome}
-                artigo={artigo}
-                aoMudar={mudarNome}
-                aoEscolherArtigo={escolherArtigo}
-              />
-              {destinoCondicoes && (
-                <div className={estilos.condicoesAtalho}>
-                  <a
-                    className={landing.botaoCondicoes}
-                    href={destinoCondicoes}
-                    onClick={() => aoAbrirCondicoes?.()}
-                  >
-                    Veja as condições
-                  </a>
-                </div>
-              )}
+            <div className={estilos.personalizarChamada}>
+              <h2>Personalize com o nome da criança</h2>
+              <p>
+                É opcional e sai impresso na peça 4 sem nenhum custo extra.
+                {peca ? ` Nome atual: ${peca}.` : ""}
+              </p>
+              <a
+                className={estilos.atalhoPersonalizar}
+                href="#personalizar-presente"
+              >
+                {peca
+                  ? `Trocar o nome (${peca}) ↓`
+                  : "Escrever e visualizar o nome na peça ↓"}
+              </a>
             </div>
 
             <PrecoPresente produto={tabuleiro} />

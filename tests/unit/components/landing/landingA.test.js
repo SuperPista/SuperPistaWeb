@@ -37,6 +37,8 @@ describe("Ajustes da Landing A (/tabuleiro) e orientações da conta", () => {
     expect(html).toContain('href="#aba-nome-da-crianca"');
     expect(html).toContain("Veja as condições");
     expect(html).toContain("Quero esse nome na cidade");
+    expect(html).toContain("faixaNomesCartaoUnico");
+    expect(html).toContain("faixaNomesPreviaUnica");
 
     [
       "/home/nome-sandrinho.mp4",

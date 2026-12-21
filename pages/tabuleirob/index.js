@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { archivo } from "components/midia/fontes.js";
 import landing from "components/landing/landing.module.css";
+import loja from "components/loja/loja.module.css";
 import estilos from "components/landingPresente/presente.module.css";
+import { FaixaDosNomes } from "components/loja/Compra.js";
+import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 import Faixa from "components/landing/Faixa.js";
 import DetalhesRetrateis from "components/landing/DetalhesRetrateis.js";
 import Perguntas from "components/landing/Perguntas.js";
@@ -18,6 +21,7 @@ import Seo from "components/loja/Seo.js";
 // Mantida fora da indexação orgânica para não competir com /tabuleiro.
 function LandingTabuleiroB() {
   const [abaSolicitada, setAbaSolicitada] = useState(null);
+  const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
 
   function abrirCondicoesDoNome() {
     setAbaSolicitada((atual) => ({
@@ -37,12 +41,19 @@ function LandingTabuleiroB() {
       />
 
       <div
-        className={`${archivo.variable} ${landing.pagina} ${estilos.paginaPresente}`}
+        className={`${archivo.variable} ${landing.pagina} ${loja.pagina} ${estilos.paginaPresente}`}
       >
         <CabecalhoPresente />
         <main>
-          <HeroPresente aoAbrirCondicoes={abrirCondicoesDoNome} />
+          <HeroPresente />
           <PilaresPresente />
+          <FaixaDosNomes
+            id="personalizar-presente"
+            produto={tabuleiro}
+            destinoCondicoes="#aba-nome-da-crianca"
+            aoAbrirCondicoes={abrirCondicoesDoNome}
+          />
+          <Faixa />
           <DoisJeitos />
           <Faixa />
           <ProvasESacola />

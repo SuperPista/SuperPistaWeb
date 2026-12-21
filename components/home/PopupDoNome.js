@@ -2,18 +2,18 @@ import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/home/home.module.css";
-import CampoDoNome from "components/nome/CampoDoNome.js";
+import CampoDoNome, { RegrasDoNome } from "components/nome/CampoDoNome.js";
 import Medalhao from "components/nome/Medalhao.js";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
 import { SLUG_DO_TABULEIRO } from "components/loja/catalogo.js";
 import { linkDoProduto } from "components/loja/links.js";
 
-// A mesma prévia do nome da landing, aberta num popup sem sair da home. O
-// <dialog> nativo já prende o foco, fecha com Esc e deixa o resto da página
-// inerte enquanto está aberto. O nome escrito aqui segue para a página do
-// tabuleiro, que é para onde o botão leva.
+// A mesma prévia da faixa de nomes, aberta num popup sem sair da home. O
+// <dialog> nativo prende o foco, fecha com Esc e deixa o resto da página inerte
+// enquanto está aberto. O nome escrito aqui segue para a página do tabuleiro.
 function PopupDoNome() {
   const dialogo = useRef(null);
+  const titulo = useRef(null);
   const idTitulo = useId();
   const [foiAberto, setFoiAberto] = useState(false);
   const { nome, artigo, mudarNome, escolherArtigo } = useNomeDaCrianca();
@@ -23,6 +23,9 @@ function PopupDoNome() {
   function abrir() {
     setFoiAberto(true);
     dialogo.current.showModal();
+    requestAnimationFrame(() => {
+      titulo.current?.focus({ preventScroll: true });
+    });
   }
 
   function fechar() {
@@ -66,9 +69,11 @@ function PopupDoNome() {
 
           {foiAberto && (
             <>
-              <div>
+              <div className={estilos.popupCabeca}>
                 <h2
                   id={idTitulo}
+                  ref={titulo}
+                  tabIndex={-1}
                   className={`${landing.h2} ${estilos.popupTitulo}`}
                 >
                   Veja como fica o nome
@@ -77,13 +82,30 @@ function PopupDoNome() {
                   Escreva o nome ou apelido da criança para ver como ele sai no
                   círculo amarelo da peça.
                 </p>
-                <CampoDoNome
-                  nome={nome}
-                  artigo={artigo}
-                  aoMudar={mudarNome}
-                  aoEscolherArtigo={escolherArtigo}
-                />
-                <div className={landing.chamada}>
+              </div>
+
+              <div className={estilos.popupCartao}>
+                <div className={estilos.popupMedalhao}>
+                  <Medalhao nome={nome} artigo={artigo} />
+                </div>
+
+                <div className={estilos.popupCampo}>
+                  <CampoDoNome
+                    nome={nome}
+                    artigo={artigo}
+                    mostrarRegras={false}
+                    aoMudar={mudarNome}
+                    aoEscolherArtigo={escolherArtigo}
+                  />
+                </div>
+              </div>
+
+              <div className={estilos.popupRodape}>
+                <div className={estilos.popupRegras}>
+                  <RegrasDoNome />
+                </div>
+
+                <div className={estilos.popupAcao}>
                   <Link
                     className={landing.botao}
                     href={linkDoProduto(SLUG_DO_TABULEIRO)}
@@ -93,10 +115,6 @@ function PopupDoNome() {
                       : "Ver o tabuleiro"}
                   </Link>
                 </div>
-              </div>
-
-              <div className={estilos.popupMedalhao}>
-                <Medalhao nome={nome} artigo={artigo} />
               </div>
             </>
           )}
