@@ -184,9 +184,9 @@ function PoliticaDeEntrega() {
           titulo="Código de rastreamento"
         />
         <p>
-          Após o envio, o cliente receberá um código de rastreamento por e-mail
-          ou WhatsApp (quando informado), permitindo acompanhar a movimentação
-          da encomenda diretamente no site dos Correios ou da transportadora.
+          Após o envio, o cliente receberá um código de rastreamento por e-mail,
+          permitindo acompanhar a movimentação da encomenda diretamente no site
+          dos Correios ou da transportadora.
         </p>
       </section>
 

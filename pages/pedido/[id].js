@@ -22,7 +22,7 @@ const O_QUE_ACONTECE = [
   "O prazo de produção e envio começa após a confirmação do pagamento.",
   "Prazo de até 2 dias úteis para produção, separação, conferência e despacho (corte às 12h de dia útil, horário de Brasília; São Paulo - SP).",
   "As peças estão sendo preparadas e conferidas para despacho.",
-  "O código de rastreamento foi enviado por e-mail ou WhatsApp (quando informado).",
+  "O código de rastreamento foi enviado por e-mail.",
   "Boa brincadeira!",
 ];
 

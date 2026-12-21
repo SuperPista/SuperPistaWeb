@@ -3,7 +3,7 @@ import { REDES_SOCIAIS, urlAbsoluta } from "components/loja/links.js";
 
 const IMAGEM_PADRAO = "/loja/tabuleiro-vermelho-montado.webp";
 
-// Metatags de SEO, Open Graph (redes sociais e WhatsApp), Twitter Card e
+// Metatags de SEO, Open Graph (redes sociais), Twitter Card e
 // dados estruturados JSON-LD (Schema.org). Centraliza a presença orgânica
 // de todas as páginas públicas e privadas do Super Pista.
 function Seo({
@@ -34,7 +34,7 @@ function Seo({
 
         {indexar && <link rel="canonical" href={url} />}
 
-        {/* Open Graph / WhatsApp / Facebook */}
+        {/* Open Graph / Facebook */}
         {indexar && <meta property="og:site_name" content="Super Pista" />}
         {indexar && <meta property="og:locale" content="pt_BR" />}
         {indexar && <meta property="og:type" content={tipo} />}

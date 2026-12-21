@@ -187,10 +187,10 @@ export function abasDoTabuleiro(slug = SLUG_DO_TABULEIRO) {
             </li>
             <li>
               <strong>Rastreamento e reenvio:</strong> após o envio, o código de
-              rastreamento chega por e-mail ou WhatsApp (quando informado). Use
-              pontos de referência no endereço; em caso de retorno por endereço
-              incorreto, destinatário ausente ou não retirada nos Correios, um
-              novo frete é cobrado para reenvio.
+              rastreamento chega por e-mail. Use pontos de referência no
+              endereço; em caso de retorno por endereço incorreto, destinatário
+              ausente ou não retirada nos Correios, um novo frete é cobrado para
+              reenvio.
             </li>
           </ul>
           <p>

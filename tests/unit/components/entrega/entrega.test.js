@@ -63,7 +63,8 @@ describe("Política de Entrega e Prazo de Envio (/entrega)", () => {
     expect(html).toContain(
       "O prazo exibido no carrinho ou checkout não inclui nosso prazo interno de preparação de até 2 dias úteis.",
     );
-    expect(html).toContain("e-mail ou WhatsApp (quando informado)");
+    expect(html).toContain("código de rastreamento por e-mail");
+    expect(html).not.toMatch(/whatsapp/i);
     expect(html).toContain("Condições climáticas adversas");
     expect(html).toContain("pontos de referência conhecidos na região");
     expect(html).toContain("um novo frete será cobrado para o reenvio");

@@ -232,7 +232,7 @@ function Checkout() {
                         autoComplete="tel-national"
                         inputMode="tel"
                         placeholder="(00) 00000-0000"
-                        dica="Também pode receber o código de rastreamento por WhatsApp."
+                        dica="Para a entrega e contato sobre o pedido, se precisar."
                         erro={erros.celular}
                         value={valores.celular}
                         onChange={aoMudar("celular", formatarCelular)}
