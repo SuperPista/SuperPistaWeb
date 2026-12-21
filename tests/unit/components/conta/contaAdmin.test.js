@@ -132,6 +132,8 @@ describe("pages/conta/index.js (layout comum vs administrador)", () => {
     expect(htmlConta).toContain("Sair");
     expect(htmlConta).toContain("Ressincronizar com AbacatePay");
     expect(htmlConta).toContain("Marcar como reembolsado");
+    expect(htmlConta).toContain("Anúncios da loja");
+    expect(htmlConta).toContain("Pausar todos os anúncios");
     expect(htmlConta).toContain('aria-label="Atualizar e conferir pendentes"');
     expect(
       htmlConta.indexOf('aria-label="Atualizar e conferir pendentes"'),
@@ -148,5 +150,7 @@ describe("pages/conta/index.js (layout comum vs administrador)", () => {
     const htmlLeitura = renderToStaticMarkup(<Conta />);
     expect(htmlLeitura).toContain('aria-label="Atualizar lista"');
     expect(htmlLeitura).not.toContain("Marcar como reembolsado");
+    expect(htmlLeitura).not.toContain("Anúncios da loja");
+    expect(htmlLeitura).not.toContain("Pausar todos os anúncios");
   });
 });

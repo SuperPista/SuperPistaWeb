@@ -122,14 +122,21 @@
     box-shadow 120ms ease;
 }
 
-.botao:hover {
+.botao:hover:not(:disabled) {
   transform: translate(3px, 3px);
   box-shadow: 4px 4px 0 var(--preto);
 }
 
-.botao:active {
+.botao:active:not(:disabled) {
   transform: translate(7px, 7px);
   box-shadow: 0 0 0 var(--preto);
+}
+
+.botao:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+  white-space: normal;
+  line-height: 1.25;
 }
 
 .botaoCompacto {
@@ -139,7 +146,7 @@
   box-shadow: 4px 4px 0 var(--preto);
 }
 
-.botaoCompacto:hover {
+.botaoCompacto:hover:not(:disabled) {
   box-shadow: 2px 2px 0 var(--preto);
 }
 
@@ -386,11 +393,11 @@
   box-shadow: 7px 7px 0 var(--vermelho);
 }
 
-.escuro .botao:hover {
+.escuro .botao:hover:not(:disabled) {
   box-shadow: 4px 4px 0 var(--vermelho);
 }
 
-.escuro .botao:active {
+.escuro .botao:active:not(:disabled) {
   box-shadow: 0 0 0 var(--vermelho);
 }
 

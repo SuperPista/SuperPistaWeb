@@ -3,11 +3,15 @@ import { useRouter } from "next/router";
 import estilos from "components/landing/landing.module.css";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
 import useSacola from "components/loja/useSacola.js";
+import useLojaPausada, {
+  ROTULO_VENDAS_PAUSADAS,
+} from "components/loja/useLojaPausada.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 import { LINK_DEVOLUCAO, LINK_SACOLA } from "components/loja/links.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import AvisoLojaPausada from "components/loja/AvisoLojaPausada.js";
 import Galeria from "components/loja/Galeria.js";
 import { NotasDeParcelamento } from "components/loja/Preco.js";
 
@@ -19,9 +23,11 @@ function Oferta() {
   const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
   const { nome, artigo } = useNomeDaCrianca();
   const adicionar = useSacola((estado) => estado.adicionar);
+  const { vendasPausadas } = useLojaPausada();
   const peca = nomeNaPeca({ nome, artigo });
 
   function comprar() {
+    if (vendasPausadas) return;
     adicionar({ slug: tabuleiro.slug, nome, artigo });
     router.push(LINK_SACOLA);
   }
@@ -59,11 +65,22 @@ function Oferta() {
           />
         </p>
 
-        <button className={estilos.botao} type="button" onClick={comprar}>
-          Quero ver essa cara em casa
+        {vendasPausadas && (
+          <AvisoLojaPausada variante="escuro" className={estilos.ofertaAviso} />
+        )}
+
+        <button
+          className={estilos.botao}
+          type="button"
+          disabled={vendasPausadas}
+          onClick={comprar}
+        >
+          {vendasPausadas
+            ? ROTULO_VENDAS_PAUSADAS
+            : "Quero ver essa cara em casa"}
         </button>
 
-        {peca && (
+        {!vendasPausadas && peca && (
           <p className={`${estilos.ofertaNome} ${estilos.dado}`}>
             Vai para o carrinho com o nome {peca}.
           </p>

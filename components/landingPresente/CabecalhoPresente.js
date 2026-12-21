@@ -2,6 +2,7 @@ import Image from "next/image";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/landingPresente/presente.module.css";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
+import useLojaPausada from "components/loja/useLojaPausada.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 import {
   AVISO_ENCARGOS_PARCELAMENTO,
@@ -15,6 +16,7 @@ import { nomeNaPeca } from "components/loja/sacola.js";
 function CabecalhoPresente() {
   const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
   const { nome, artigo } = useNomeDaCrianca();
+  const { vendasPausadas } = useLojaPausada();
   const peca = nomeNaPeca({ nome, artigo });
 
   return (
@@ -45,9 +47,17 @@ function CabecalhoPresente() {
           </p>
           <a
             className={`${landing.botao} ${landing.botaoCompacto}`}
-            href={peca ? "#fechar-presente" : "#personalizar-presente"}
+            href={
+              vendasPausadas || peca
+                ? "#fechar-presente"
+                : "#personalizar-presente"
+            }
           >
-            {peca ? `Garantir o ${peca}` : "Personalizar presente"}
+            {vendasPausadas
+              ? "Vendas pausadas"
+              : peca
+                ? `Garantir o ${peca}`
+                : "Personalizar presente"}
           </a>
         </div>
       </div>

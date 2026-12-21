@@ -22,6 +22,10 @@ import useNomeDaCrianca, {
   NOME_DE_EXEMPLO,
 } from "components/nome/useNomeDaCrianca.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import AvisoLojaPausada from "components/loja/AvisoLojaPausada.js";
+import useLojaPausada, {
+  ROTULO_VENDAS_PAUSADAS,
+} from "components/loja/useLojaPausada.js";
 
 function criarUnidade(tabuleiros, primeira = null) {
   return {
@@ -96,6 +100,7 @@ function rotuloDoTabuleiro({
 function useCompraDoProduto(produto) {
   const { nome, artigo, mudarNome, escolherArtigo } = useNomeDaCrianca();
   const adicionar = useSacola((estado) => estado.adicionar);
+  const { vendasPausadas } = useLojaPausada();
   const [quantidade, setQuantidade] = useState(1);
   const [unidades, setUnidades] = useState([]);
   const [idCombinacao, setIdCombinacao] = useState(
@@ -136,6 +141,8 @@ function useCompraDoProduto(produto) {
   }
 
   function colocarNaSacola() {
+    if (vendasPausadas) return;
+
     if (!produto.aceitaNome) {
       adicionar({ slug: produto.slug, quantidade, nome: "", artigo: "" });
       setColocado(mensagemNoCarrinho({ quantidade, produto, peca: null }));
@@ -215,6 +222,7 @@ function useCompraDoProduto(produto) {
     atualizarEntrada,
     colocado,
     colocarNaSacola,
+    vendasPausadas,
   };
 }
 
@@ -246,20 +254,31 @@ function CombinacaoSelector({ produto, combinacaoAtiva, aoSelecionar }) {
   );
 }
 
-function AcaoDeCompra({ estado }) {
+function AcaoDeCompra({ estado, escuro = false }) {
   return (
     <div className={estilos.compraAcao}>
+      {estado.vendasPausadas && (
+        <AvisoLojaPausada
+          variante={escuro ? "escuro" : "claro"}
+          compacto
+          className={estilos.compraAviso}
+        />
+      )}
       <div className={estilos.compraLinha}>
         <Quantidade
           valor={estado.quantidade}
           aoMudar={estado.aoMudarQuantidade}
+          desabilitado={estado.vendasPausadas}
         />
         <button
           className={landing.botao}
           type="button"
+          disabled={estado.vendasPausadas}
           onClick={estado.colocarNaSacola}
         >
-          Colocar no carrinho
+          {estado.vendasPausadas
+            ? ROTULO_VENDAS_PAUSADAS
+            : "Colocar no carrinho"}
         </button>
       </div>
 
@@ -457,7 +476,7 @@ function FaixaDosNomes({
             )}
           </div>
           <div className={estilos.faixaNomesRodapeAcao}>
-            {acaoRodape ?? <AcaoDeCompra estado={estado} />}
+            {acaoRodape ?? <AcaoDeCompra estado={estado} escuro />}
           </div>
         </div>
 

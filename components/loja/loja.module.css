@@ -458,6 +458,43 @@
   margin-top: 18px;
 }
 
+.adminLoja {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding: clamp(16px, 2.5vw, 22px);
+  border: 3px solid var(--preto);
+  background-color: var(--branco);
+  box-shadow: 7px 7px 0 var(--preto);
+}
+
+.adminLojaPausada {
+  border-color: var(--vermelho);
+  background-color: var(--amarelo);
+}
+
+.adminLojaCabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.adminLojaTexto {
+  display: grid;
+  gap: 4px;
+}
+
+.adminLojaTexto p {
+  margin: 0;
+  color: var(--cinza);
+}
+
+.adminLojaPausada .adminLojaTexto p {
+  color: var(--preto);
+}
+
 /* ---------- página do produto ---------- */
 
 .produtoTopo {
@@ -967,11 +1004,11 @@
   box-shadow: 7px 7px 0 var(--vermelho);
 }
 
-.faixaNomes .compraLinha > button:last-child:hover {
+.faixaNomes .compraLinha > button:last-child:hover:not(:disabled) {
   box-shadow: 4px 4px 0 var(--vermelho);
 }
 
-.faixaNomes .compraLinha > button:last-child:active {
+.faixaNomes .compraLinha > button:last-child:active:not(:disabled) {
   box-shadow: 0 0 0 var(--vermelho);
 }
 
@@ -1724,6 +1761,10 @@
 .compraAcao {
   display: grid;
   justify-self: stretch;
+}
+
+.compraAviso {
+  margin-bottom: 14px;
 }
 
 .compraAcao .naSacola {

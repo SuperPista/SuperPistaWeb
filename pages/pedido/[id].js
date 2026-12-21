@@ -13,6 +13,10 @@ import Titulo from "components/conta/Titulo.js";
 import Percurso from "components/loja/Percurso.js";
 import Resumo from "components/loja/Resumo.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import AvisoLojaPausada from "components/loja/AvisoLojaPausada.js";
+import useLojaPausada, {
+  ROTULO_VENDAS_PAUSADAS,
+} from "components/loja/useLojaPausada.js";
 import { produtoPorSlug } from "components/loja/catalogo.js";
 import usePedido, { ETAPAS_DO_PEDIDO } from "components/loja/usePedido.js";
 import { LINK_ENTREGA, LINK_LOJA, LINK_MANUAL } from "components/loja/links.js";
@@ -69,6 +73,7 @@ function TelaSemPedido({ titulo, children }) {
 // pagamento é confirmado (components/loja/usePedido.js).
 function Pedido() {
   const router = useRouter();
+  const { vendasPausadas } = useLojaPausada();
   const { pedido, erro, carregando } = usePedido(
     router.isReady ? router.query.id : null,
   );
@@ -270,10 +275,19 @@ function Pedido() {
             <Resumo titulo="O que você pediu" contas={pedido} comItens>
               {pendente && (
                 <>
+                  {vendasPausadas && (
+                    <AvisoLojaPausada variante="claro" compacto />
+                  )}
                   {temAplicativo && <AvisoDoApp compacto />}
-                  <a className={landing.botao} href={pedido.linkDePagamento}>
-                    Pagar agora
-                  </a>
+                  {vendasPausadas ? (
+                    <button className={landing.botao} type="button" disabled>
+                      {ROTULO_VENDAS_PAUSADAS}
+                    </button>
+                  ) : (
+                    <a className={landing.botao} href={pedido.linkDePagamento}>
+                      Pagar agora
+                    </a>
+                  )}
                   <p className={`${estilos.resumoNota} ${landing.dado}`}>
                     Pix, boleto ou cartão, na página da AbacatePay. Já pagou? A
                     confirmação aparece aqui sozinha, em instantes.

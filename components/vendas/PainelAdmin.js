@@ -4,6 +4,7 @@ import landing from "components/landing/landing.module.css";
 import conta from "components/conta/conta.module.css";
 import estilos from "components/loja/loja.module.css";
 import Aviso from "components/conta/Aviso.js";
+import ControleDaLoja from "components/vendas/ControleDaLoja.js";
 import Venda from "components/vendas/Venda.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import {
@@ -65,6 +66,8 @@ function PainelAdmin({ usuario, vendasState }) {
 
   return (
     <>
+      <ControleDaLoja podeGerenciar={podeGerenciar} />
+
       {erroAtualizacao && (
         <div className={estilos.adminFeedback}>
           <Aviso erro={erroAtualizacao} />

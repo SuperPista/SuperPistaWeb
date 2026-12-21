@@ -14,6 +14,10 @@ import Percurso from "components/loja/Percurso.js";
 import Resumo from "components/loja/Resumo.js";
 import Selecao from "components/loja/Selecao.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import AvisoLojaPausada from "components/loja/AvisoLojaPausada.js";
+import useLojaPausada, {
+  ROTULO_VENDAS_PAUSADAS,
+} from "components/loja/useLojaPausada.js";
 import useSacola, { useResumoDaSacola } from "components/loja/useSacola.js";
 import { useUltimoPedido } from "components/loja/usePedido.js";
 import useEnderecoPeloCep from "components/loja/useEnderecoPeloCep.js";
@@ -57,6 +61,7 @@ function Checkout() {
   const ultimoPedido = useUltimoPedido((estado) => estado.id);
   const registrar = useUltimoPedido((estado) => estado.registrar);
   const resumo = useResumoDaSacola();
+  const { vendasPausadas, atualizarEstado } = useLojaPausada();
   const { usuario } = useConta();
   const temAplicativo = resumo.itens.some((item) => item.produto.comAplicativo);
 
@@ -117,6 +122,7 @@ function Checkout() {
 
   async function aoEnviar(evento) {
     evento.preventDefault();
+    if (vendasPausadas) return;
     setConferir(true);
 
     const [primeiroComErro] = Object.keys(conferirDados(valores));
@@ -167,6 +173,17 @@ function Checkout() {
     });
 
     if (!resposta.ok) {
+      if (
+        resposta.status === 503 &&
+        typeof resposta.corpo?.message === "string" &&
+        resposta.corpo.message.toLowerCase().includes("pausad")
+      ) {
+        atualizarEstado({ sales_paused: true }, { revalidate: true });
+        setErro(null);
+        setEnviando(false);
+        return;
+      }
+
       setErro(
         resposta.status === 400 ? resposta.corpo : ERRO_AO_ABRIR_O_PAGAMENTO,
       );
@@ -357,15 +374,22 @@ function Checkout() {
               </form>
 
               <Resumo titulo="Seu pedido" contas={resumo} comItens>
+                {vendasPausadas && (
+                  <AvisoLojaPausada variante="claro" compacto />
+                )}
                 <Aviso erro={erro} />
                 {temAplicativo && <AvisoDoApp compacto />}
                 <button
                   className={landing.botao}
                   type="submit"
                   form={idFormulario}
-                  disabled={enviando}
+                  disabled={enviando || vendasPausadas}
                 >
-                  {enviando ? "Abrindo o pagamento" : "Ir para o pagamento"}
+                  {vendasPausadas
+                    ? ROTULO_VENDAS_PAUSADAS
+                    : enviando
+                      ? "Abrindo o pagamento"
+                      : "Ir para o pagamento"}
                 </button>
                 <p className={`${estilos.resumoNota} ${landing.dado}`}>
                   Na próxima etapa, na página da AbacatePay, você escolhe Pix,

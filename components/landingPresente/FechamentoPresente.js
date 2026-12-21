@@ -5,11 +5,15 @@ import estilos from "components/landingPresente/presente.module.css";
 import Medalhao from "components/nome/Medalhao.js";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
 import useSacola from "components/loja/useSacola.js";
+import useLojaPausada, {
+  ROTULO_VENDAS_PAUSADAS,
+} from "components/loja/useLojaPausada.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 import PrecoPresente from "components/landingPresente/PrecoPresente.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import { LINK_DEVOLUCAO, LINK_SACOLA } from "components/loja/links.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import AvisoLojaPausada from "components/loja/AvisoLojaPausada.js";
 import Galeria from "components/loja/Galeria.js";
 
 function FechamentoPresente() {
@@ -17,9 +21,11 @@ function FechamentoPresente() {
   const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
   const { nome, artigo } = useNomeDaCrianca();
   const adicionar = useSacola((estado) => estado.adicionar);
+  const { vendasPausadas } = useLojaPausada();
   const peca = nomeNaPeca({ nome, artigo });
 
   function finalizarPresente() {
+    if (vendasPausadas) return;
     adicionar({ slug: tabuleiro.slug, nome, artigo });
     router.push(LINK_SACOLA);
   }
@@ -76,14 +82,21 @@ function FechamentoPresente() {
             <PrecoPresente produto={tabuleiro} />
 
             <div className={estilos.fechamentoAcoes}>
+              {vendasPausadas && (
+                <AvisoLojaPausada variante="escuro" compacto />
+              )}
+
               <button
                 className={`${landing.botao} ${estilos.botaoLargo}`}
                 type="button"
+                disabled={vendasPausadas}
                 onClick={finalizarPresente}
               >
-                {peca
-                  ? `Ir para o carrinho com o nome ${peca}`
-                  : "Ir para o carrinho agora"}
+                {vendasPausadas
+                  ? ROTULO_VENDAS_PAUSADAS
+                  : peca
+                    ? `Ir para o carrinho com o nome ${peca}`
+                    : "Ir para o carrinho agora"}
               </button>
 
               <ul className={`${estilos.garantiasLinha} ${landing.dado}`}>

@@ -6,7 +6,11 @@ import estilos from "components/landingPresente/presente.module.css";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
 import VideoEmLoop from "components/midia/VideoEmLoop.js";
 import useSacola from "components/loja/useSacola.js";
+import useLojaPausada, {
+  ROTULO_VENDAS_PAUSADAS,
+} from "components/loja/useLojaPausada.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import AvisoLojaPausada from "components/loja/AvisoLojaPausada.js";
 import PrecoPresente from "components/landingPresente/PrecoPresente.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
@@ -65,6 +69,7 @@ function HeroPresente() {
   const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
   const { nome, artigo } = useNomeDaCrianca();
   const adicionar = useSacola((estado) => estado.adicionar);
+  const { vendasPausadas } = useLojaPausada();
   const [indiceAtivo, setIndiceAtivo] = useState(0);
   const referenciasAbas = useRef([]);
 
@@ -72,6 +77,7 @@ function HeroPresente() {
   const peca = nomeNaPeca({ nome, artigo });
 
   function comprarAgora() {
+    if (vendasPausadas) return;
     adicionar({ slug: tabuleiro.slug, nome, artigo });
     router.push(LINK_SACOLA);
   }
@@ -196,14 +202,19 @@ function HeroPresente() {
 
             <PrecoPresente produto={tabuleiro} />
 
+            {vendasPausadas && <AvisoLojaPausada variante="escuro" compacto />}
+
             <button
               className={`${landing.botao} ${estilos.botaoLargo}`}
               type="button"
+              disabled={vendasPausadas}
               onClick={comprarAgora}
             >
-              {peca
-                ? `Colocar no carrinho (${peca})`
-                : "Quero dar o Super Pista de presente"}
+              {vendasPausadas
+                ? ROTULO_VENDAS_PAUSADAS
+                : peca
+                  ? `Colocar no carrinho (${peca})`
+                  : "Quero dar o Super Pista de presente"}
             </button>
 
             <ul className={`${estilos.garantiasLinha} ${landing.dado}`}>

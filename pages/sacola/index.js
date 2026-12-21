@@ -10,6 +10,10 @@ import Quantidade from "components/loja/Quantidade.js";
 import Resumo from "components/loja/Resumo.js";
 import Retrato from "components/loja/Retrato.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import AvisoLojaPausada from "components/loja/AvisoLojaPausada.js";
+import useLojaPausada, {
+  ROTULO_VENDAS_PAUSADAS,
+} from "components/loja/useLojaPausada.js";
 import useSacola, { useResumoDaSacola } from "components/loja/useSacola.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
@@ -29,6 +33,7 @@ function Sacola() {
   const mudarQuantidade = useSacola((estado) => estado.mudarQuantidade);
   const remover = useSacola((estado) => estado.remover);
   const resumo = useResumoDaSacola();
+  const { vendasPausadas } = useLojaPausada();
   const temAplicativo = resumo.itens.some((item) => item.produto.comAplicativo);
 
   return (
@@ -124,10 +129,19 @@ function Sacola() {
               </div>
 
               <Resumo contas={resumo}>
+                {vendasPausadas && (
+                  <AvisoLojaPausada variante="claro" compacto />
+                )}
                 {temAplicativo && <AvisoDoApp compacto />}
-                <Link className={landing.botao} href={LINK_FECHAR_PEDIDO}>
-                  Fechar pedido
-                </Link>
+                {vendasPausadas ? (
+                  <button className={landing.botao} type="button" disabled>
+                    {ROTULO_VENDAS_PAUSADAS}
+                  </button>
+                ) : (
+                  <Link className={landing.botao} href={LINK_FECHAR_PEDIDO}>
+                    Fechar pedido
+                  </Link>
+                )}
                 <p className={`${estilos.resumoNota} ${landing.dado}`}>
                   Pagamento por Pix, boleto ou cartão. Preparação e despacho em
                   até 2 dias úteis após confirmação do pagamento. Veja a{" "}

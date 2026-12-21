@@ -3,13 +3,18 @@ import { LIMITE_POR_LINHA } from "components/loja/sacola.js";
 
 // Menos, quantidade, mais. Na sacola há um destes por linha, então o rótulo
 // diz de qual produto é.
-function Quantidade({ valor, aoMudar, rotulo = "Quantidade" }) {
+function Quantidade({
+  valor,
+  aoMudar,
+  rotulo = "Quantidade",
+  desabilitado = false,
+}) {
   return (
     <div className={estilos.quantidade} role="group" aria-label={rotulo}>
       <button
         type="button"
         aria-label="Diminuir"
-        disabled={valor <= 1}
+        disabled={desabilitado || valor <= 1}
         onClick={() => aoMudar(valor - 1)}
       >
         <span aria-hidden="true">−</span>
@@ -20,7 +25,7 @@ function Quantidade({ valor, aoMudar, rotulo = "Quantidade" }) {
       <button
         type="button"
         aria-label="Aumentar"
-        disabled={valor >= LIMITE_POR_LINHA}
+        disabled={desabilitado || valor >= LIMITE_POR_LINHA}
         onClick={() => aoMudar(valor + 1)}
       >
         <span aria-hidden="true">+</span>
