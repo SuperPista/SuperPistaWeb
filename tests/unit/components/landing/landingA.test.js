@@ -131,6 +131,8 @@ describe("Ajustes da Landing A (/tabuleiro) e orientações da conta", () => {
     const html = renderToStaticMarkup(<LandingDoTabuleiro />);
 
     expect(html).toContain("Encaixe as quatro peças");
+    expect(html).toContain("Antigamente as crianças brincavam assim.");
+    expect(html).toContain("Hoje as crianças brincam assim.");
     expect(html).toContain("Todos os detalhes do produto");
     expect(html).toContain("Quero ver essa cara em casa");
     expect(html).not.toContain("<footer");
