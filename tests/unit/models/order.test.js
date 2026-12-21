@@ -164,7 +164,7 @@ describe("models/order.js", () => {
         "kit-super-duplo",
         "kit-de-carrinhos",
       ]);
-      expect(prepared.subtotal).toBe(24990 + 64950 + 9990 * 2);
+      expect(prepared.subtotal).toBe(24990 + 73450 + 9990 * 2);
     });
 
     test("with a product that is coming soon", () => {

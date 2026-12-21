@@ -548,7 +548,10 @@ function lancamentoDoTema(tema) {
   };
 }
 
-// Cada tabuleiro é uma cidade diferente, conhecida pela cor.
+// Os preços (`preco`, `precoAntes`, `economia` e `parcelas`) ficam centralizados
+// aqui para facilitar ajustes frequentes de vendas e futura edição pelo painel
+// administrativo. Sempre que `preco` (valor à vista) mudar, o produto no painel
+// da AbacatePay precisa ser atualizado com o mesmo valor em centavos.
 function tabuleiro({
   cor,
   tinta,
@@ -566,7 +569,7 @@ function tabuleiro({
     resumo,
     preco: 24990,
     precoAntes: 34900,
-    parcelas: { vezes: 12, valor: 2430 },
+    parcelas: { vezes: 12, valor: 2430, total: 29160 },
     // o nome ou apelido da criança sai impresso numa das peças, sem custo
     aceitaNome: true,
     // o pedido gera o código que ativa o aplicativo de Realidade Aumentada
@@ -591,6 +594,7 @@ function kit({
   resumo = "",
   preco = null,
   precoAntes = null,
+  parcelas = null,
   economia = null,
   fotos,
   emBreve = false,
@@ -609,6 +613,7 @@ function kit({
     resumo,
     preco,
     precoAntes,
+    parcelas,
     economia,
     aceitaNome,
     comAplicativo,
@@ -670,10 +675,11 @@ const PRODUTOS = [
     nome: "Kit A — Tabuleiro Vermelho e Amarelo + Blocos + 5 Hot Wheels + 5 Liga da Justiça",
     nomeCurto: "Kit A — Combo Duplo",
     resumo:
-      "Combo completo com 1 Tabuleiro Vermelho e 1 Tabuleiro Amarelo (ou 2 do mesmo tema), 1 pacote de Blocos de Montar com 280 peças, 5 carrinhos Hot Wheels originais e 5 carrinhos Liga da Justiça Candide. Com aplicativo de Realidade Aumentada e personalização gratuita dos nomes.",
-    preco: 64950,
-    precoAntes: 73950,
-    economia: 9000,
+      "Combo completo com 1 Tabuleiro Vermelho e 1 Tabuleiro Amarelo (ou 2 do mesmo tema), 1 pacote de Blocos de Montar com 284 peças, 5 carrinhos Hot Wheels originais e 5 carrinhos Liga da Justiça Candide. Com aplicativo de Realidade Aumentada e personalização gratuita dos nomes.",
+    preco: 73450,
+    precoAntes: 84990,
+    parcelas: { vezes: 12, valor: 6150, total: 73800 },
+    economia: 11540,
     fotos: FOTOS_DO_KIT_A,
     aceitaNome: true,
     comAplicativo: true,
@@ -701,10 +707,11 @@ const PRODUTOS = [
     nome: "Kit B — Tabuleiro Vermelho + Blocos + 5 Carrinhos",
     nomeCurto: "Kit B — Tabuleiro Vermelho",
     resumo:
-      "Kit com 1 Tabuleiro Super Pista Vermelho em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 280 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada.",
-    preco: 37990,
-    precoAntes: 41970,
-    economia: 3980,
+      "Kit com 1 Tabuleiro Super Pista Vermelho em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 284 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada.",
+    preco: 41470,
+    precoAntes: 48990,
+    parcelas: { vezes: 12, valor: 4858, total: 58200 },
+    economia: 7520,
     fotos: FOTOS_DO_KIT_B,
     aceitaNome: true,
     comAplicativo: true,
@@ -716,10 +723,11 @@ const PRODUTOS = [
     nome: "Kit C — Tabuleiro Amarelo + Blocos + 5 Carrinhos",
     nomeCurto: "Kit C — Tabuleiro Amarelo",
     resumo:
-      "Kit com 1 Tabuleiro Super Pista Amarelo em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 280 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada.",
-    preco: 37990,
-    precoAntes: 41970,
-    economia: 3980,
+      "Kit com 1 Tabuleiro Super Pista Amarelo em MDF (76 × 76 cm montado), 5 carrinhos Hot Wheels originais Mattel e 1 pacote de Blocos de Montar educativos Matrix com 284 peças. Acompanha sacola reforçada, nome da criança grátis e aplicativo de Realidade Aumentada.",
+    preco: 41470,
+    precoAntes: 48990,
+    parcelas: { vezes: 12, valor: 4858, total: 58200 },
+    economia: 7520,
     fotos: FOTOS_DO_KIT_C,
     aceitaNome: true,
     comAplicativo: true,
@@ -733,6 +741,7 @@ const PRODUTOS = [
     resumo:
       "Conjunto com 5 carrinhos originais Hot Wheels sortidos da Mattel na escala 1:64, lacrados de fábrica. Ideais para corridas e brincadeiras nas ruas e estacionamentos dos tabuleiros Super Pista.",
     preco: 9990,
+    parcelas: { vezes: 12, valor: 1013, total: 12163 },
     fotos: FOTOS_HOT_WHEELS_5,
   }),
   kit({
@@ -741,7 +750,8 @@ const PRODUTOS = [
     nomeCurto: "Carrinho Hot Wheels",
     resumo:
       "Carrinho original Hot Wheels sortido da Mattel na escala 1:64, novo e fechado na cartela. Ideal para estimular a imaginação e completar as pistas da mini cidade Super Pista.",
-    preco: 2990,
+    preco: 2790,
+    parcelas: { vezes: 12, valor: 270, total: 3250 },
     fotos: FOTOS_HOT_WHEELS_1,
   }),
   kit({
@@ -751,6 +761,7 @@ const PRODUTOS = [
     resumo:
       "Kit com 5 mini carrinhos metálicos Candide Hero Machine com fricção (pull back) na escala 1:64, inspirados em Batman, Superman, Flash, Aquaman e Lanterna Verde.",
     preco: 6990,
+    parcelas: { vezes: 12, valor: 711, total: 8532 },
     fotos: FOTOS_LIGA_DA_JUSTICA,
   }),
   kit({
@@ -758,8 +769,9 @@ const PRODUTOS = [
     nome: "Kit Blocos de Montar",
     nomeCurto: "Blocos de Montar",
     resumo:
-      "Pacotão de bloquinhos de montar educativos Matrix com 280 peças atóxicas em cores sortidas, incluindo boneco, rodas, eixos e acessórios, com certificado INMETRO 005609/2022.",
-    preco: 6990,
+      "Pacotão de bloquinhos de montar educativos Matrix com 284 peças atóxicas em cores sortidas, incluindo boneco, rodas, eixos e acessórios, com certificado INMETRO 005609/2022.",
+    preco: 6490,
+    parcelas: { vezes: 12, valor: 659, total: 7916 },
     fotos: FOTOS_BLOCOS,
   }),
 ];

@@ -8,6 +8,7 @@ import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 import { LINK_SACOLA } from "components/loja/links.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
 import Galeria from "components/loja/Galeria.js";
+import { NotasDeParcelamento } from "components/loja/Preco.js";
 
 // Fim da landing e o único ponto dela que sai da página: o botão põe o
 // tabuleiro na sacola, com o nome escrito na dobra da personalização, e leva
@@ -53,6 +54,10 @@ function Oferta() {
           <span className={`${estilos.aVista} ${estilos.dado}`}>
             ou {formatarReais(tabuleiro.preco)} à vista
           </span>
+          <NotasDeParcelamento
+            parcelas={tabuleiro.parcelas}
+            className={estilos.parcelamentoNota}
+          />
         </p>
 
         <button className={estilos.botao} type="button" onClick={comprar}>

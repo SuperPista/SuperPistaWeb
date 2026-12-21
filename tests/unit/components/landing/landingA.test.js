@@ -9,6 +9,11 @@ import DetalhesRetrateis, {
 } from "components/landing/DetalhesRetrateis.js";
 import ComoFunciona from "components/landing/ComoFunciona.js";
 import Vantagens from "components/home/Vantagens.js";
+import {
+  AVISO_ENCARGOS_PARCELAMENTO,
+  totalParcelado,
+} from "components/loja/Preco.js";
+import { formatarReais } from "components/loja/dinheiro.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 
 jest.mock("next/router", () => ({
@@ -47,7 +52,7 @@ describe("Ajustes da Landing A (/tabuleiro) e orientações da conta", () => {
     });
   });
 
-  test("Oferta renderiza a galeria completa com todas as miniaturas do tabuleiro vermelho", () => {
+  test("Oferta renderiza a galeria completa e os avisos legais de parcelamento", () => {
     const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
     const html = renderToStaticMarkup(<Oferta />);
 
@@ -55,6 +60,10 @@ describe("Ajustes da Landing A (/tabuleiro) e orientações da conta", () => {
     expect(html).toContain(
       `Foto ${tabuleiro.fotos.length} de ${tabuleiro.fotos.length}`,
     );
+    expect(html).toContain(
+      `Valor total parcelado ${formatarReais(totalParcelado(tabuleiro.parcelas))}`,
+    );
+    expect(html).toContain(AVISO_ENCARGOS_PARCELAMENTO);
   });
 
   test("DetalhesRetrateis traz as 7 abas recolhidas por padrão com o conteúdo completo", () => {

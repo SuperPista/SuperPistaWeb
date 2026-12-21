@@ -1223,6 +1223,18 @@ a.redeBotao:active {
   color: var(--branco);
 }
 
+.parcelamentoNota {
+  display: grid;
+  gap: 2px;
+  max-width: 44ch;
+  margin-top: 6px;
+  color: rgb(255 255 255 / 78%);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+}
+
 .ofertaNome {
   margin: -8px 0 0;
   color: var(--amarelo);

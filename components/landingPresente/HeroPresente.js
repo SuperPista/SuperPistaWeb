@@ -9,7 +9,7 @@ import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
 import VideoEmLoop from "components/midia/VideoEmLoop.js";
 import useSacola from "components/loja/useSacola.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
-import { formatarReais } from "components/loja/dinheiro.js";
+import PrecoPresente from "components/landingPresente/PrecoPresente.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 import { LINK_SACOLA } from "components/loja/links.js";
@@ -216,19 +216,7 @@ function HeroPresente({
               )}
             </div>
 
-            <div className={estilos.precoCaixa}>
-              <span className={`${estilos.precoAntes} ${landing.dado}`}>
-                de {formatarReais(tabuleiro.precoAntes)}
-              </span>
-              <span className={estilos.precoParcela}>
-                {tabuleiro.parcelas.vezes}x de{" "}
-                {formatarReais(tabuleiro.parcelas.valor)}
-              </span>
-              <span className={`${estilos.precoVista} ${landing.dado}`}>
-                ou {formatarReais(tabuleiro.preco)} à vista no Pix, boleto ou
-                cartão
-              </span>
-            </div>
+            <PrecoPresente produto={tabuleiro} />
 
             <button
               className={`${landing.botao} ${estilos.botaoLargo}`}

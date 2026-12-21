@@ -3,6 +3,7 @@ import landing from "components/landing/landing.module.css";
 import estilos from "components/landingPresente/presente.module.css";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
+import { totalParcelado } from "components/loja/Preco.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 
@@ -30,9 +31,13 @@ function CabecalhoPresente() {
           <p className={`${estilos.cabecalhoPreco} ${landing.dado}`}>
             <strong>
               {tabuleiro.parcelas.vezes}x de{" "}
-              {formatarReais(tabuleiro.parcelas.valor)}
+              {formatarReais(tabuleiro.parcelas.valor)} (total{" "}
+              {formatarReais(totalParcelado(tabuleiro.parcelas))})
             </strong>
-            <span>Feito sob encomenda · Nome sem custo</span>
+            <span>
+              ou {formatarReais(tabuleiro.preco)} à vista · com encargos
+              financeiros
+            </span>
           </p>
           <a
             className={`${landing.botao} ${landing.botaoCompacto}`}

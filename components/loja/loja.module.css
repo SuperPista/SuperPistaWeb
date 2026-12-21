@@ -105,6 +105,17 @@
   color: var(--cinza);
 }
 
+.parcelamentoNota {
+  display: grid;
+  gap: 2px;
+  max-width: 38ch;
+  margin-top: 4px;
+  color: var(--cinza);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.38;
+}
+
 /* ---------- sacola no cabeçalho ---------- */
 
 /* ícone, nome e quantidade alinhados pelo meio, um ao lado do outro */
@@ -251,6 +262,11 @@
 
 .cartao .preco {
   --tamanho: 1.85rem;
+}
+
+.cartao .parcelamentoNota {
+  max-width: none;
+  font-size: 0.75rem;
 }
 
 /* empurra o botão para o pé, para ficarem alinhados na linha mesmo quando um

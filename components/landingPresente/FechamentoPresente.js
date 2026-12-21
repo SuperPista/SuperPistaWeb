@@ -5,7 +5,7 @@ import Medalhao from "components/nome/Medalhao.js";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
 import useSacola from "components/loja/useSacola.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
-import { formatarReais } from "components/loja/dinheiro.js";
+import PrecoPresente from "components/landingPresente/PrecoPresente.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import { LINK_SACOLA } from "components/loja/links.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
@@ -72,19 +72,7 @@ function FechamentoPresente() {
 
             <AvisoDoApp variante="escuro" compacto />
 
-            <div className={estilos.precoCaixa}>
-              <span className={`${estilos.precoAntes} ${landing.dado}`}>
-                de {formatarReais(tabuleiro.precoAntes)}
-              </span>
-              <span className={estilos.precoParcela}>
-                {tabuleiro.parcelas.vezes}x de{" "}
-                {formatarReais(tabuleiro.parcelas.valor)}
-              </span>
-              <span className={`${estilos.precoVista} ${landing.dado}`}>
-                ou {formatarReais(tabuleiro.preco)} à vista no Pix, boleto ou
-                cartão
-              </span>
-            </div>
+            <PrecoPresente produto={tabuleiro} />
 
             <div className={estilos.fechamentoAcoes}>
               <button

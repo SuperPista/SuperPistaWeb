@@ -5,8 +5,16 @@ import Compra, {
   criarUnidade,
   sincronizarUnidades,
 } from "components/loja/Compra.js";
+import {
+  AVISO_ENCARGOS_PARCELAMENTO,
+  totalParcelado,
+} from "components/loja/Preco.js";
 import { formatarReais } from "components/loja/dinheiro.js";
-import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
+import {
+  SLUG_DO_TABULEIRO,
+  produtoPorSlug,
+  todosOsProdutos,
+} from "components/loja/catalogo.js";
 import { linkDoProduto } from "components/loja/links.js";
 
 describe("Cards de breve lançamento, valores previstos e personalização em Compra.js", () => {
@@ -46,36 +54,78 @@ describe("Cards de breve lançamento, valores previstos e personalização em Co
   });
 
   test.each([
-    ["kit-super-duplo", formatarReais(64950)],
-    ["kit-tabuleiro-vermelho", formatarReais(37990)],
-    ["kit-tabuleiro-amarelo", formatarReais(37990)],
-    ["kit-de-carrinhos", formatarReais(9990)],
-    ["carrinho-hot-wheels", formatarReais(2990)],
-    ["kit-carrinhos-liga-da-justica", formatarReais(6990)],
-    ["kit-de-blocos", formatarReais(6990)],
+    ["kit-super-duplo", formatarReais(73450), formatarReais(73800)],
+    ["kit-tabuleiro-vermelho", formatarReais(41470), formatarReais(58200)],
+    ["kit-tabuleiro-amarelo", formatarReais(41470), formatarReais(58200)],
+    ["kit-de-carrinhos", formatarReais(9990), formatarReais(12163)],
+    ["carrinho-hot-wheels", formatarReais(2790), formatarReais(3250)],
+    ["kit-carrinhos-liga-da-justica", formatarReais(6990), formatarReais(8532)],
+    ["kit-de-blocos", formatarReais(6490), formatarReais(7916)],
   ])(
-    "%s está à venda (%s) com botão de carrinho e sem bloco Em breve",
-    (slug, valorEsperado) => {
+    "%s está à venda (%s à vista / %s parcelado) com parcelamento e aviso legal",
+    (slug, valorEsperado, totalEsperado) => {
       const html = renderToStaticMarkup(
         <Compra produto={produtoPorSlug(slug)} compacto />,
       );
 
       expect(html).toContain(valorEsperado);
+      expect(html).toContain("12x de");
+      expect(html).toContain(`Valor total parcelado ${totalEsperado}`);
+      expect(html).toContain(AVISO_ENCARGOS_PARCELAMENTO);
       expect(html).toContain("Colocar no carrinho");
       expect(html).not.toContain("Em breve na loja");
     },
   );
 
   test.each([
-    ["kit-super-duplo", `Economize ${formatarReais(9000)}`],
-    ["kit-tabuleiro-vermelho", `Economize ${formatarReais(3980)}`],
-    ["kit-tabuleiro-amarelo", `Economize ${formatarReais(3980)}`],
+    ["kit-super-duplo", `Economize ${formatarReais(11540)}`],
+    ["kit-tabuleiro-vermelho", `Economize ${formatarReais(7520)}`],
+    ["kit-tabuleiro-amarelo", `Economize ${formatarReais(7520)}`],
   ])("%s exibe o selo %s", (slug, economia) => {
     const html = renderToStaticMarkup(
       <Compra produto={produtoPorSlug(slug)} compacto />,
     );
 
     expect(html).toContain(economia);
+  });
+
+  test("vitrine exibe formato completo com parcelamento e aviso legal em todos os produtos ativos", () => {
+    const ativos = todosOsProdutos().filter((produto) => !produto.emBreve);
+
+    ativos.forEach((produto) => {
+      const html = renderToStaticMarkup(<CartaoDoProduto produto={produto} />);
+      const totalEsperado = formatarReais(totalParcelado(produto.parcelas));
+
+      expect(html).toContain(`${produto.parcelas.vezes}x de`);
+      expect(html).toContain(`ou ${formatarReais(produto.preco)} à vista`);
+      expect(html).toContain(`Valor total parcelado ${totalEsperado}`);
+      expect(html).toContain(AVISO_ENCARGOS_PARCELAMENTO);
+    });
+
+    ativos
+      .filter((produto) => produto.precoAntes)
+      .forEach((produto) => {
+        const html = renderToStaticMarkup(
+          <CartaoDoProduto produto={produto} />,
+        );
+        expect(html).toContain("precoAntes");
+        expect(html).toContain(`de ${formatarReais(produto.precoAntes)}`);
+      });
+
+    ativos
+      .filter((produto) => !produto.precoAntes)
+      .forEach((produto) => {
+        const html = renderToStaticMarkup(
+          <CartaoDoProduto produto={produto} />,
+        );
+        expect(html).not.toContain("precoAntes");
+      });
+  });
+
+  test("totalParcelado calcula fallback quando total explícito não é informado", () => {
+    expect(totalParcelado({ vezes: 12, valor: 2430 })).toBe(29160);
+    expect(totalParcelado({ vezes: 12, valor: 270, total: 3250 })).toBe(3250);
+    expect(totalParcelado(null)).toBeNull();
   });
 
   test("kit-super-duplo à venda exibe combinação, prévia por tema e botão de carrinho", () => {

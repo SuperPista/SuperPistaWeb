@@ -245,7 +245,7 @@ function Cabecalho() {
                               <span className={landing.dado}>
                                 {produto.emBreve
                                   ? "Em breve"
-                                  : formatarReais(produto.preco)}
+                                  : `${formatarReais(produto.preco)} à vista`}
                               </span>
                             </Link>
                           </li>

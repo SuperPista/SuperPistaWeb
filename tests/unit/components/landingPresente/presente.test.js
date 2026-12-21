@@ -16,6 +16,11 @@ import {
   TEXTO_AVISO_APP,
   TITULO_AVISO_APP,
 } from "components/loja/AvisoDoApp.js";
+import {
+  AVISO_ENCARGOS_PARCELAMENTO,
+  totalParcelado,
+} from "components/loja/Preco.js";
+import { formatarReais } from "components/loja/dinheiro.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 
 jest.mock("next/head", () => ({
@@ -60,15 +65,29 @@ describe("Landing page alternativa (/tabuleirob)", () => {
     expect(html).toContain('id="perguntas"');
     expect(html).toContain("Ainda ficou com dúvida?");
 
+    const totalEsperado = formatarReais(totalParcelado(tabuleiro.parcelas));
+    const htmlCabecalho = renderToStaticMarkup(<CabecalhoPresente />);
+    const htmlHero = renderToStaticMarkup(
+      <HeroPresente destinoCondicoes="#aba-nome-da-crianca" />,
+    );
+    const htmlFechamento = renderToStaticMarkup(<FechamentoPresente />);
+
+    expect(htmlCabecalho).toContain(`total ${totalEsperado}`);
+    expect(htmlCabecalho).toContain("à vista");
+    expect(htmlCabecalho).toContain("encargos financeiros");
+
+    [htmlHero, htmlFechamento].forEach((blocoPreco) => {
+      expect(blocoPreco).toContain(`Valor total parcelado ${totalEsperado}`);
+      expect(blocoPreco).toContain(AVISO_ENCARGOS_PARCELAMENTO);
+    });
+
     [
-      renderToStaticMarkup(<CabecalhoPresente />),
-      renderToStaticMarkup(
-        <HeroPresente destinoCondicoes="#aba-nome-da-crianca" />,
-      ),
+      htmlCabecalho,
+      htmlHero,
       renderToStaticMarkup(<PilaresPresente />),
       renderToStaticMarkup(<HistoriaCompacta />),
       renderToStaticMarkup(<ProvasESacola />),
-      renderToStaticMarkup(<FechamentoPresente />),
+      htmlFechamento,
     ].forEach((blocoHtml) => {
       expect(blocoHtml.toLowerCase()).not.toContain("frete grátis");
     });
