@@ -1168,8 +1168,10 @@ a.redeBotao:active {
   max-width: 46ch;
 }
 
-.ofertaAviso {
+.oferta .ofertaAviso {
+  justify-self: center;
   width: min(100%, 520px);
+  margin-inline: auto;
 }
 
 .marca3d {
