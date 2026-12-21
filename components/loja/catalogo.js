@@ -582,7 +582,7 @@ function tabuleiro({
     garantias: [
       "Com o aplicativo de Realidade Aumentada (consulte os aparelhos compatíveis na descrição)",
       "Feito sob encomenda (até 2 dias úteis para produção e despacho após confirmação do pagamento)",
-      "Sete dias para devolver",
+      "Garantia legal de 90 dias; trocas e devoluções conforme política da loja",
     ],
   };
 }
@@ -627,11 +627,11 @@ function kit({
       ? [
           "Com o aplicativo de Realidade Aumentada (consulte os aparelhos compatíveis na descrição)",
           "Feito sob encomenda (até 2 dias úteis para produção e despacho após confirmação do pagamento)",
-          "Sete dias para devolver",
+          "Garantia legal de 90 dias; trocas e devoluções conforme política da loja",
         ]
       : [
           "Pronta entrega (até 2 dias úteis para preparação e despacho após confirmação do pagamento)",
-          "Sete dias para devolver",
+          "Até 7 dias corridos para devolução e garantia legal de 90 dias",
         ],
   };
 }

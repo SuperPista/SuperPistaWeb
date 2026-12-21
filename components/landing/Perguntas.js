@@ -5,7 +5,6 @@ import Descer from "components/landing/Descer.js";
 import RedesSociais from "components/midia/RedesSociais.js";
 
 // Respostas conferidas com a descrição oficial do produto.
-// TODO: colocar o prazo real de produção e entrega e confirmar a devolução.
 export const PERGUNTAS = [
   {
     pergunta: "É um jogo?",
@@ -75,7 +74,7 @@ export const PERGUNTAS = [
   {
     pergunta: "E se não for o que eu esperava?",
     resposta:
-      "Você tem sete dias corridos depois de receber para devolver e receber o valor de volta, inclusive o frete.",
+      "Para produtos de pronta entrega, você tem até 7 dias corridos após o recebimento para desistir da compra. Para tabuleiros personalizados sob encomenda, o cancelamento antes do início da produção é sem custo e pedidos já produzidos são analisados individualmente conforme a legislação vigente. Todos os produtos têm garantia legal de 90 dias. Consulte todas as condições na Política de Trocas, Devoluções e Reembolsos (/devolucao), no rodapé do site, ou escreva para contato@superpista.com.",
   },
 ];
 

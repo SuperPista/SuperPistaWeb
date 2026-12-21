@@ -66,6 +66,8 @@ describe("Ajustes da Landing A (/tabuleiro) e orientações da conta", () => {
       `Valor total parcelado ${formatarReais(totalParcelado(tabuleiro.parcelas))}`,
     );
     expect(html).toContain(AVISO_ENCARGOS_PARCELAMENTO);
+    expect(html).toContain('href="/devolucao"');
+    expect(html).toContain("Política de trocas e devoluções");
   });
 
   test("DetalhesRetrateis traz as 7 abas recolhidas por padrão com o conteúdo completo", () => {
@@ -106,8 +108,12 @@ describe("Ajustes da Landing A (/tabuleiro) e orientações da conta", () => {
 
     const abaDevolucao = abas.find((aba) => aba.id === "devolucao");
     const htmlDevolucao = renderToStaticMarkup(abaDevolucao.conteudo);
+    expect(htmlDevolucao).toContain('href="/devolucao"');
     expect(htmlDevolucao).toContain('href="/entrega"');
     expect(htmlDevolucao).toContain('target="_blank"');
+    expect(htmlDevolucao).toContain(
+      "Política de Trocas, Devoluções e Reembolsos",
+    );
     expect(htmlDevolucao).toContain("Política de Entrega e Prazo de Envio");
 
     const htmlComAbaSolicitada = renderToStaticMarkup(

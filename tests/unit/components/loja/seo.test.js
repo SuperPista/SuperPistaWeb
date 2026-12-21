@@ -152,6 +152,7 @@ describe("SEO e Metadados", () => {
       expect(conteudo).toContain("Disallow: /api/");
       expect(conteudo).toContain("Allow: /manual");
       expect(conteudo).toContain("Allow: /entrega");
+      expect(conteudo).toContain("Allow: /devolucao");
       expect(conteudo).toContain("Disallow: /checkout");
     });
 
@@ -165,6 +166,7 @@ describe("SEO e Metadados", () => {
       expect(conteudo).toContain("<loc>https://superpista.com/loja</loc>");
       expect(conteudo).toContain("<loc>https://superpista.com/manual</loc>");
       expect(conteudo).toContain("<loc>https://superpista.com/entrega</loc>");
+      expect(conteudo).toContain("<loc>https://superpista.com/devolucao</loc>");
 
       todosOsProdutos().forEach((produto) => {
         expect(conteudo).toContain(

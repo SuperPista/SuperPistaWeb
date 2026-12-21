@@ -7,6 +7,7 @@ export const LINK_APLICATIVO = "/aplicativo";
 export const LINK_DUVIDAS = "/duvidas";
 export const LINK_MANUAL = "/manual";
 export const LINK_ENTREGA = "/entrega";
+export const LINK_DEVOLUCAO = "/devolucao";
 export const LINK_SACOLA = "/sacola";
 export const LINK_FECHAR_PEDIDO = "/checkout";
 

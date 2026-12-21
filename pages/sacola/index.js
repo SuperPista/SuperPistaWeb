@@ -14,6 +14,7 @@ import useSacola, { useResumoDaSacola } from "components/loja/useSacola.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import {
+  LINK_DEVOLUCAO,
   LINK_ENTREGA,
   LINK_FECHAR_PEDIDO,
   LINK_LOJA,
@@ -129,10 +130,13 @@ function Sacola() {
                 </Link>
                 <p className={`${estilos.resumoNota} ${landing.dado}`}>
                   Pagamento por Pix, boleto ou cartão. Preparação e despacho em
-                  até 2 dias úteis após confirmação do pagamento. Sete dias para
-                  devolver. Veja a{" "}
+                  até 2 dias úteis após confirmação do pagamento. Veja a{" "}
                   <Link className={estilos.linkForte} href={LINK_ENTREGA}>
                     Política de Entrega e Prazo de Envio
+                  </Link>{" "}
+                  e a{" "}
+                  <Link className={estilos.linkForte} href={LINK_DEVOLUCAO}>
+                    Política de Trocas e Devoluções
                   </Link>
                   .
                 </p>

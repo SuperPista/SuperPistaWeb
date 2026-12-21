@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useRouter } from "next/router";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/landingPresente/presente.module.css";
@@ -7,7 +8,7 @@ import useSacola from "components/loja/useSacola.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 import PrecoPresente from "components/landingPresente/PrecoPresente.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
-import { LINK_SACOLA } from "components/loja/links.js";
+import { LINK_DEVOLUCAO, LINK_SACOLA } from "components/loja/links.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
 import Galeria from "components/loja/Galeria.js";
 
@@ -89,7 +90,16 @@ function FechamentoPresente() {
                 <li>
                   Produção e despacho em até 2 dias úteis após o pagamento
                 </li>
-                <li>7 dias corridos para devolver</li>
+                <li>
+                  Garantia legal de 90 dias ·{" "}
+                  <Link
+                    href={LINK_DEVOLUCAO}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Política de trocas e devoluções
+                  </Link>
+                </li>
                 <li>Suporte por e-mail se trocar de celular</li>
               </ul>
             </div>

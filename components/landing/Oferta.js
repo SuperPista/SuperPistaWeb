@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useRouter } from "next/router";
 import estilos from "components/landing/landing.module.css";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
@@ -5,7 +6,7 @@ import useSacola from "components/loja/useSacola.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
-import { LINK_SACOLA } from "components/loja/links.js";
+import { LINK_DEVOLUCAO, LINK_SACOLA } from "components/loja/links.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
 import Galeria from "components/loja/Galeria.js";
 import { NotasDeParcelamento } from "components/loja/Preco.js";
@@ -13,8 +14,6 @@ import { NotasDeParcelamento } from "components/loja/Preco.js";
 // Fim da landing e o único ponto dela que sai da página: o botão põe o
 // tabuleiro na sacola, com o nome escrito na dobra da personalização, e leva
 // para a sacola. O preço vem do catálogo, o mesmo da loja.
-//
-// TODO: o prazo de devolução ainda é de exemplo, como o preço no catálogo.
 function Oferta() {
   const router = useRouter();
   const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
@@ -75,7 +74,16 @@ function Oferta() {
             Até 2 dias úteis para produção e despacho após confirmação do
             pagamento
           </li>
-          <li>Sete dias para devolver</li>
+          <li>
+            Garantia legal de 90 dias ·{" "}
+            <Link
+              href={LINK_DEVOLUCAO}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Política de trocas e devoluções
+            </Link>
+          </li>
           <li>Pagamento por Pix, boleto ou cartão</li>
         </ul>
       </div>

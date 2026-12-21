@@ -328,6 +328,15 @@
   font-weight: 900;
 }
 
+.garantiasLinha a {
+  color: var(--amarelo);
+  text-underline-offset: 4px;
+}
+
+.garantiasLinha a:focus-visible {
+  outline-color: var(--amarelo);
+}
+
 /* ---------- pilares sobre fundo amarelo ---------- */
 
 .secaoAmarela {

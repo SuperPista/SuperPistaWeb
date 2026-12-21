@@ -3,6 +3,7 @@ import Link from "next/link";
 import estilos from "components/loja/descricao.module.css";
 import landing from "components/landing/landing.module.css";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import ResumoDeDevolucao from "components/devolucao/ResumoDeDevolucao.js";
 import { LINK_ENTREGA, LINK_MANUAL } from "components/loja/links.js";
 
 export const condicoesDoNome = [
@@ -294,28 +295,8 @@ export default function DescricaoCompleta({
           className={`${estilos.bloco} ${estilos.devolucao}`}
           id="devolucao"
         >
-          <h3>Devolução e reembolso</h3>
-          <p>
-            Você tem até 7 dias corridos para devolver o produto. A partir do
-            dia em que recebeu o produto.
-          </p>
-          <p>
-            <strong>Consulte condições:</strong> leia na descrição do produto.
-          </p>
-          <p>
-            Você tem sete dias corridos depois de receber para devolver e
-            receber o valor de volta, inclusive o frete. Para falar com a
-            equipe, escreva para{" "}
-            <a href="mailto:contato@superpista.com">contato@superpista.com</a>{" "}
-            (retorno em até 2 dias úteis).
-          </p>
-          <p>
-            Consulte prazos de preparação, despacho e rastreamento na{" "}
-            <Link href={LINK_ENTREGA}>
-              Política de Entrega e Prazo de Envio
-            </Link>
-            .
-          </p>
+          <h3>Devolução, trocas e reembolso</h3>
+          <ResumoDeDevolucao />
         </section>
       </div>
     </section>

@@ -4,7 +4,12 @@ import estilos from "components/manual/manual.module.css";
 import DocumentoEditorial, {
   CabecalhoDaSecao,
 } from "components/manual/DocumentoEditorial.js";
-import { LINK_DUVIDAS, LINK_LOJA, LINK_MANUAL } from "components/loja/links.js";
+import {
+  LINK_DEVOLUCAO,
+  LINK_DUVIDAS,
+  LINK_LOJA,
+  LINK_MANUAL,
+} from "components/loja/links.js";
 
 // Índice oficial das 8 seções da Política de Entrega e Prazo de Envio.
 export const SECOES_DA_ENTREGA = [
@@ -260,6 +265,7 @@ function PoliticaDeEntrega() {
           </Link>
           <Link href={LINK_DUVIDAS}>Dúvidas frequentes</Link>
           <Link href={LINK_MANUAL}>Manual do tabuleiro</Link>
+          <Link href={LINK_DEVOLUCAO}>Política de trocas e devoluções</Link>
         </div>
       </section>
     </DocumentoEditorial>

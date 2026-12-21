@@ -2,6 +2,7 @@ import Link from "next/link";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/loja/descricao.module.css";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import ResumoDeDevolucao from "components/devolucao/ResumoDeDevolucao.js";
 import { LINK_ENTREGA, LINK_MANUAL } from "components/loja/links.js";
 
 const SPEC_HOT_WHEELS_1 = {
@@ -267,20 +268,8 @@ function DetalhesDoKit({ produto }) {
           className={`${estilos.bloco} ${estilos.devolucao}`}
           id="devolucao"
         >
-          <h3>Devolução e atendimento ao cliente</h3>
-          <p>
-            Você tem até 7 dias corridos após o recebimento para devolver o
-            produto e receber o reembolso integral, inclusive o frete.
-          </p>
-          <p>
-            Fale com a equipe Super Pista pelo e-mail{" "}
-            <a href="mailto:contato@superpista.com">contato@superpista.com</a>{" "}
-            (retorno em até 2 dias úteis). Consulte também a nossa{" "}
-            <Link href={LINK_ENTREGA}>
-              Política de Entrega e Prazo de Envio
-            </Link>
-            .
-          </p>
+          <h3>Devolução, trocas e atendimento ao cliente</h3>
+          <ResumoDeDevolucao />
         </section>
       </div>
     </section>

@@ -10,6 +10,7 @@ import {
 } from "components/conta/links.js";
 import {
   LINK_APLICATIVO,
+  LINK_DEVOLUCAO,
   LINK_DUVIDAS,
   LINK_ENTREGA,
   LINK_MANUAL,
@@ -31,6 +32,7 @@ const COLUNAS = [
       { rotulo: "Dúvidas", destino: LINK_DUVIDAS },
       { rotulo: "Aplicativo", destino: LINK_APLICATIVO },
       { rotulo: "Política de entrega e envio", destino: LINK_ENTREGA },
+      { rotulo: "Política de trocas e devoluções", destino: LINK_DEVOLUCAO },
       {
         rotulo: "contato@superpista.com",
         destino: "mailto:contato@superpista.com",

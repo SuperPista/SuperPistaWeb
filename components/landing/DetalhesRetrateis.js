@@ -3,6 +3,7 @@ import Link from "next/link";
 import estilos from "components/landing/landing.module.css";
 import Descer from "components/landing/Descer.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import ResumoDeDevolucao from "components/devolucao/ResumoDeDevolucao.js";
 import {
   DESCRICOES_POR_PRODUTO,
   Ilustracao,
@@ -137,29 +138,7 @@ export function abasDoTabuleiro(slug = SLUG_DO_TABULEIRO) {
     {
       id: "devolucao",
       titulo: "Devolução",
-      conteudo: (
-        <>
-          <p>
-            Você tem até <strong>7 dias corridos</strong>, contados a partir do
-            dia em que recebeu o produto, para devolver e receber o reembolso
-            integral do valor pago, inclusive o frete.
-          </p>
-          <p>
-            Dúvidas ou problemas com o produto? Escreva para{" "}
-            <a href="mailto:contato@superpista.com">contato@superpista.com</a>{" "}
-            descrevendo o ocorrido (se desejar, encaminhe até 3 fotos nítidas
-            mín. 1280 × 720 px ou 1 vídeo de até 30 segundos em HD ou Full HD).
-            Nosso prazo de retorno é de <strong>até 2 dias úteis</strong>.
-          </p>
-          <p>
-            Consulte prazos de preparação, retorno de encomenda e atendimento na{" "}
-            <Link href={LINK_ENTREGA} target="_blank" rel="noopener noreferrer">
-              Política de Entrega e Prazo de Envio completa
-            </Link>
-            .
-          </p>
-        </>
-      ),
+      conteudo: <ResumoDeDevolucao novaAba />,
     },
     {
       id: "entrega",

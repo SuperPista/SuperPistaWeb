@@ -58,15 +58,16 @@ describe("Landing page alternativa (/tabuleirob)", () => {
     expect(html).toContain('href="/loja/descricao/tabuleiro-vermelho-3.jpg"');
     expect(html).toContain("Sayuri e Murilo com poucas letras");
     expect(html).toContain("Ampliar imagem");
-    expect(html).toContain(
-      "Consulte prazos de preparação, retorno de encomenda e atendimento",
-    );
+    expect(html).toContain("Política de Trocas, Devoluções e Reembolsos");
+    expect(html).toContain("Política de Entrega e Prazo de Envio");
     expect(html).toContain(`Foto 1 de ${tabuleiro.fotos.length}`);
     expect(html).toContain(TITULO_AVISO_APP);
     expect(html).toContain(TEXTO_AVISO_APP);
     expect(html).toContain("A chegada");
     expect(html).toContain('id="perguntas"');
     expect(html).toContain("Ainda ficou com dúvida?");
+    expect(html).toContain('href="/devolucao"');
+    expect(html).toContain("Política de trocas e devoluções");
 
     const totalEsperado = formatarReais(totalParcelado(tabuleiro.parcelas));
     const htmlCabecalho = renderToStaticMarkup(<CabecalhoPresente />);

@@ -12,8 +12,8 @@ const VANTAGENS = [
       "Nome da criança sem custo; preparo e despacho em até 2 dias úteis após o pagamento.",
   },
   {
-    titulo: "Sete dias para devolver",
-    texto: "Contados do dia em que a sacola chega.",
+    titulo: "Trocas e garantia",
+    texto: "90 dias de garantia legal e até 7 dias em pronta entrega.",
   },
   {
     titulo: "Pix, boleto ou cartão",

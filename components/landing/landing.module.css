@@ -1233,3 +1233,12 @@ a.redeBotao:active {
   list-style: none;
   color: rgb(255 255 255 / 72%);
 }
+
+.garantia a {
+  color: var(--amarelo);
+  text-underline-offset: 4px;
+}
+
+.escuro .garantia a:focus-visible {
+  outline-color: var(--amarelo);
+}

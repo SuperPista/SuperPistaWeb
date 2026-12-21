@@ -20,7 +20,7 @@ const PILARES = [
   {
     destaque: "Entrega nacional",
     texto:
-      "Envio para todo o Brasil, preparação e despacho em até 2 dias úteis após confirmação do pagamento e 7 dias corridos para devolver.",
+      "Envio para todo o Brasil, preparação e despacho em até 2 dias úteis após confirmação do pagamento, cancelamento grátis antes da produção e 90 dias de garantia legal.",
   },
 ];
 

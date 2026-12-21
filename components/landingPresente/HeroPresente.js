@@ -208,7 +208,10 @@ function HeroPresente() {
 
             <ul className={`${estilos.garantiasLinha} ${landing.dado}`}>
               <li>Produção e despacho em até 2 dias úteis após o pagamento</li>
-              <li>7 dias para devolver</li>
+              <li>
+                Garantia legal de 90 dias · Cancelamento grátis antes da
+                produção
+              </li>
             </ul>
 
             <AvisoDoApp variante="amarelo" compacto comTabuleiro={false} />
