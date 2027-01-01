@@ -203,3 +203,34 @@ test("não envia e-mail de código para compra só de kits ou checkout desconhec
   expect(created.activation_codes).toEqual([]);
   expect(await orchestrator.getAllEmails()).toHaveLength(0);
 });
+
+test("reenvia e-mail de ativação manualmente e envia aviso de rastreamento", async () => {
+  const created = await createOrder(["tabuleiro-vermelho"]);
+  await payment.handleWebhookEvent(paidEvent(created));
+  expect(await orchestrator.getAllEmails()).toHaveLength(1);
+
+  await order.updateAdminDetailsById(created.id, {
+    customer_email: "novo.email@example.com",
+    fulfillment_status: "shipped",
+    carrier: "Jadlog",
+    tracking_code: "JD555444",
+    tracking_url: "https://rastreio.example.com/JD555444",
+  });
+
+  await orderEmail.resendActivationCodes(created.id);
+  expect(await orchestrator.getAllEmails()).toHaveLength(2);
+  const resent = await orchestrator.getLastEmail();
+  expect(resent.recipients).toEqual(["<novo.email@example.com>"]);
+  expect(resent.text).toContain(created.activation_codes[0].code);
+
+  await orderEmail.sendShippingNotification(created.id);
+  expect(await orchestrator.getAllEmails()).toHaveLength(3);
+  const shipping = await orchestrator.getLastEmail();
+  expect(shipping.recipients).toEqual(["<novo.email@example.com>"]);
+  expect(shipping.text).toContain("Jadlog");
+  expect(shipping.text).toContain("JD555444");
+  expect(shipping.text).toContain("https://rastreio.example.com/JD555444");
+
+  const updated = await order.findOneById(created.id);
+  expect(updated.shipping_email_sent_at).toBeInstanceOf(Date);
+});

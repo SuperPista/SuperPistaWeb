@@ -72,8 +72,10 @@ function MeusCodigos() {
         {ativacoes.map((item) => (
           <li key={item.id} className={estilos.itemCodigo}>
             <div>
-              <strong>{tabuleirosDoCodigo(item)}</strong> — Pedido{" "}
-              {item.order_code}
+              <strong>{tabuleirosDoCodigo(item)}</strong> —{" "}
+              {item.order_code
+                ? `Pedido ${item.order_code}`
+                : "Acesso liberado"}
               <br />
               <span className={estilos.dica}>
                 Aparelhos ativos: {item.devices_count} de 2

@@ -116,9 +116,12 @@ function Pedido() {
     );
   }
 
-  const { situacao, entrega } = pedido;
+  const { situacao, entrega, rastreio } = pedido;
   const pendente = situacao === "pending";
   const noCaminho = pedido.etapa !== null;
+  const temRastreio =
+    situacao === "paid" &&
+    Boolean(rastreio?.codigo || rastreio?.url || rastreio?.transportadora);
   const temCodigos =
     Array.isArray(pedido.codigosAtivacao) && pedido.codigosAtivacao.length > 0;
   const temAplicativo =
@@ -193,6 +196,37 @@ function Pedido() {
               ) : (
                 <div className={estilos.pedidoBloco}>
                   <p>{PEDIDO_PARADO[situacao]}</p>
+                </div>
+              )}
+
+              {temRastreio && (
+                <div className={estilos.pedidoBloco}>
+                  <h2 className={conta.secaoTitulo}>Rastreamento da entrega</h2>
+                  {rastreio.transportadora && (
+                    <p>
+                      Transportadora: <strong>{rastreio.transportadora}</strong>
+                    </p>
+                  )}
+                  {rastreio.codigo && (
+                    <p>
+                      Código de rastreamento:{" "}
+                      <code className={conta.codigoTexto}>
+                        {rastreio.codigo}
+                      </code>
+                    </p>
+                  )}
+                  {rastreio.url && (
+                    <p>
+                      <a
+                        className={estilos.linkForte}
+                        href={rastreio.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Acompanhar entrega
+                      </a>
+                    </p>
+                  )}
                 </div>
               )}
 

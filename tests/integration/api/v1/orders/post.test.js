@@ -53,6 +53,12 @@ describe("POST /api/v1/orders", () => {
         id: responseBody.id,
         code: responseBody.code,
         status: "pending",
+        fulfillment_status: "awaiting_production",
+        tracking_code: null,
+        tracking_url: null,
+        carrier: null,
+        shipped_at: null,
+        delivered_at: null,
         items: [
           {
             slug: SLUG_DO_TABULEIRO,

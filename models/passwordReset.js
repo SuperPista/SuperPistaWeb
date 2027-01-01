@@ -204,6 +204,7 @@ const passwordReset = {
   markAllAsUsedByUserId,
   wasSentRecentlyToUser,
   sendAccessEmailToUser,
+  sendEmailToUser,
   EXPIRATION_IN_MILLISECONDS,
   RESEND_INTERVAL_IN_MILLISECONDS,
 };

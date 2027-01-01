@@ -121,7 +121,14 @@ describe("infra/devAdmin.js", () => {
       expect(first.user.email).toBe(DEV_ADMIN.email);
       expect(first.user.username).toBe(DEV_ADMIN.username);
       expect(first.user.features).toEqual(
-        expect.arrayContaining(["read:order:all", "update:order:all"]),
+        expect.arrayContaining([
+          "read:order:all",
+          "update:order:all",
+          "manage:access:all",
+          "read:user:all",
+          "update:user:others",
+          "delete:user:others",
+        ]),
       );
       expect(
         await bcryptjs.compare(DEV_ADMIN.password, first.user.password),

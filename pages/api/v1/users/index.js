@@ -1,6 +1,8 @@
 import { createRouter } from "next-connect";
 import controller from "infra/controller.js";
+import authorization from "models/authorization.js";
 import user from "models/user.js";
+import userAdmin from "models/userAdmin.js";
 import activation from "models/activation.js";
 import passwordReset from "models/passwordReset.js";
 import auditLog from "models/auditLog.js";
@@ -17,8 +19,22 @@ const DUPLICATE_EMAIL_MESSAGE = "O email informado já está sendo utilizado.";
 
 export default createRouter()
   .use(controller.injectAnonymousOrUser)
+  .get(controller.canRequest("read:user:all"), getHandler)
   .post(controller.canRequest("create:user"), postHandler)
   .handler(controller.errorHandlers);
+
+async function getHandler(request, response) {
+  const userTryingToGet = request.context.user;
+  const users = await userAdmin.listAll();
+  const secureOutputValues = authorization.filterOutput(
+    userTryingToGet,
+    "read:user:all",
+    users,
+  );
+
+  controller.setNoStoreHeaders(response);
+  return response.status(200).json(secureOutputValues);
+}
 
 async function postHandler(request, response) {
   const userInputValues = request.body || {};

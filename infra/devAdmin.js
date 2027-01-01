@@ -13,6 +13,10 @@ const DEV_ADMIN = {
     "delete:user",
     "read:order:all",
     "update:order:all",
+    "manage:access:all",
+    "read:user:all",
+    "update:user:others",
+    "delete:user:others",
   ],
 };
 

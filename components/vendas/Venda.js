@@ -7,6 +7,7 @@ import conta from "components/conta/conta.module.css";
 import estilos from "components/loja/loja.module.css";
 import Aviso from "components/conta/Aviso.js";
 import Resumo from "components/loja/Resumo.js";
+import GestaoDoPedido from "components/vendas/GestaoDoPedido.js";
 import { pedir } from "components/conta/pedir.js";
 import { linkDoPedido } from "components/loja/links.js";
 import {
@@ -30,7 +31,12 @@ function quando(data) {
 // Um pedido na lista do painel administrativo, com as mesmas peças da página do
 // pedido: de um lado quem comprou e para onde vai, do outro o que foi pedido,
 // com o nome que sai em cada peça.
-function Venda({ venda, podeGerenciar = false, aoAtualizarVenda }) {
+function Venda({
+  venda,
+  podeGerenciar = false,
+  aoAtualizarVenda,
+  aoAbrirAcessos,
+}) {
   const idTitulo = useId();
   const idConfirmacao = useId();
   const [confirmando, setConfirmando] = useState(false);
@@ -171,12 +177,24 @@ function Venda({ venda, podeGerenciar = false, aoAtualizarVenda }) {
                 {venda.codigosAtivacao.map((item) => (
                   <li key={item.id || item.code}>
                     <strong>{item.code}</strong> ({tabuleirosDoCodigo(item)})
+                    {item.revoked_at && <strong> — Revogado</strong>}
                     {item.devices_count !== undefined && (
                       <span> — {item.devices_count} de 2 aparelhos</span>
                     )}
                   </li>
                 ))}
               </ul>
+              {aoAbrirAcessos && (
+                <p>
+                  <button
+                    className={conta.botaoTexto}
+                    type="button"
+                    onClick={aoAbrirAcessos}
+                  >
+                    Gerenciar códigos e aparelhos na aba Acessos
+                  </button>
+                </p>
+              )}
             </div>
           )}
 
@@ -190,6 +208,12 @@ function Venda({ venda, podeGerenciar = false, aoAtualizarVenda }) {
             Cobrança na AbacatePay: {venda.cobranca}
           </p>
         </div>
+
+        <GestaoDoPedido
+          venda={venda}
+          podeGerenciar={podeGerenciar}
+          aoAtualizarVenda={aoAtualizarVenda}
+        />
 
         {podeGerenciar && (
           <div className={estilos.pedidoBloco}>

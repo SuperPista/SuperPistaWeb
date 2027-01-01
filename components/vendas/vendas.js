@@ -11,6 +11,17 @@ export const SITUACAO_DA_VENDA = {
   refunded: "Reembolsado",
 };
 
+export const ETAPA_DE_PRODUCAO = {
+  awaiting_production: "Aguardando produção",
+  in_production: "Em produção",
+  shipped: "A caminho",
+  delivered: "Entregue",
+};
+
+export const OPCOES_DE_PRODUCAO = Object.entries(ETAPA_DE_PRODUCAO).map(
+  ([valor, rotulo]) => ({ valor, rotulo }),
+);
+
 // Os botões que separam a lista. Encerrados são os que não vão para a
 // produção: o prazo venceu, o pagamento foi cancelado ou devolvido.
 export const FILTROS_DE_VENDA = [
@@ -18,6 +29,11 @@ export const FILTROS_DE_VENDA = [
   { rotulo: "Pagos", situacoes: ["paid"] },
   { rotulo: "Falta pagar", situacoes: ["pending"] },
   { rotulo: "Encerrados", situacoes: ["expired", "cancelled", "refunded"] },
+];
+
+export const FILTROS_DE_PRODUCAO = [
+  { rotulo: "Todas as etapas", etapa: null },
+  ...OPCOES_DE_PRODUCAO.map(({ valor, rotulo }) => ({ rotulo, etapa: valor })),
 ];
 
 function correspondeABusca(venda, termo) {
@@ -34,6 +50,9 @@ function correspondeABusca(venda, termo) {
     venda.comprador?.email,
     venda.comprador?.cpf,
     venda.cobranca,
+    venda.rastreio?.codigo,
+    venda.rastreio?.transportadora,
+    venda.observacoesInternas,
     ...(venda.codigosAtivacao || []).map((item) => item.code),
   ];
 
@@ -59,12 +78,26 @@ function correspondeABusca(venda, termo) {
   return false;
 }
 
-export function filtrarVendas(vendas, situacoes, termo = "") {
-  return vendas.filter(
-    (venda) =>
-      (!situacoes || situacoes.includes(venda.situacao)) &&
-      correspondeABusca(venda, termo),
-  );
+export function filtrarVendas(
+  vendas,
+  situacoes,
+  termo = "",
+  etapaProducao = null,
+) {
+  return vendas.filter((venda) => {
+    if (situacoes && !situacoes.includes(venda.situacao)) {
+      return false;
+    }
+
+    if (etapaProducao) {
+      const etapaAtual = venda.etapaProducao || "awaiting_production";
+      if (venda.situacao !== "paid" || etapaAtual !== etapaProducao) {
+        return false;
+      }
+    }
+
+    return correspondeABusca(venda, termo);
+  });
 }
 
 // Ação manual disponível no painel administrativo para a situação atual do pedido.
@@ -109,6 +142,9 @@ export function vendaDaApi(corpo) {
     },
     cobranca: corpo.abacatepay_checkout_id,
     pagoEm: corpo.paid_at,
+    observacoesInternas: corpo.internal_notes || "",
+    emailAtivacaoEnviadoEm: corpo.activation_email_sent_at || null,
+    emailEnvioEnviadoEm: corpo.shipping_email_sent_at || null,
   };
 }
 

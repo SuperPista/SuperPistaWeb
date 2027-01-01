@@ -196,27 +196,32 @@ AbacatePay só aceita URL HTTPS pública.
 ### Painel admin (`/conta`)
 
 Quando uma conta com permissão administrativa entra em `/conta` (após o login ou pelo
-cabeçalho), o layout já abre diretamente no painel administrativo, com a aba **Pedidos**
-ativa e uma aba **Minha conta** para trocar senha ou gerenciar dados da própria conta. Os
-atalhos antigos `/vendas` e `/admin` redirecionam para `/conta`. A lista traz os pedidos
-do mais novo para o mais antigo, com quem comprou (e-mail, celular e CPF, para a nota),
-o endereço de entrega, o nome que sai em cada peça e busca por pedido/cliente. Os botões
-de filtro separam pagos, os que falta pagar e os encerrados, e o topo soma o que foi pago;
-pedido de teste aparece marcado e fica fora da soma.
+cabeçalho), o layout já abre diretamente no painel administrativo, com as abas liberadas
+conforme o perfil da conta (**Pedidos**, **Acessos**, **Usuários** e **Minha conta**). Os
+atalhos antigos `/vendas` e `/admin` redirecionam para `/conta`. Na aba **Pedidos**, a
+lista traz os pedidos do mais novo para o mais antigo, com quem comprou (e-mail, celular
+e CPF, para a nota), o endereço de entrega, o nome que sai em cada peça, filtros por
+situação e etapa de entrega e busca por pedido/cliente/rastreio. O topo soma o que foi
+pago; pedido de teste aparece marcado e fica fora da soma.
 
 O site não tem conta de administrador fixa. Quem cuida da loja cria uma conta normal, ativa
 pelo e-mail e recebe as permissões pelo script, uma conta de cada vez:
 
 ```bash
-npm run admin:grant-access:dev -- voce@exemplo.com   # banco local (leitura + controle)
-npm run admin:grant-access -- voce@exemplo.com       # deploy (leitura + controle)
+npm run admin:grant-access:dev -- voce@exemplo.com   # banco local (acesso completo)
+npm run admin:grant-access -- voce@exemplo.com       # deploy (acesso completo)
 npm run orders:grant-access:dev -- voce@exemplo.com  # somente leitura dos pedidos
 ```
 
-Com `update:order:all`, o painel libera ainda o cancelamento manual de pedidos pendentes,
-a marcação manual de reembolso em pedidos pagos (bloqueando o código de ativação no
-servidor) e a ressincronização sob demanda com a AbacatePay — todas as ações ficam
-registradas em `audit_logs`.
+Com `update:order:all`, o painel libera o controle global de pausa da loja, cancelamento
+manual de pedidos pendentes, reembolso manual em pedidos pagos, ressincronização sob
+demanda com a AbacatePay, acompanhamento de produção/envio/rastreio, observações internas,
+correção de e-mail/endereço e reenvio de e-mails. Com `manage:access:all`, libera a aba
+**Acessos** (emissão de códigos avulsos, revogação/reativação e remoção de aparelhos
+vinculados). Com `read:user:all`, `update:user:others` e `delete:user:others`, libera a
+aba **Usuários** (listagem com pedidos e códigos vinculados, edição, ativação manual,
+reenvio de ativação ou redefinição de senha, troca de papel, encerramento de sessões,
+suspensão e exclusão). Todas as ações administrativas ficam registradas em `audit_logs`.
 
 Em desenvolvimento local (`npm run dev`), o script sobe automaticamente uma conta
 administradora de dev (`admin@superpista.dev` / `admin1234`, controlada por
@@ -242,30 +247,42 @@ de R$ 20,83.
 
 ## API
 
-| Endpoint                                | Descrição                                                       |
-| --------------------------------------- | --------------------------------------------------------------- |
-| `GET /api/v1/status`                    | Status do sistema e do banco                                    |
-| `POST /api/v1/users`                    | Cria uma conta                                                  |
-| `GET /api/v1/users/[username]`          | Dados de um usuário (com sessão)                                |
-| `PATCH /api/v1/users/[username]`        | Atualiza username ou e-mail                                     |
-| `DELETE /api/v1/users/[username]`       | Exclui a conta                                                  |
-| `GET /api/v1/user`                      | Usuário da sessão atual                                         |
-| `POST /api/v1/user/password`            | Troca a senha, pedindo a atual                                  |
-| `GET /api/v1/user/export`               | Baixa os dados da conta (LGPD)                                  |
-| `POST /api/v1/sessions`                 | Login                                                           |
-| `DELETE /api/v1/sessions`               | Logout                                                          |
-| `PATCH /api/v1/activations/[token_id]`  | Ativa a conta pelo token do e-mail                              |
-| `POST /api/v1/password-resets`          | Envia o link de senha nova                                      |
-| `PATCH /api/v1/password-resets/[token]` | Grava a senha nova pelo link                                    |
-| `POST /api/v1/orders`                   | Grava o pedido e abre o pagamento                               |
-| `GET /api/v1/orders`                    | Lista os pedidos (`read:order:all`)                             |
-| `POST /api/v1/orders/sync`              | Confere pendentes na AbacatePay e atualiza (`update:order:all`) |
-| `GET /api/v1/orders/[id]`               | Pedido, para quem tem o link                                    |
-| `PATCH /api/v1/orders/[id]`             | Cancela ou estorna manualmente (`update:order:all`)             |
-| `POST /api/v1/orders/[id]/sync`         | Ressincroniza pedido com a AbacatePay (`update:order:all`)      |
-| `POST /api/v1/webhooks/abacatepay`      | Avisos de pagamento da AbacatePay                               |
-| `GET /api/v1/zip-codes/[zip_code]`      | Endereço de um CEP, pela ViaCEP                                 |
-| `POST /api/v1/migrations`               | Aplica migrations                                               |
+| Endpoint                                                   | Descrição                                                                  |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `GET /api/v1/status`                                       | Status do sistema e do banco                                               |
+| `GET /api/v1/users`                                        | Lista contas no painel admin (`read:user:all`)                             |
+| `POST /api/v1/users`                                       | Cria uma conta                                                             |
+| `GET /api/v1/users/[username]`                             | Dados de um usuário (com sessão)                                           |
+| `PATCH /api/v1/users/[username]`                           | Atualiza username ou e-mail                                                |
+| `DELETE /api/v1/users/[username]`                          | Exclui a conta                                                             |
+| `PATCH /api/v1/admin/users/[id]`                           | Edita, ativa, suspende ou altera papel de usuário (`update:user:others`)   |
+| `DELETE /api/v1/admin/users/[id]`                          | Exclui conta pelo painel admin (`delete:user:others`)                      |
+| `DELETE /api/v1/admin/users/[id]/sessions`                 | Encerra sessões ativas do usuário (`update:user:others`)                   |
+| `POST /api/v1/admin/users/[id]/email`                      | Envia link de ativação ou redefinição de senha (`update:user:others`)      |
+| `GET /api/v1/user`                                         | Usuário da sessão atual                                                    |
+| `POST /api/v1/user/password`                               | Troca a senha, pedindo a atual                                             |
+| `GET /api/v1/user/export`                                  | Baixa os dados da conta (LGPD)                                             |
+| `POST /api/v1/sessions`                                    | Login                                                                      |
+| `DELETE /api/v1/sessions`                                  | Logout                                                                     |
+| `PATCH /api/v1/activations/[token_id]`                     | Ativa a conta pelo token do e-mail                                         |
+| `POST /api/v1/password-resets`                             | Envia o link de senha nova                                                 |
+| `PATCH /api/v1/password-resets/[token]`                    | Grava a senha nova pelo link                                               |
+| `GET /api/v1/store`                                        | Estado atual de pausa da loja                                              |
+| `PATCH /api/v1/store`                                      | Pausa ou reativa vendas na loja (`update:order:all`)                       |
+| `POST /api/v1/orders`                                      | Grava o pedido e abre o pagamento                                          |
+| `GET /api/v1/orders`                                       | Lista os pedidos (`read:order:all`)                                        |
+| `POST /api/v1/orders/sync`                                 | Confere pendentes na AbacatePay e atualiza (`update:order:all`)            |
+| `GET /api/v1/orders/[id]`                                  | Pedido, para quem tem o link                                               |
+| `PATCH /api/v1/orders/[id]`                                | Atualiza status, produção, rastreio, notas ou entrega (`update:order:all`) |
+| `POST /api/v1/orders/[id]/email`                           | Reenvia e-mail de ativação ou envia rastreamento (`update:order:all`)      |
+| `POST /api/v1/orders/[id]/sync`                            | Ressincroniza pedido com a AbacatePay (`update:order:all`)                 |
+| `GET /api/v1/activation-codes`                             | Lista códigos do app e aparelhos vinculados (`manage:access:all`)          |
+| `POST /api/v1/activation-codes`                            | Gera código avulso do app (`manage:access:all`)                            |
+| `PATCH /api/v1/activation-codes/[id]`                      | Edita, revoga ou reativa código do app (`manage:access:all`)               |
+| `DELETE /api/v1/activation-codes/[id]/devices/[device_id]` | Remove aparelho vinculado para liberar vaga (`manage:access:all`)          |
+| `POST /api/v1/webhooks/abacatepay`                         | Avisos de pagamento da AbacatePay                                          |
+| `GET /api/v1/zip-codes/[zip_code]`                         | Endereço de um CEP, pela ViaCEP                                            |
+| `POST /api/v1/migrations`                                  | Aplica migrations                                                          |
 
 O cadastro e o pedido de senha nova respondem igual exista a conta ou não, para não
 revelar quem é cliente. Os dois mandam no máximo um e-mail a cada 5 minutos por conta.

@@ -4,6 +4,11 @@ import emailValidation from "infra/emailValidation.js";
 import { NotFoundError, ValidationError } from "infra/errors.js";
 import activationCode from "models/activationCode.js";
 import {
+  ADMIN_UPDATABLE_FIELDS,
+  FULFILLMENT_STATUSES,
+  updateAdminDetailsById,
+} from "models/orderManagement.js";
+import {
   combinacaoDeTabuleiros,
   produtoPorSlug,
 } from "components/loja/catalogo.js";
@@ -534,6 +539,12 @@ function toPublic(order) {
     id: order.id,
     code: order.code,
     status: order.status,
+    fulfillment_status: order.fulfillment_status || "awaiting_production",
+    tracking_code: order.tracking_code ?? null,
+    tracking_url: order.tracking_url ?? null,
+    carrier: order.carrier ?? null,
+    shipped_at: order.shipped_at ?? null,
+    delivered_at: order.delivered_at ?? null,
     items: order.items,
     subtotal: order.subtotal,
     shipping: order.shipping,
@@ -545,11 +556,25 @@ function toPublic(order) {
     paid_at: order.paid_at,
     created_at: order.created_at,
     activation_codes:
-      order.status === "paid" ? order.activation_codes || [] : [],
+      order.status === "paid"
+        ? (order.activation_codes || [])
+            .filter((item) => !item.revoked_at)
+            .map((item) => ({
+              id: item.id,
+              code: item.code,
+              board: item.board,
+              boards: item.boards,
+              order_id: item.order_id,
+              created_at: item.created_at,
+              devices_count: item.devices_count,
+            }))
+        : [],
   };
 }
 
 const order = {
+  FULFILLMENT_STATUSES,
+  ADMIN_UPDATABLE_FIELDS,
   prepare,
   create,
   findOneById,
@@ -557,6 +582,7 @@ const order = {
   findByStatus,
   transitionByCheckoutId,
   updateStatusById,
+  updateAdminDetailsById,
   toPublic,
 };
 

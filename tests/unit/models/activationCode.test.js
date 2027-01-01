@@ -1,4 +1,8 @@
 import activationCode from "models/activationCode.js";
+import {
+  resolveAdminCodeUpdate,
+  validateManualCodeInput,
+} from "models/activationCodeAdmin.js";
 import database from "infra/database.js";
 import {
   ForbiddenError,
@@ -244,6 +248,16 @@ describe("ativação de um código com vários tabuleiros", () => {
     expect(database.transaction).not.toHaveBeenCalled();
   });
 
+  test("recusa código revogado", async () => {
+    query.mockResolvedValueOnce(
+      result([{ ...code, revoked_at: "2026-12-01T12:00:00.000Z" }]),
+    );
+    await expect(
+      activationCode.activate({ code: code.code, deviceId: "a" }),
+    ).rejects.toBeInstanceOf(ForbiddenError);
+    expect(query).toHaveBeenCalledTimes(1);
+  });
+
   test("consultas sem aparelho ou email retornam lista vazia", async () => {
     expect(await activationCode.findActiveBoardsByDevice("")).toEqual([]);
     expect(
@@ -251,5 +265,95 @@ describe("ativação de um código com vários tabuleiros", () => {
     ).toEqual([]);
     expect(await activationCode.findAllByCustomerEmail("")).toEqual([]);
     expect(database.query).not.toHaveBeenCalled();
+  });
+});
+
+describe("models/activationCodeAdmin.js", () => {
+  test("valida criação de código avulso normalizando tabuleiros, e-mail e nota", () => {
+    expect(
+      validateManualCodeInput({
+        boards: ["Vermelho", "amarelo", "vermelho"],
+        customer_email: "  cliente@example.com ",
+        note: "  Cortesia de lançamento  ",
+      }),
+    ).toEqual({
+      boards: ["vermelho", "amarelo"],
+      customer_email: "cliente@example.com",
+      note: "Cortesia de lançamento",
+    });
+
+    expect(
+      validateManualCodeInput({
+        boards: ["azul"],
+        customer_email: "",
+        note: "   ",
+      }),
+    ).toEqual({
+      boards: ["azul"],
+      customer_email: null,
+      note: null,
+    });
+  });
+
+  test("recusa código avulso sem tabuleiros, com cor inválida ou e-mail malformado", () => {
+    expect(() => validateManualCodeInput({ boards: [] })).toThrow(
+      ValidationError,
+    );
+    expect(() => validateManualCodeInput({ boards: ["roxo"] })).toThrow(
+      ValidationError,
+    );
+    expect(() =>
+      validateManualCodeInput({
+        boards: ["vermelho"],
+        customer_email: "invalido",
+      }),
+    ).toThrow(ValidationError);
+  });
+
+  test("permite revogar/reativar qualquer código e restringe edição de boards/e-mail a códigos avulsos", () => {
+    const manualCode = {
+      id: "code-1",
+      order_id: null,
+      board: "vermelho",
+      boards: ["vermelho"],
+      customer_email: null,
+      note: null,
+      revoked_at: null,
+    };
+
+    const updatedManual = resolveAdminCodeUpdate(manualCode, {
+      boards: ["vermelho", "verde"],
+      customer_email: "pessoa@example.com",
+      note: "Troca",
+      revoked: true,
+    });
+    expect(updatedManual.boards).toEqual(["vermelho", "verde"]);
+    expect(updatedManual.customer_email).toBe("pessoa@example.com");
+    expect(updatedManual.revoked_at).toBeInstanceOf(Date);
+    expect(updatedManual.changedFields).toEqual([
+      "boards",
+      "customer_email",
+      "note",
+      "revoked",
+    ]);
+
+    const restored = resolveAdminCodeUpdate(
+      { ...manualCode, revoked_at: new Date() },
+      { revoked: false },
+    );
+    expect(restored.revoked_at).toBeNull();
+    expect(restored.changedFields).toEqual(["revoked"]);
+
+    const orderCode = { ...manualCode, order_id: "order-1" };
+    expect(() =>
+      resolveAdminCodeUpdate(orderCode, { boards: ["azul"] }),
+    ).toThrow(ValidationError);
+    expect(() =>
+      resolveAdminCodeUpdate(orderCode, { customer_email: "a@b.com" }),
+    ).toThrow(ValidationError);
+    expect(
+      resolveAdminCodeUpdate(orderCode, { revoked: true, note: "Fraude" })
+        .changedFields,
+    ).toEqual(["note", "revoked"]);
   });
 });

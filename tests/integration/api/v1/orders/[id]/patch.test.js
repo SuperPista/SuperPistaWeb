@@ -253,6 +253,154 @@ describe("PATCH /api/v1/orders/[id]", () => {
 
       expect(response.status).toBe(404);
     });
+
+    test("Updates fulfillment, tracking, internal notes, email and address with audit log", async () => {
+      const { user, sessionObject } = await createUserWithFeatures([
+        "read:order:all",
+        "update:order:all",
+      ]);
+      const createdOrder = await orchestrator.createOrder();
+      await order.transitionByCheckoutId(
+        createdOrder.abacatepay_checkout_id,
+        "paid",
+      );
+
+      // Corrige e-mail e endereço antes do despacho.
+      const correctionResponse = await patchOrder(
+        createdOrder.id,
+        {
+          customer_email: "marina.corrigido@example.com",
+          shipping_address: {
+            zip_code: "01310-100",
+            street: "Avenida Paulista",
+            number: "1500",
+            complement: "Bloco B",
+            neighborhood: "Bela Vista",
+            city: "São Paulo",
+            state: "SP",
+          },
+        },
+        sessionObject,
+      );
+
+      expect(correctionResponse.status).toBe(200);
+      const corrected = await correctionResponse.json();
+      expect(corrected.customer_email).toBe("marina.corrigido@example.com");
+      expect(corrected.shipping_address.number).toBe("1500");
+      expect(corrected.shipping_address.complement).toBe("Bloco B");
+
+      // Avança para enviado com rastreio e nota interna.
+      const shipResponse = await patchOrder(
+        createdOrder.id,
+        {
+          fulfillment_status: "shipped",
+          carrier: "Correios",
+          tracking_code: "BR123456789BR",
+          tracking_url: "https://rastreio.example.com/BR123456789BR",
+          internal_notes: "Caixa reforçada para presente",
+        },
+        sessionObject,
+      );
+
+      expect(shipResponse.status).toBe(200);
+      const shipped = await shipResponse.json();
+      expect(shipped).toMatchObject({
+        fulfillment_status: "shipped",
+        carrier: "Correios",
+        tracking_code: "BR123456789BR",
+        tracking_url: "https://rastreio.example.com/BR123456789BR",
+        internal_notes: "Caixa reforçada para presente",
+      });
+      expect(Date.parse(shipped.shipped_at)).not.toBeNaN();
+      expect(shipped.delivered_at).toBeNull();
+
+      // Página pública mostra rastreamento mas nunca expõe internal_notes.
+      const publicResponse = await fetch(
+        `${webserver.origin}/api/v1/orders/${createdOrder.id}`,
+      );
+      expect(publicResponse.status).toBe(200);
+      const publicOrder = await publicResponse.json();
+      expect(publicOrder).toMatchObject({
+        fulfillment_status: "shipped",
+        carrier: "Correios",
+        tracking_code: "BR123456789BR",
+        tracking_url: "https://rastreio.example.com/BR123456789BR",
+      });
+      expect(publicOrder).not.toHaveProperty("internal_notes");
+      expect(publicOrder).not.toHaveProperty("customer_email");
+
+      // Endereço fica bloqueado após o envio.
+      const blockedAddress = await patchOrder(
+        createdOrder.id,
+        {
+          shipping_address: {
+            ...corrected.shipping_address,
+            number: "1600",
+          },
+        },
+        sessionObject,
+      );
+      expect(blockedAddress.status).toBe(400);
+
+      // Marca como entregue preservando shipped_at.
+      const deliverResponse = await patchOrder(
+        createdOrder.id,
+        { fulfillment_status: "delivered" },
+        sessionObject,
+      );
+      expect(deliverResponse.status).toBe(200);
+      const delivered = await deliverResponse.json();
+      expect(delivered.fulfillment_status).toBe("delivered");
+      expect(delivered.shipped_at).toBe(shipped.shipped_at);
+      expect(Date.parse(delivered.delivered_at)).not.toBeNaN();
+
+      const logs = await findOrderAuditLogs(createdOrder.id, "order.updated");
+      expect(logs).toHaveLength(3);
+      expect(logs[0].actor_user_id).toBe(user.id);
+      expect(logs[0].metadata).toEqual({
+        order_code: createdOrder.code,
+        changed_fields: ["fulfillment_status"],
+        from_fulfillment_status: "shipped",
+        to_fulfillment_status: "delivered",
+        tracking_code: "BR123456789BR",
+      });
+    });
+
+    test("Rejects invalid operational updates and mixing status with details", async () => {
+      const { sessionObject } = await createUserWithFeatures([
+        "update:order:all",
+      ]);
+      const pendingOrder = await orchestrator.createOrder();
+      const paidOrder = await orchestrator.createOrder();
+      await order.transitionByCheckoutId(
+        paidOrder.abacatepay_checkout_id,
+        "paid",
+      );
+
+      const unpaidShip = await patchOrder(
+        pendingOrder.id,
+        { fulfillment_status: "shipped" },
+        sessionObject,
+      );
+      expect(unpaidShip.status).toBe(400);
+
+      const mixedPayload = await patchOrder(
+        pendingOrder.id,
+        { status: "cancelled", internal_notes: "Nota junto" },
+        sessionObject,
+      );
+      expect(mixedPayload.status).toBe(400);
+
+      const badUrl = await patchOrder(
+        paidOrder.id,
+        { tracking_url: "javascript:alert(1)" },
+        sessionObject,
+      );
+      expect(badUrl.status).toBe(400);
+
+      const emptyBody = await patchOrder(paidOrder.id, {}, sessionObject);
+      expect(emptyBody.status).toBe(400);
+    });
   });
 
   describe("Legacy /vendas and /admin routes", () => {

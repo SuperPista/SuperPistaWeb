@@ -3,11 +3,13 @@ import { useId, useState } from "react";
 import landing from "components/landing/landing.module.css";
 import conta from "components/conta/conta.module.css";
 import estilos from "components/loja/loja.module.css";
+import admin from "components/vendas/admin.module.css";
 import Aviso from "components/conta/Aviso.js";
 import ControleDaLoja from "components/vendas/ControleDaLoja.js";
 import Venda from "components/vendas/Venda.js";
 import { formatarReais } from "components/loja/dinheiro.js";
 import {
+  FILTROS_DE_PRODUCAO,
   FILTROS_DE_VENDA,
   filtrarVendas,
   pedidosPagos,
@@ -17,7 +19,7 @@ import {
 // Conteúdo do painel administrativo: lista pedidos com os dados do comprador,
 // endereço e códigos de ativação, e libera cancelamento, reembolso manual e
 // ressincronização com a AbacatePay para contas com `update:order:all`.
-function PainelAdmin({ usuario, vendasState }) {
+function PainelAdmin({ usuario, vendasState, aoAbrirAcessos }) {
   const idBusca = useId();
   const {
     vendas,
@@ -29,6 +31,7 @@ function PainelAdmin({ usuario, vendasState }) {
     avisoAtualizacao,
   } = vendasState;
   const [situacoes, setSituacoes] = useState(null);
+  const [etapaProducao, setEtapaProducao] = useState(null);
   const [busca, setBusca] = useState("");
 
   if (carregando) {
@@ -61,7 +64,9 @@ function PainelAdmin({ usuario, vendasState }) {
   }
 
   const resumo = resumirVendas(vendas);
-  const mostradas = filtrarVendas(vendas, situacoes, busca);
+  const mostrarFiltroEtapa = !situacoes || situacoes.includes("paid");
+  const etapaAtiva = mostrarFiltroEtapa ? etapaProducao : null;
+  const mostradas = filtrarVendas(vendas, situacoes, busca, etapaAtiva);
   const podeGerenciar = Boolean(usuario.features?.includes("update:order:all"));
 
   return (
@@ -97,7 +102,7 @@ function PainelAdmin({ usuario, vendasState }) {
           id={idBusca}
           className={conta.entrada}
           type="search"
-          placeholder="Código SP-, nome, e-mail, CPF ou código do app"
+          placeholder="Código SP-, nome, e-mail, CPF, rastreio ou código do app"
           value={busca}
           onChange={(evento) => setBusca(evento.target.value)}
         />
@@ -110,7 +115,12 @@ function PainelAdmin({ usuario, vendasState }) {
               className={estilos.filtro}
               type="button"
               aria-pressed={filtro.situacoes === situacoes}
-              onClick={() => setSituacoes(filtro.situacoes)}
+              onClick={() => {
+                setSituacoes(filtro.situacoes);
+                if (filtro.situacoes && !filtro.situacoes.includes("paid")) {
+                  setEtapaProducao(null);
+                }
+              }}
             >
               {filtro.rotulo}
               <span className={estilos.filtroConta}>
@@ -121,6 +131,26 @@ function PainelAdmin({ usuario, vendasState }) {
         ))}
       </ul>
 
+      {mostrarFiltroEtapa && (
+        <ul className={admin.subfiltros} aria-label="Etapa de entrega">
+          {FILTROS_DE_PRODUCAO.map((filtro) => (
+            <li key={filtro.rotulo}>
+              <button
+                className={admin.subfiltro}
+                type="button"
+                aria-pressed={filtro.etapa === etapaAtiva}
+                onClick={() => setEtapaProducao(filtro.etapa)}
+              >
+                {filtro.rotulo}
+                <span className={estilos.filtroConta}>
+                  {filtrarVendas(vendas, situacoes, busca, filtro.etapa).length}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
       {mostradas.length === 0 ? (
         <div className={estilos.vazia}>
           <p>
@@ -128,7 +158,9 @@ function PainelAdmin({ usuario, vendasState }) {
               ? "Nenhum pedido ainda."
               : busca.trim()
                 ? "Nenhum pedido encontrado para esta busca."
-                : "Nenhum pedido nesta situação."}
+                : etapaAtiva
+                  ? "Nenhum pedido nesta etapa de entrega."
+                  : "Nenhum pedido nesta situação."}
           </p>
           {busca.trim() && (
             <button
@@ -146,6 +178,7 @@ function PainelAdmin({ usuario, vendasState }) {
             venda={venda}
             podeGerenciar={podeGerenciar}
             aoAtualizarVenda={atualizarVenda}
+            aoAbrirAcessos={aoAbrirAcessos}
             key={venda.id}
           />
         ))

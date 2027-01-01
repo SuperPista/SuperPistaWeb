@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/conta/conta.module.css";
 import loja from "components/loja/loja.module.css";
+import admin from "components/vendas/admin.module.css";
 import Faixa from "components/landing/Faixa.js";
 import Moldura from "components/conta/Moldura.js";
 import PaginaDaConta from "components/conta/PaginaDaConta.js";
@@ -15,8 +16,12 @@ import BaixarDados from "components/conta/BaixarDados.js";
 import ExcluirConta from "components/conta/ExcluirConta.js";
 import Icone from "components/midia/Icone.js";
 import PainelAdmin from "components/vendas/PainelAdmin.js";
+import PainelAcessos from "components/acessos/PainelAcessos.js";
+import PainelUsuarios from "components/usuarios/PainelUsuarios.js";
 import useConta from "components/conta/useConta.js";
 import useVendas from "components/vendas/useVendas.js";
+import useAcessos from "components/acessos/useAcessos.js";
+import useUsuarios from "components/usuarios/useUsuarios.js";
 import { LINK_LOGIN } from "components/conta/links.js";
 
 function DadosDaConta({ usuario, aoExcluir }) {
@@ -47,12 +52,19 @@ function Conta() {
   const router = useRouter();
   const { usuario, carregando, sair } = useConta();
   const [excluida, setExcluida] = useState(false);
-  const [abaAdmin, setAbaAdmin] = useState("pedidos");
-  const ehAdmin = Boolean(
+  const [abaAdminSelecionada, setAbaAdminSelecionada] = useState(null);
+  const podeVerPedidos = Boolean(
     usuario?.features?.includes("read:order:all") ||
     usuario?.features?.includes("update:order:all"),
   );
-  const vendasState = useVendas(ehAdmin);
+  const podeGerenciarAcessos = Boolean(
+    usuario?.features?.includes("manage:access:all"),
+  );
+  const podeVerUsuarios = Boolean(usuario?.features?.includes("read:user:all"));
+  const ehAdmin = podeVerPedidos || podeGerenciarAcessos || podeVerUsuarios;
+  const vendasState = useVendas(podeVerPedidos);
+  const acessosState = useAcessos(podeGerenciarAcessos);
+  const usuariosState = useUsuarios(podeVerUsuarios);
 
   useEffect(() => {
     if (!carregando && !usuario && !excluida) {
@@ -97,6 +109,44 @@ function Conta() {
     const podeGerenciar = Boolean(
       usuario.features?.includes("update:order:all"),
     );
+    const abaPadrao = podeVerPedidos
+      ? "pedidos"
+      : podeGerenciarAcessos
+        ? "acessos"
+        : "usuarios";
+    const abaValida =
+      (abaAdminSelecionada === "pedidos" && podeVerPedidos) ||
+      (abaAdminSelecionada === "acessos" && podeGerenciarAcessos) ||
+      (abaAdminSelecionada === "usuarios" && podeVerUsuarios) ||
+      abaAdminSelecionada === "conta";
+    const abaAdmin = abaValida ? abaAdminSelecionada : abaPadrao;
+
+    const atualizandoTopo =
+      abaAdmin === "pedidos"
+        ? vendasState.atualizando
+        : abaAdmin === "acessos"
+          ? acessosState.atualizando
+          : abaAdmin === "usuarios"
+            ? usuariosState.atualizando
+            : false;
+    const rotuloAtualizar =
+      abaAdmin === "pedidos"
+        ? podeGerenciar
+          ? "Atualizar e conferir pendentes"
+          : "Atualizar lista"
+        : abaAdmin === "acessos"
+          ? "Atualizar acessos"
+          : "Atualizar usuários";
+
+    function aoAtualizarTopo() {
+      if (abaAdmin === "pedidos") {
+        vendasState.atualizarPedidos(podeGerenciar);
+      } else if (abaAdmin === "acessos") {
+        acessosState.atualizarLista();
+      } else if (abaAdmin === "usuarios") {
+        usuariosState.atualizarLista();
+      }
+    }
 
     return (
       <Moldura titulo="Painel administrativo" classe={loja.pagina}>
@@ -104,9 +154,7 @@ function Conta() {
           <div className={landing.container}>
             <div className={loja.adminTopo}>
               <h1 className={loja.tituloDaTela}>
-                {abaAdmin === "pedidos"
-                  ? "Painel administrativo"
-                  : "Minha conta"}
+                {abaAdmin === "conta" ? "Minha conta" : "Painel administrativo"}
               </h1>
               <button
                 className={estilos.botaoTexto}
@@ -117,61 +165,144 @@ function Conta() {
               </button>
             </div>
 
-            <div className={loja.adminAbasLinha}>
-              {abaAdmin === "pedidos" && (
-                <button
-                  className={`${loja.filtro} ${loja.botaoAtualizar}`}
-                  type="button"
-                  disabled={vendasState.atualizando}
-                  aria-label={
-                    podeGerenciar
-                      ? "Atualizar e conferir pendentes"
-                      : "Atualizar lista"
-                  }
-                  title={
-                    podeGerenciar
-                      ? "Atualizar e conferir pendentes"
-                      : "Atualizar lista"
-                  }
-                  onClick={() => vendasState.atualizarPedidos(podeGerenciar)}
-                >
-                  <Icone
-                    nome="atualizar"
-                    tamanho={20}
-                    className={
-                      vendasState.atualizando ? loja.iconeGirando : undefined
-                    }
-                  />
-                </button>
-              )}
+            <div className={admin.navPainel}>
+              <nav aria-label="Área do painel">
+                <ul className={admin.navAbas}>
+                  {podeVerPedidos && (
+                    <li>
+                      <button
+                        className={admin.navAba}
+                        type="button"
+                        aria-current={
+                          abaAdmin === "pedidos" ? "page" : undefined
+                        }
+                        onClick={() => setAbaAdminSelecionada("pedidos")}
+                      >
+                        Pedidos
+                      </button>
+                    </li>
+                  )}
+                  {podeGerenciarAcessos && (
+                    <li>
+                      <button
+                        className={admin.navAba}
+                        type="button"
+                        aria-current={
+                          abaAdmin === "acessos" ? "page" : undefined
+                        }
+                        onClick={() => setAbaAdminSelecionada("acessos")}
+                      >
+                        Acessos
+                      </button>
+                    </li>
+                  )}
+                  {podeVerUsuarios && (
+                    <li>
+                      <button
+                        className={admin.navAba}
+                        type="button"
+                        aria-current={
+                          abaAdmin === "usuarios" ? "page" : undefined
+                        }
+                        onClick={() => setAbaAdminSelecionada("usuarios")}
+                      >
+                        Usuários
+                      </button>
+                    </li>
+                  )}
+                  <li>
+                    <button
+                      className={admin.navAba}
+                      type="button"
+                      aria-current={abaAdmin === "conta" ? "page" : undefined}
+                      onClick={() => setAbaAdminSelecionada("conta")}
+                    >
+                      Minha conta
+                    </button>
+                  </li>
+                </ul>
+              </nav>
 
-              <ul className={loja.filtros} aria-label="Área do painel">
-                <li>
+              {(abaAdmin === "pedidos" ||
+                abaAdmin === "acessos" ||
+                abaAdmin === "usuarios") && (
+                <div className={admin.navAcoes}>
                   <button
-                    className={loja.filtro}
+                    className={admin.botaoAtualizarComTexto}
                     type="button"
-                    aria-pressed={abaAdmin === "pedidos"}
-                    onClick={() => setAbaAdmin("pedidos")}
+                    disabled={atualizandoTopo}
+                    aria-label={rotuloAtualizar}
+                    title={rotuloAtualizar}
+                    onClick={aoAtualizarTopo}
                   >
-                    Pedidos
+                    <Icone
+                      nome="atualizar"
+                      tamanho={18}
+                      className={
+                        atualizandoTopo ? loja.iconeGirando : undefined
+                      }
+                    />
+                    <span>
+                      {atualizandoTopo ? "Atualizando..." : "Atualizar"}
+                    </span>
                   </button>
-                </li>
-                <li>
-                  <button
-                    className={loja.filtro}
-                    type="button"
-                    aria-pressed={abaAdmin === "conta"}
-                    onClick={() => setAbaAdmin("conta")}
-                  >
-                    Minha conta
-                  </button>
-                </li>
-              </ul>
+                </div>
+              )}
             </div>
 
-            {abaAdmin === "pedidos" ? (
-              <PainelAdmin usuario={usuario} vendasState={vendasState} />
-            ) : (
+            {abaAdmin === "pedidos" && (
+              <>
+                <div className={admin.secaoCabeca}>
+                  <h2 className={admin.secaoSubtitulo}>Pedidos e entregas</h2>
+                  <p className={admin.secaoDescricao}>
+                    Acompanhamento de compras, pagamentos, produção, rastreio e
+                    pausa da loja.
+                  </p>
+                </div>
+                <PainelAdmin
+                  usuario={usuario}
+                  vendasState={vendasState}
+                  aoAbrirAcessos={
+                    podeGerenciarAcessos
+                      ? () => setAbaAdminSelecionada("acessos")
+                      : undefined
+                  }
+                />
+              </>
+            )}
+
+            {abaAdmin === "acessos" && (
+              <>
+                <div className={admin.secaoCabeca}>
+                  <h2 className={admin.secaoSubtitulo}>
+                    Acessos do aplicativo
+                  </h2>
+                  <p className={admin.secaoDescricao}>
+                    Códigos de ativação, liberação avulsa de tabuleiros,
+                    revogação e controle de aparelhos vinculados.
+                  </p>
+                </div>
+                <PainelAcessos usuario={usuario} acessosState={acessosState} />
+              </>
+            )}
+
+            {abaAdmin === "usuarios" && (
+              <>
+                <div className={admin.secaoCabeca}>
+                  <h2 className={admin.secaoSubtitulo}>Contas de usuários</h2>
+                  <p className={admin.secaoDescricao}>
+                    Gerenciamento de cadastros, ativação, redefinição de senha,
+                    papéis, sessões ativas e suspensão.
+                  </p>
+                </div>
+                <PainelUsuarios
+                  usuario={usuario}
+                  usuariosState={usuariosState}
+                />
+              </>
+            )}
+
+            {abaAdmin === "conta" && (
               <div className={`${estilos.placa} ${loja.adminContaPlaca}`}>
                 <DadosDaConta
                   usuario={usuario}

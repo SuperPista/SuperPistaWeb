@@ -127,6 +127,41 @@ describe("models/authorization.js", () => {
       expect(result).not.toHaveProperty("password");
     });
 
+    test("`read:user:all` exposes admin account metadata without password", () => {
+      const [result] = authorization.filterOutput(
+        { features: ["read:user:all"] },
+        "read:user:all",
+        [
+          {
+            id: "u1",
+            username: "marina",
+            email: "marina@example.com",
+            password: "$2a$hash",
+            features: ["create:session", "read:session"],
+            status: "active",
+            role: "customer",
+            active_sessions_count: 1,
+            orders_count: 2,
+            paid_orders_count: 1,
+            activation_codes_count: 1,
+            orders: [],
+            activation_codes: [],
+            created_at: "2026-01-01T00:00:00.000Z",
+            updated_at: "2026-01-01T00:00:00.000Z",
+          },
+        ],
+      );
+
+      expect(result).toMatchObject({
+        id: "u1",
+        username: "marina",
+        email: "marina@example.com",
+        status: "active",
+        role: "customer",
+      });
+      expect(result).not.toHaveProperty("password");
+    });
+
     // A lista de vendas mostra o contato e o CPF, para entregar e emitir a
     // nota, mas o link de pagamento é de quem compra.
     test("`read:order:all` keeps the buyer data and drops the payment link", () => {
@@ -138,6 +173,11 @@ describe("models/authorization.js", () => {
             id: "order",
             code: "SP-7KQ2MX",
             status: "paid",
+            fulfillment_status: "shipped",
+            tracking_code: "BR123456789BR",
+            tracking_url: "https://rastreio.example.com/BR123456789BR",
+            carrier: "Correios",
+            internal_notes: "Nota da operação",
             customer_email: "marina@example.com",
             customer_phone: "11987654321",
             customer_tax_id: "52998224725",
@@ -150,6 +190,11 @@ describe("models/authorization.js", () => {
         id: "order",
         code: "SP-7KQ2MX",
         status: "paid",
+        fulfillment_status: "shipped",
+        tracking_code: "BR123456789BR",
+        tracking_url: "https://rastreio.example.com/BR123456789BR",
+        carrier: "Correios",
+        internal_notes: "Nota da operação",
         customer_email: "marina@example.com",
         customer_phone: "11987654321",
         customer_tax_id: "52998224725",

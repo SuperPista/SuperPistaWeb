@@ -65,7 +65,9 @@ function Cabecalho() {
   const produtos = todosOsProdutos();
   const ehAdmin = Boolean(
     usuario?.features?.includes("read:order:all") ||
-    usuario?.features?.includes("update:order:all"),
+    usuario?.features?.includes("update:order:all") ||
+    usuario?.features?.includes("manage:access:all") ||
+    usuario?.features?.includes("read:user:all"),
   );
   const conta = entrou
     ? { rotulo: ehAdmin ? "Painel admin" : "Minha conta", destino: LINK_CONTA }
