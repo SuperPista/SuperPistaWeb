@@ -4,7 +4,7 @@ import activationCode from "models/activationCode.js";
 
 export default createRouter()
   .use(controller.injectAnonymousOrUser)
-  .get(controller.canRequest("read:user:self"), getHandler)
+  .get(controller.canRequest("read:session"), getHandler)
   .handler(controller.errorHandlers);
 
 async function getHandler(request, response) {

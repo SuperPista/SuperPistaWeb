@@ -1,8 +1,10 @@
 import activationCodesHandler from "pages/api/v1/activation-codes/index.js";
 import activationCodeByIdHandler from "pages/api/v1/activation-codes/[id]/index.js";
 import removeDeviceHandler from "pages/api/v1/activation-codes/[id]/devices/[device_id]/index.js";
+import userActivationsHandler from "pages/api/v1/user/activations/index.js";
 import session from "models/session.js";
 import user from "models/user.js";
+import activationCode from "models/activationCode.js";
 import activationCodeAdmin from "models/activationCodeAdmin.js";
 import auditLog from "models/auditLog.js";
 
@@ -24,6 +26,13 @@ jest.mock("models/auditLog.js", () => ({
   __esModule: true,
   default: {
     record: jest.fn(),
+  },
+}));
+
+jest.mock("models/activationCode.js", () => ({
+  __esModule: true,
+  default: {
+    findAllByCustomerEmail: jest.fn(),
   },
 }));
 
@@ -241,6 +250,45 @@ describe("API administrativa de acessos (/api/v1/activation-codes)", () => {
           removed_device_id: "unity-phone-1",
         }),
       }),
+    );
+  });
+
+  test("GET /api/v1/user/activations libera conta ativada com read:session e bloqueia anônimo", async () => {
+    const { req: reqAnon, res: resAnon } = criarMockHttp({
+      method: "GET",
+      url: "/api/v1/user/activations",
+    });
+    await userActivationsHandler(reqAnon, resAnon);
+    expect(resAnon.statusCode).toBe(403);
+
+    session.findOneValidByToken.mockResolvedValueOnce({ user_id: "cliente-1" });
+    user.findOneById.mockResolvedValueOnce({
+      id: "cliente-1",
+      email: "cliente@example.com",
+      features: [
+        "create:session",
+        "read:session",
+        "update:user",
+        "delete:user",
+      ],
+    });
+    activationCode.findAllByCustomerEmail.mockResolvedValueOnce([
+      { id: "c1", code: "7K9X-M2P4", boards: ["vermelho"] },
+    ]);
+
+    const { req, res } = criarMockHttp({
+      method: "GET",
+      url: "/api/v1/user/activations",
+      cookies: { session_id: "token-cliente" },
+    });
+    await userActivationsHandler(req, res);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toEqual([
+      { id: "c1", code: "7K9X-M2P4", boards: ["vermelho"] },
+    ]);
+    expect(activationCode.findAllByCustomerEmail).toHaveBeenCalledWith(
+      "cliente@example.com",
     );
   });
 });
