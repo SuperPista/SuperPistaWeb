@@ -1,14 +1,26 @@
-// O que pode ser impresso no círculo da peça: um nome só, com letras de A a Z,
-// até o limite, e o "da" ou "do" que vai antes dele. Vale para o campo do nome
-// e para a conferência do pedido no servidor.
+// O que pode ser impresso no círculo da peça: um nome só, com letras de A a Z
+// (incluindo acentos e cedilha do português), até o limite, e o "da" ou "do"
+// que vai antes dele. Vale para o campo e para a conferência no servidor.
 export const LIMITE_DE_LETRAS = 10;
 export const ARTIGOS = ["da", "do"];
 
-// Tira do que foi digitado o que não pode ser impresso.
+const CARACTERE_NAO_PERMITIDO = /[^A-Za-zÁÀÂÃÉÊÍÓÔÕÚÜÇáàâãéêíóôõúüç]/g;
+const PADRAO_IMPRIMIVEL = /^[A-Za-zÁÀÂÃÉÊÍÓÔÕÚÜÇáàâãéêíóôõúüç]+$/;
+
+// Normaliza para NFC antes de filtrar e contar, evitando que acentos em NFD
+// sejam descartados ou contados como duas letras.
 export function limparNome(texto) {
-  return texto.replace(/[^A-Za-z]/g, "").slice(0, LIMITE_DE_LETRAS);
+  return texto
+    .normalize("NFC")
+    .replace(CARACTERE_NAO_PERMITIDO, "")
+    .slice(0, LIMITE_DE_LETRAS);
 }
 
 export function nomeImprimivel(nome) {
-  return /^[A-Za-z]+$/.test(nome) && nome.length <= LIMITE_DE_LETRAS;
+  if (typeof nome !== "string") return false;
+  const normalizado = nome.normalize("NFC");
+  return (
+    PADRAO_IMPRIMIVEL.test(normalizado) &&
+    normalizado.length <= LIMITE_DE_LETRAS
+  );
 }

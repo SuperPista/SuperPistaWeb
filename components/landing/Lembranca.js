@@ -32,7 +32,7 @@ function Lembranca() {
               />
             </div>
             <figcaption className={`${estilos.quadroLegenda} ${estilos.dado}`}>
-              Do jeito que você brincava
+              Antigamente as crianças brincavam assim.
             </figcaption>
           </figure>
 
@@ -47,7 +47,7 @@ function Lembranca() {
               />
             </div>
             <figcaption className={`${estilos.quadroLegenda} ${estilos.dado}`}>
-              Do jeito que eles brincam hoje
+              Hoje as crianças brincam assim.
             </figcaption>
           </figure>
         </div>

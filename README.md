@@ -127,7 +127,7 @@ Todo pull request dispara dois workflows no GitHub Actions:
 | `/aplicativo`  | Como ativar o aplicativo, para quem já comprou           |
 | `/duvidas`     | As perguntas de antes da compra                          |
 | `/tabuleiro`   | Landing do tabuleiro, que termina pondo ele na sacola    |
-| `/vendas`      | Os pedidos, para quem cuida da loja (veja "Vendas")      |
+| `/conta`       | Área logada; para administradores, abre direto o painel  |
 
 O catálogo está em `components/loja/catalogo.js`: quatro tabuleiros, cada um com uma
 cidade diferente, e dois kits, todos na mesma prateleira. Ainda não há API de produtos, e o
@@ -171,11 +171,19 @@ pedido é gravado; enquanto falta pagar, a página do pedido tem o botão para p
 
 ### Configuração
 
-| Variável                                | O que é                                                          |
-| --------------------------------------- | ---------------------------------------------------------------- |
-| `ABACATEPAY_API_KEY`                    | Chave de API. A do Dev mode simula os pagamentos                 |
-| `ABACATEPAY_WEBHOOK_SECRET`             | O secret cadastrado no webhook; sem ele, todo webhook é recusado |
-| `ABACATEPAY_PRODUCT_TABULEIRO_VERMELHO` | Id do produto no painel. Muda entre o Dev mode e a produção      |
+| Variável                                           | O que é                                                          |
+| -------------------------------------------------- | ---------------------------------------------------------------- |
+| `ABACATEPAY_API_KEY`                               | Chave de API. A do Dev mode simula os pagamentos                 |
+| `ABACATEPAY_WEBHOOK_SECRET`                        | O secret cadastrado no webhook; sem ele, todo webhook é recusado |
+| `ABACATEPAY_PRODUCT_TABULEIRO_VERMELHO`            | Id do Tabuleiro Vermelho no painel (muda entre Dev e produção)   |
+| `ABACATEPAY_PRODUCT_TABULEIRO_AMARELO`             | Id do Tabuleiro Amarelo no painel                                |
+| `ABACATEPAY_PRODUCT_KIT_SUPER_DUPLO`               | Id do Kit A — Combo Duplo no painel                              |
+| `ABACATEPAY_PRODUCT_KIT_TABULEIRO_VERMELHO`        | Id do Kit B — Tabuleiro Vermelho no painel                       |
+| `ABACATEPAY_PRODUCT_KIT_TABULEIRO_AMARELO`         | Id do Kit C — Tabuleiro Amarelo no painel                        |
+| `ABACATEPAY_PRODUCT_KIT_DE_CARRINHOS`              | Id do Kit 5 Carrinhos Hot Wheels no painel                       |
+| `ABACATEPAY_PRODUCT_CARRINHO_HOT_WHEELS`           | Id do Carrinho Hot Wheels (1 unidade) no painel                  |
+| `ABACATEPAY_PRODUCT_KIT_CARRINHOS_LIGA_DA_JUSTICA` | Id do Kit 5 Carrinhos Liga da Justiça no painel                  |
+| `ABACATEPAY_PRODUCT_KIT_DE_BLOCOS`                 | Id do Kit Blocos de Montar no painel                             |
 
 A chave precisa das permissões `PRODUCT:READ`, `CUSTOMER:CREATE`, `CHECKOUT:CREATE` e
 `CHECKOUT:READ`. As permissões de uma chave não mudam depois de criada.
@@ -185,23 +193,42 @@ O webhook é cadastrado no painel da AbacatePay com a URL
 `checkout.refunded`, e um secret, que vai também em `ABACATEPAY_WEBHOOK_SECRET`. A
 AbacatePay só aceita URL HTTPS pública.
 
-### Vendas
+### Painel admin (`/conta`)
 
-A página `/vendas` lista os pedidos, do mais novo para o mais antigo, com quem comprou
-(e-mail, celular e CPF, para a nota), o endereço de entrega e o nome que sai em cada peça.
-Os botões de cima separam pagos, os que falta pagar e os encerrados, e o topo soma o que
-foi pago; pedido de teste aparece marcado e fica fora da soma.
+Quando uma conta com permissão administrativa entra em `/conta` (após o login ou pelo
+cabeçalho), o layout já abre diretamente no painel administrativo, com as abas liberadas
+conforme o perfil da conta (**Pedidos**, **Acessos**, **Usuários** e **Minha conta**). Os
+atalhos antigos `/vendas` e `/admin` redirecionam para `/conta`. Na aba **Pedidos**, a
+lista traz os pedidos do mais novo para o mais antigo, com quem comprou (e-mail, celular
+e CPF, para a nota), o endereço de entrega, o nome que sai em cada peça, filtros por
+situação e etapa de entrega e busca por pedido/cliente/rastreio. O topo soma o que foi
+pago; pedido de teste aparece marcado e fica fora da soma.
 
-O site não tem conta de administrador. Quem cuida da loja cria uma conta normal, ativa
-pelo e-mail e ganha a feature `read:order:all` pelo script, uma conta de cada vez:
+O site não tem conta de administrador fixa. Quem cuida da loja cria uma conta normal, ativa
+pelo e-mail e recebe as permissões pelo script, uma conta de cada vez:
 
 ```bash
-npm run orders:grant-access:dev -- voce@exemplo.com   # banco local
-npm run orders:grant-access -- voce@exemplo.com       # com as variáveis POSTGRES_* do deploy
+npm run admin:grant-access:dev -- voce@exemplo.com   # banco local (acesso completo)
+npm run admin:grant-access -- voce@exemplo.com       # deploy (acesso completo)
+npm run orders:grant-access:dev -- voce@exemplo.com  # somente leitura dos pedidos
 ```
 
-Depois disso, a Minha conta mostra o botão "Ver as vendas". A lista vem inteira, sem
-paginação.
+Com `update:order:all`, o painel libera o controle global de pausa da loja, cancelamento
+manual de pedidos pendentes, reembolso manual em pedidos pagos, ressincronização sob
+demanda com a AbacatePay, acompanhamento de produção/envio/rastreio, observações internas,
+correção de e-mail/endereço e reenvio de e-mails. Com `manage:access:all`, libera a aba
+**Acessos** (emissão de códigos avulsos, revogação/reativação e remoção de aparelhos
+vinculados). Com `read:user:all`, `update:user:others` e `delete:user:others`, libera a
+aba **Usuários** (listagem com pedidos e códigos vinculados, edição, ativação manual,
+reenvio de ativação ou redefinição de senha, troca de papel, encerramento de sessões,
+suspensão e exclusão). Todas as ações administrativas ficam registradas em `audit_logs`.
+
+Em desenvolvimento local (`npm run dev`), o script sobe automaticamente uma conta
+administradora de dev (`admin@superpista.dev` / `admin1234`, controlada por
+`DEV_AUTO_ADMIN=true` apenas no comando `dev`) e já inicia a sessão ao abrir o site.
+Se clicar em **Sair**, a sessão permanece deslogada até entrar novamente ou reiniciar o
+navegador. Isso não é ativado em produção, preview nem nos testes. A lista vem inteira,
+sem paginação.
 
 ### Não verificado
 
@@ -220,27 +247,42 @@ de R$ 20,83.
 
 ## API
 
-| Endpoint                                | Descrição                           |
-| --------------------------------------- | ----------------------------------- |
-| `GET /api/v1/status`                    | Status do sistema e do banco        |
-| `POST /api/v1/users`                    | Cria uma conta                      |
-| `GET /api/v1/users/[username]`          | Dados de um usuário (com sessão)    |
-| `PATCH /api/v1/users/[username]`        | Atualiza username ou e-mail         |
-| `DELETE /api/v1/users/[username]`       | Exclui a conta                      |
-| `GET /api/v1/user`                      | Usuário da sessão atual             |
-| `POST /api/v1/user/password`            | Troca a senha, pedindo a atual      |
-| `GET /api/v1/user/export`               | Baixa os dados da conta (LGPD)      |
-| `POST /api/v1/sessions`                 | Login                               |
-| `DELETE /api/v1/sessions`               | Logout                              |
-| `PATCH /api/v1/activations/[token_id]`  | Ativa a conta pelo token do e-mail  |
-| `POST /api/v1/password-resets`          | Envia o link de senha nova          |
-| `PATCH /api/v1/password-resets/[token]` | Grava a senha nova pelo link        |
-| `POST /api/v1/orders`                   | Grava o pedido e abre o pagamento   |
-| `GET /api/v1/orders`                    | Lista os pedidos (`read:order:all`) |
-| `GET /api/v1/orders/[id]`               | Pedido, para quem tem o link        |
-| `POST /api/v1/webhooks/abacatepay`      | Avisos de pagamento da AbacatePay   |
-| `GET /api/v1/zip-codes/[zip_code]`      | Endereço de um CEP, pela ViaCEP     |
-| `POST /api/v1/migrations`               | Aplica migrations                   |
+| Endpoint                                                   | Descrição                                                                  |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `GET /api/v1/status`                                       | Status do sistema e do banco                                               |
+| `GET /api/v1/users`                                        | Lista contas no painel admin (`read:user:all`)                             |
+| `POST /api/v1/users`                                       | Cria uma conta                                                             |
+| `GET /api/v1/users/[username]`                             | Dados de um usuário (com sessão)                                           |
+| `PATCH /api/v1/users/[username]`                           | Atualiza username ou e-mail                                                |
+| `DELETE /api/v1/users/[username]`                          | Exclui a conta                                                             |
+| `PATCH /api/v1/admin/users/[id]`                           | Edita, ativa, suspende ou altera papel de usuário (`update:user:others`)   |
+| `DELETE /api/v1/admin/users/[id]`                          | Exclui conta pelo painel admin (`delete:user:others`)                      |
+| `DELETE /api/v1/admin/users/[id]/sessions`                 | Encerra sessões ativas do usuário (`update:user:others`)                   |
+| `POST /api/v1/admin/users/[id]/email`                      | Envia link de ativação ou redefinição de senha (`update:user:others`)      |
+| `GET /api/v1/user`                                         | Usuário da sessão atual                                                    |
+| `POST /api/v1/user/password`                               | Troca a senha, pedindo a atual                                             |
+| `GET /api/v1/user/export`                                  | Baixa os dados da conta (LGPD)                                             |
+| `POST /api/v1/sessions`                                    | Login                                                                      |
+| `DELETE /api/v1/sessions`                                  | Logout                                                                     |
+| `PATCH /api/v1/activations/[token_id]`                     | Ativa a conta pelo token do e-mail                                         |
+| `POST /api/v1/password-resets`                             | Envia o link de senha nova                                                 |
+| `PATCH /api/v1/password-resets/[token]`                    | Grava a senha nova pelo link                                               |
+| `GET /api/v1/store`                                        | Estado atual de pausa da loja                                              |
+| `PATCH /api/v1/store`                                      | Pausa ou reativa vendas na loja (`update:order:all`)                       |
+| `POST /api/v1/orders`                                      | Grava o pedido e abre o pagamento                                          |
+| `GET /api/v1/orders`                                       | Lista os pedidos (`read:order:all`)                                        |
+| `POST /api/v1/orders/sync`                                 | Confere pendentes na AbacatePay e atualiza (`update:order:all`)            |
+| `GET /api/v1/orders/[id]`                                  | Pedido, para quem tem o link                                               |
+| `PATCH /api/v1/orders/[id]`                                | Atualiza status, produção, rastreio, notas ou entrega (`update:order:all`) |
+| `POST /api/v1/orders/[id]/email`                           | Reenvia e-mail de ativação ou envia rastreamento (`update:order:all`)      |
+| `POST /api/v1/orders/[id]/sync`                            | Ressincroniza pedido com a AbacatePay (`update:order:all`)                 |
+| `GET /api/v1/activation-codes`                             | Lista códigos do app e aparelhos vinculados (`manage:access:all`)          |
+| `POST /api/v1/activation-codes`                            | Gera código avulso do app (`manage:access:all`)                            |
+| `PATCH /api/v1/activation-codes/[id]`                      | Edita, revoga ou reativa código do app (`manage:access:all`)               |
+| `DELETE /api/v1/activation-codes/[id]/devices/[device_id]` | Remove aparelho vinculado para liberar vaga (`manage:access:all`)          |
+| `POST /api/v1/webhooks/abacatepay`                         | Avisos de pagamento da AbacatePay                                          |
+| `GET /api/v1/zip-codes/[zip_code]`                         | Endereço de um CEP, pela ViaCEP                                            |
+| `POST /api/v1/migrations`                                  | Aplica migrations                                                          |
 
 O cadastro e o pedido de senha nova respondem igual exista a conta ou não, para não
 revelar quem é cliente. Os dois mandam no máximo um e-mail a cada 5 minutos por conta.

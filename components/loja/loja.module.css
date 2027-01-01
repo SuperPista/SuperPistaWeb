@@ -60,6 +60,7 @@
   justify-items: start;
   gap: 4px;
   margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .precoGrande {
@@ -103,6 +104,17 @@
 
 .aVista {
   color: var(--cinza);
+}
+
+.parcelamentoNota {
+  display: grid;
+  gap: 2px;
+  max-width: 38ch;
+  margin-top: 4px;
+  color: var(--cinza);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.38;
 }
 
 /* ---------- sacola no cabeçalho ---------- */
@@ -253,6 +265,11 @@
   --tamanho: 1.85rem;
 }
 
+.cartao .parcelamentoNota {
+  max-width: none;
+  font-size: 0.75rem;
+}
+
 /* empurra o botão para o pé, para ficarem alinhados na linha mesmo quando um
    nome quebra em duas linhas e o do vizinho não */
 .cartaoAcao {
@@ -374,6 +391,110 @@
   opacity: 0.6;
 }
 
+.adminTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.adminBusca {
+  display: grid;
+  gap: 8px;
+  max-width: 480px;
+  margin-top: 22px;
+}
+
+.adminContaPlaca {
+  max-width: 640px;
+  margin-top: 26px;
+}
+
+.adminAbasLinha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.adminAbasLinha .filtros {
+  margin-top: 0;
+}
+
+.botaoAtualizar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 11px;
+}
+
+.botaoAtualizar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.iconeGirando {
+  animation: girar 750ms linear infinite;
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconeGirando {
+    animation: none;
+  }
+}
+
+.adminFeedback {
+  margin-top: 18px;
+}
+
+.adminLoja {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding: clamp(16px, 2.5vw, 22px);
+  border: 3px solid var(--preto);
+  background-color: var(--branco);
+  box-shadow: 7px 7px 0 var(--preto);
+}
+
+.adminLojaPausada {
+  border-color: var(--vermelho);
+  background-color: var(--amarelo);
+}
+
+.adminLojaCabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.adminLojaTexto {
+  display: grid;
+  gap: 4px;
+}
+
+.adminLojaTexto p {
+  margin: 0;
+  color: var(--cinza);
+}
+
+.adminLojaPausada .adminLojaTexto p {
+  color: var(--preto);
+}
+
 /* ---------- página do produto ---------- */
 
 .produtoTopo {
@@ -437,6 +558,9 @@
 .fotoNota {
   margin: 0;
   color: var(--cinza);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .miniaturas {
@@ -468,6 +592,32 @@
   inset: auto 0 0;
   height: 7px;
   background-color: var(--vermelho);
+}
+
+.galeriaEscura {
+  position: static;
+}
+
+.galeriaEscura .fotoPrincipal {
+  border-color: var(--branco);
+  box-shadow: 10px 10px 0 var(--amarelo);
+}
+
+.galeriaEscura .fotoNota {
+  color: rgb(255 255 255 / 80%);
+}
+
+.galeriaEscura .miniatura {
+  border-color: var(--branco);
+}
+
+.galeriaEscura .miniatura[aria-pressed="true"]::after {
+  background-color: var(--amarelo);
+}
+
+.galeriaEscura .miniatura:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
 }
 
 .compra {
@@ -601,6 +751,29 @@
   .nomeCampo {
     grid-column: 1 / -1;
   }
+
+  .nomeCaixaCabeca {
+    grid-column: 1 / -1;
+  }
+}
+
+.condicoesAtalho {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+
+.nomeCaixa a:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 4px;
+}
+
+.nomeCaixaNota {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: rgb(255 255 255 / 86%);
+  font-size: 0.96rem;
+  line-height: 1.45;
 }
 
 .nomeOpcao {
@@ -623,33 +796,235 @@
 .nomeLista {
   grid-column: 1 / -1;
   display: grid;
-  gap: 18px;
+  gap: 12px;
 }
 
 .nomeUnidade {
   display: grid;
-  gap: 14px;
-  padding-top: 16px;
-  border-top: 2px dashed rgb(255 255 255 / 26%);
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  background-color: rgb(255 255 255 / 6%);
 }
 
 .nomeUnidadePrevia {
-  order: -1;
   justify-self: center;
-  width: 120px;
+  width: 140px;
+}
+
+.nomeUnidadeCampo {
+  min-width: 0;
+}
+
+.nomeUnidadeCampo > div {
+  margin-top: 0;
+  max-width: none;
 }
 
 @media (min-width: 560px) {
-  .nomeUnidade {
-    grid-template-columns: minmax(0, 1fr) 92px;
+  .nomeLista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* ---------- faixa dedicada de personalização dos nomes ---------- */
+
+.atalhoNomes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  justify-self: stretch;
+  padding: 12px 18px;
+  border: 3px solid var(--preto);
+  background-color: var(--branco);
+  box-shadow: 5px 5px 0 var(--preto);
+  color: var(--preto);
+  font-weight: 800;
+  font-stretch: 112%;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+}
+
+.atalhoNomes:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--preto);
+  background-color: var(--amarelo);
+}
+
+.atalhoNomes:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--preto);
+}
+
+.faixaNomes {
+  padding-block: clamp(36px, 4.5vw, 56px);
+  background-color: var(--preto);
+  color: var(--branco);
+}
+
+.faixaNomesCabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: clamp(22px, 3vw, 32px);
+}
+
+.faixaNomesTitulo {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.faixaNomesTexto {
+  margin: 8px 0 0;
+  max-width: 54ch;
+  color: rgb(255 255 255 / 78%);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.faixaNomesGrade {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 820px) {
+  .faixaNomesGrade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.faixaNomesCartao {
+  display: grid;
+  gap: 18px;
+  padding: clamp(16px, 2.2vw, 24px);
+  border: 2px solid rgb(255 255 255 / 22%);
+  background-color: rgb(255 255 255 / 5%);
+}
+
+@media (min-width: 520px) {
+  .faixaNomesCartao {
+    grid-template-columns: clamp(175px, 18.5vw, 240px) minmax(0, 1fr);
     align-items: center;
-    gap: 14px 16px;
+    gap: 20px;
   }
 
-  .nomeUnidadePrevia {
-    order: 0;
-    width: auto;
+  .faixaNomesCartaoUnico {
+    grid-template-columns: clamp(220px, 26vw, 340px) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    padding: clamp(22px, 3vw, 32px);
   }
+}
+
+.faixaNomesPrevia {
+  justify-self: center;
+  width: clamp(185px, 48vw, 240px);
+}
+
+.faixaNomesPreviaUnica {
+  width: clamp(220px, 56vw, 320px);
+}
+
+@media (min-width: 520px) {
+  .faixaNomesPrevia {
+    width: 100%;
+  }
+}
+
+.faixaNomesCampo {
+  min-width: 0;
+}
+
+.faixaNomesCampo > div {
+  margin-top: 0;
+  max-width: none;
+}
+
+.faixaNomesCartaoUnico .faixaNomesCampo > div {
+  max-width: 480px;
+}
+
+.faixaNomesNota {
+  margin: 16px 0 0;
+  max-width: 58ch;
+  color: rgb(255 255 255 / 86%);
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+
+.faixaNomesCondicoes {
+  margin-top: 8px;
+}
+
+.faixaNomesRodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: clamp(20px, 3vw, 28px);
+  padding-top: 20px;
+  border-top: 2px dashed rgb(255 255 255 / 26%);
+}
+
+.faixaNomesRodapeRegras {
+  display: grid;
+  gap: 8px;
+  max-width: 58ch;
+}
+
+.faixaNomesRodapeAcao {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  flex: 1 1 320px;
+  max-width: 460px;
+}
+
+.faixaNomes .quantidade {
+  border-color: var(--branco);
+  color: var(--preto);
+}
+
+.faixaNomes .compraLinha > button:last-child {
+  box-shadow: 7px 7px 0 var(--vermelho);
+}
+
+.faixaNomes .compraLinha > button:last-child:hover:not(:disabled) {
+  box-shadow: 4px 4px 0 var(--vermelho);
+}
+
+.faixaNomes .compraLinha > button:last-child:active:not(:disabled) {
+  box-shadow: 0 0 0 var(--vermelho);
+}
+
+.faixaNomes .naSacola {
+  color: var(--preto);
+}
+
+.faixaNomes a:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 4px;
+}
+
+.nomeRegras {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
 }
 
 .compraLinha {
@@ -684,6 +1059,7 @@
   font-weight: 900;
   line-height: 1;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .quantidade button:hover:not(:disabled) {
@@ -702,6 +1078,7 @@
   border-inline: 3px solid var(--preto);
   font-weight: 800;
   font-stretch: 112%;
+  font-variant-numeric: tabular-nums;
 }
 
 /* a caixa amarela do que acabou de entrar na sacola, e do produto que ainda
@@ -829,7 +1206,7 @@
 .combinacaoGrupo {
   grid-column: 1 / -1;
   margin: 0;
-  padding: 14px;
+  padding: 10px 12px 12px;
   border: 2px dashed rgb(255 255 255 / 32%);
 }
 
@@ -840,17 +1217,20 @@
 }
 
 .combinacaoOpcoes {
-  display: grid;
-  gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
 }
 
 .combinacaoOpcao {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.94rem;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .combinacaoOpcao input {
@@ -858,6 +1238,11 @@
   height: 18px;
   flex-shrink: 0;
   cursor: pointer;
+}
+
+.combinacaoOpcao input:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 3px;
 }
 
 .combinacaoPrevista {
@@ -1155,8 +1540,19 @@
 .resumoItem {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2px 16px;
-  line-height: 1.35;
+  gap: 4px 16px;
+  line-height: 1.4;
+}
+
+@media (min-width: 900px) {
+  .resumoItens {
+    gap: 16px;
+  }
+
+  .resumoItem + .resumoItem {
+    padding-top: 14px;
+    border-top: 1px dashed rgb(0 0 0 / 28%);
+  }
 }
 
 .resumoItem strong {
@@ -1365,6 +1761,10 @@
 .compraAcao {
   display: grid;
   justify-self: stretch;
+}
+
+.compraAviso {
+  margin-bottom: 14px;
 }
 
 .compraAcao .naSacola {

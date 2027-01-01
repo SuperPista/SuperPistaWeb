@@ -3,12 +3,15 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/landingPresente/presente.module.css";
-import CampoDoNome from "components/nome/CampoDoNome.js";
-import Medalhao from "components/nome/Medalhao.js";
 import useNomeDaCrianca from "components/nome/useNomeDaCrianca.js";
 import VideoEmLoop from "components/midia/VideoEmLoop.js";
 import useSacola from "components/loja/useSacola.js";
-import { formatarReais } from "components/loja/dinheiro.js";
+import useLojaPausada, {
+  ROTULO_VENDAS_PAUSADAS,
+} from "components/loja/useLojaPausada.js";
+import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import AvisoLojaPausada from "components/loja/AvisoLojaPausada.js";
+import PrecoPresente from "components/landingPresente/PrecoPresente.js";
 import { nomeNaPeca } from "components/loja/sacola.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 import { LINK_SACOLA } from "components/loja/links.js";
@@ -59,13 +62,14 @@ export const MIDIAS_DO_PALCO = [
   },
 ];
 
-// 1ª dobra da variante B: entrega o produto, a personalização ao vivo, o preço
-// e o botão de compra direta logo na abertura.
+// 1ª dobra da variante B: entrega o produto, o atalho para personalizar o nome
+// na faixa dedicada, o preço e o botão de compra direta logo na abertura.
 function HeroPresente() {
   const router = useRouter();
   const tabuleiro = produtoPorSlug(SLUG_DO_TABULEIRO);
-  const { nome, artigo, mudarNome, escolherArtigo } = useNomeDaCrianca();
+  const { nome, artigo } = useNomeDaCrianca();
   const adicionar = useSacola((estado) => estado.adicionar);
+  const { vendasPausadas } = useLojaPausada();
   const [indiceAtivo, setIndiceAtivo] = useState(0);
   const referenciasAbas = useRef([]);
 
@@ -73,6 +77,7 @@ function HeroPresente() {
   const peca = nomeNaPeca({ nome, artigo });
 
   function comprarAgora() {
+    if (vendasPausadas) return;
     adicionar({ slug: tabuleiro.slug, nome, artigo });
     router.push(LINK_SACOLA);
   }
@@ -98,7 +103,7 @@ function HeroPresente() {
   }
 
   return (
-    <section className={estilos.hero} id="personalizar-presente">
+    <section className={estilos.hero} id="apresentacao-presente">
       <div className={landing.container}>
         <div className={estilos.heroTopo}>
           <p className={`${estilos.selo} ${landing.dado}`}>
@@ -109,9 +114,8 @@ function HeroPresente() {
           </h1>
           <p className={estilos.heroLead}>
             Tabuleiro em MDF de 76 × 76 cm para os carrinhos e bonecos que ela
-            já tem em casa, com aplicativo de Realidade Aumentada em 3D
-            (disponível para Android na Play Store; versão para Apple em breve)
-            que funciona sem internet.
+            já tem em casa, com aplicativo de Realidade Aumentada em 3D que
+            funciona sem internet.
           </p>
         </div>
 
@@ -180,57 +184,48 @@ function HeroPresente() {
           </div>
 
           <div className={estilos.cartaoCompra}>
-            <div className={estilos.personalizarTopo}>
-              <div className={estilos.medalhaoMini}>
-                <Medalhao nome={nome} artigo={artigo} />
-              </div>
-              <div className={estilos.personalizarTexto}>
-                <h2>Veja o nome na peça agora</h2>
-                <p>
-                  Escreva abaixo para testar. É opcional e sai impresso na peça
-                  4 sem nenhum custo extra.
-                </p>
-              </div>
+            <div className={estilos.personalizarChamada}>
+              <h2>Personalize com o nome da criança</h2>
+              <p>
+                É opcional e sai impresso na peça 4 sem nenhum custo extra.
+                {peca ? ` Nome atual: ${peca}.` : ""}
+              </p>
+              <a
+                className={estilos.atalhoPersonalizar}
+                href="#personalizar-presente"
+              >
+                {peca
+                  ? `Trocar o nome (${peca}) ↓`
+                  : "Escrever e visualizar o nome na peça ↓"}
+              </a>
             </div>
 
-            <div className={estilos.campoEnvoltorio}>
-              <CampoDoNome
-                nome={nome}
-                artigo={artigo}
-                aoMudar={mudarNome}
-                aoEscolherArtigo={escolherArtigo}
-              />
-            </div>
+            <PrecoPresente produto={tabuleiro} />
 
-            <div className={estilos.precoCaixa}>
-              <span className={`${estilos.precoAntes} ${landing.dado}`}>
-                de {formatarReais(tabuleiro.precoAntes)}
-              </span>
-              <span className={estilos.precoParcela}>
-                {tabuleiro.parcelas.vezes}x de{" "}
-                {formatarReais(tabuleiro.parcelas.valor)}
-              </span>
-              <span className={`${estilos.precoVista} ${landing.dado}`}>
-                ou {formatarReais(tabuleiro.preco)} à vista no Pix, boleto ou
-                cartão
-              </span>
-            </div>
+            {vendasPausadas && <AvisoLojaPausada variante="escuro" compacto />}
 
             <button
               className={`${landing.botao} ${estilos.botaoLargo}`}
               type="button"
+              disabled={vendasPausadas}
               onClick={comprarAgora}
             >
-              {peca
-                ? `Colocar no carrinho (${peca})`
-                : "Quero dar o Super Pista de presente"}
+              {vendasPausadas
+                ? ROTULO_VENDAS_PAUSADAS
+                : peca
+                  ? `Colocar no carrinho (${peca})`
+                  : "Quero dar o Super Pista de presente"}
             </button>
 
             <ul className={`${estilos.garantiasLinha} ${landing.dado}`}>
-              <li>Frete grátis para todo o Brasil</li>
-              <li>Produção em até 2 dias úteis</li>
-              <li>7 dias para devolver</li>
+              <li>Produção e despacho em até 2 dias úteis após o pagamento</li>
+              <li>
+                Garantia legal de 90 dias · Cancelamento grátis antes da
+                produção
+              </li>
             </ul>
+
+            <AvisoDoApp variante="amarelo" compacto comTabuleiro={false} />
           </div>
         </div>
       </div>

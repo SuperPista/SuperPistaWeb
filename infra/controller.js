@@ -18,6 +18,8 @@ function onNoMatchHandler(request, response) {
 }
 
 function onErrorHandler(error, request, response) {
+  setNoStoreHeaders(response);
+
   if (
     error instanceof ValidationError ||
     error instanceof NotFoundError ||
@@ -122,11 +124,25 @@ function canRequest(feature) {
   };
 }
 
+const NO_STORE_CACHE = "no-store, no-cache, max-age=0, must-revalidate";
+
+function setNoStoreHeaders(response) {
+  response.setHeader("Cache-Control", NO_STORE_CACHE);
+}
+
 function getClientIp(request) {
+  // Prioriza cabeçalhos definidos pela borda da Vercel antes de x-forwarded-for.
+  const trusted =
+    request.headers["x-real-ip"] || request.headers["x-vercel-forwarded-for"];
+  if (typeof trusted === "string" && trusted.length > 0) {
+    return trusted.split(",")[0].trim();
+  }
+
   const forwarded = request.headers["x-forwarded-for"];
   if (typeof forwarded === "string" && forwarded.length > 0) {
     return forwarded.split(",")[0].trim();
   }
+
   return request.socket?.remoteAddress || "unknown";
 }
 
@@ -137,6 +153,7 @@ const controller = {
   },
   setSessionCookie,
   clearSessionCookie,
+  setNoStoreHeaders,
   injectAnonymousOrUser,
   canRequest,
   getClientIp,

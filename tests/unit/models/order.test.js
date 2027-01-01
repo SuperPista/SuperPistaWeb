@@ -1,4 +1,9 @@
 import order from "models/order.js";
+import {
+  normalizeTrackingUrl,
+  resolveAdminOrderUpdate,
+  validateShippingAddress,
+} from "models/orderManagement.js";
 import { ValidationError } from "infra/errors.js";
 import { SLUG_DO_TABULEIRO, produtoPorSlug } from "components/loja/catalogo.js";
 
@@ -83,6 +88,30 @@ describe("models/order.js", () => {
       });
     });
 
+    test("accepts child name with Portuguese accents and normalizes NFD to NFC", () => {
+      const prepared = order.prepare(
+        validInput({
+          items: [
+            {
+              slug: SLUG_DO_TABULEIRO,
+              quantity: 1,
+              child_name: "Joa\u0303o",
+              article: "do",
+            },
+            {
+              slug: SLUG_DO_TABULEIRO,
+              quantity: 1,
+              child_name: "Júlia",
+              article: "da",
+            },
+          ],
+        }),
+      );
+
+      expect(prepared.items[0].child_name).toBe("João");
+      expect(prepared.items[1].child_name).toBe("Júlia");
+    });
+
     test("ignores any price sent by the browser", () => {
       const input = validInput();
       input.items[0].unit_price = 1;
@@ -106,10 +135,47 @@ describe("models/order.js", () => {
       expect(prepared.items[0].article).toBe("");
     });
 
+    test("accepts yellow board, combos and standalone kits for sale", () => {
+      const prepared = order.prepare(
+        validInput({
+          items: [
+            {
+              slug: "tabuleiro-amarelo",
+              quantity: 1,
+              child_name: "Murilo",
+              article: "do",
+            },
+            {
+              slug: "kit-super-duplo",
+              quantity: 1,
+              combination: "vermelho-amarelo",
+              child_names: [
+                { child_name: "Pedro", article: "do" },
+                { child_name: "Maria", article: "da" },
+              ],
+            },
+            {
+              slug: "kit-de-carrinhos",
+              quantity: 2,
+              child_name: "",
+              article: "",
+            },
+          ],
+        }),
+      );
+
+      expect(prepared.items.map((item) => item.slug)).toEqual([
+        "tabuleiro-amarelo",
+        "kit-super-duplo",
+        "kit-de-carrinhos",
+      ]);
+      expect(prepared.subtotal).toBe(24990 + 73450 + 9990 * 2);
+    });
+
     test("with a product that is coming soon", () => {
       expect(() =>
         order.prepare(
-          validInput({ items: [{ slug: "kit-de-carrinhos", quantity: 1 }] }),
+          validInput({ items: [{ slug: "tabuleiro-azul", quantity: 1 }] }),
         ),
       ).toThrow(
         new ValidationError({
@@ -163,13 +229,13 @@ describe("models/order.js", () => {
         { items: [{ slug: SLUG_DO_TABULEIRO, quantity: "2" }] },
       ],
       [
-        "child name with accent",
+        "child name with symbol",
         {
           items: [
             {
               slug: SLUG_DO_TABULEIRO,
               quantity: 1,
-              child_name: "João",
+              child_name: "João!",
               article: "do",
             },
           ],
@@ -210,6 +276,15 @@ describe("models/order.js", () => {
       id: "6f1c2a8e-3b5d-4e7f-9a0b-1c2d3e4f5a6b",
       code: "SP-7KQ2MX",
       status: "pending",
+      fulfillment_status: "awaiting_production",
+      tracking_code: null,
+      tracking_url: null,
+      carrier: null,
+      internal_notes: "Observação privada da operação",
+      shipped_at: null,
+      delivered_at: null,
+      activation_email_sent_at: null,
+      shipping_email_sent_at: null,
       items: [],
       subtotal: 24900,
       shipping: 0,
@@ -227,20 +302,193 @@ describe("models/order.js", () => {
       updated_at: new Date("2026-10-21T12:00:00.000Z"),
     };
 
-    test("leaves out e-mail, phone, CPF and the checkout id", () => {
+    test("leaves out e-mail, phone, CPF, internal notes and the checkout id", () => {
       const output = order.toPublic(stored);
 
       expect(output).not.toHaveProperty("customer_email");
       expect(output).not.toHaveProperty("customer_phone");
       expect(output).not.toHaveProperty("customer_tax_id");
       expect(output).not.toHaveProperty("abacatepay_checkout_id");
+      expect(output).not.toHaveProperty("internal_notes");
+      expect(output).not.toHaveProperty("activation_email_sent_at");
+      expect(output).not.toHaveProperty("shipping_email_sent_at");
+      expect(output.fulfillment_status).toBe("awaiting_production");
+      expect(output.tracking_code).toBeNull();
+      expect(output.tracking_url).toBeNull();
+      expect(output.carrier).toBeNull();
       expect(output.payment_url).toBe(stored.payment_url);
     });
 
     test("hides the payment link once the order is no longer pending", () => {
-      const output = order.toPublic({ ...stored, status: "paid" });
+      const output = order.toPublic({
+        ...stored,
+        status: "paid",
+        activation_codes: [
+          {
+            id: "c1",
+            code: "7K9X-M2P4",
+            board: "vermelho",
+            boards: ["vermelho"],
+            order_id: stored.id,
+            created_at: stored.created_at,
+            devices_count: 1,
+            revoked_at: null,
+            devices: [{ id: "d1", device_id: "secret-device-id" }],
+          },
+          {
+            id: "c2",
+            code: "REV0-KED1",
+            board: "amarelo",
+            boards: ["amarelo"],
+            order_id: stored.id,
+            created_at: stored.created_at,
+            devices_count: 0,
+            revoked_at: new Date(),
+            devices: [],
+          },
+        ],
+      });
 
       expect(output.payment_url).toBeNull();
+      expect(output.activation_codes).toHaveLength(1);
+      expect(output.activation_codes[0].code).toBe("7K9X-M2P4");
+      expect(output.activation_codes[0]).not.toHaveProperty("devices");
+      expect(output.activation_codes[0]).not.toHaveProperty("revoked_at");
+    });
+  });
+
+  describe("models/orderManagement.js", () => {
+    const paidOrder = {
+      id: "6f1c2a8e-3b5d-4e7f-9a0b-1c2d3e4f5a6b",
+      status: "paid",
+      fulfillment_status: "awaiting_production",
+      tracking_code: null,
+      tracking_url: null,
+      carrier: null,
+      internal_notes: null,
+      customer_email: "marina@example.com",
+      shipping_address: {
+        zip_code: "01310-100",
+        street: "Avenida Paulista",
+        number: "1000",
+        complement: "",
+        neighborhood: "Bela Vista",
+        city: "São Paulo",
+        state: "SP",
+      },
+      shipped_at: null,
+      delivered_at: null,
+    };
+
+    test("advances paid order through production, shipped and delivered with timestamps", () => {
+      const shipped = resolveAdminOrderUpdate(paidOrder, {
+        fulfillment_status: "shipped",
+        carrier: "Correios",
+        tracking_code: "BR123456789BR",
+        tracking_url: "https://rastreamento.correios.com.br/app/index.php",
+        internal_notes: "Embalado com reforço",
+      });
+
+      expect(shipped.fulfillment_status).toBe("shipped");
+      expect(shipped.carrier).toBe("Correios");
+      expect(shipped.tracking_code).toBe("BR123456789BR");
+      expect(shipped.shipped_at).toBeInstanceOf(Date);
+      expect(shipped.delivered_at).toBeNull();
+      expect(shipped.changedFields).toEqual([
+        "fulfillment_status",
+        "tracking_code",
+        "tracking_url",
+        "carrier",
+        "internal_notes",
+      ]);
+
+      const delivered = resolveAdminOrderUpdate(
+        { ...paidOrder, ...shipped },
+        { fulfillment_status: "delivered" },
+      );
+
+      expect(delivered.shipped_at).toBe(shipped.shipped_at);
+      expect(delivered.delivered_at).toBeInstanceOf(Date);
+      expect(delivered.changedFields).toEqual(["fulfillment_status"]);
+    });
+
+    test("clears shipping timestamps when returning to production", () => {
+      const reverted = resolveAdminOrderUpdate(
+        {
+          ...paidOrder,
+          fulfillment_status: "shipped",
+          shipped_at: new Date("2026-11-01T10:00:00.000Z"),
+        },
+        { fulfillment_status: "in_production" },
+      );
+
+      expect(reverted.shipped_at).toBeNull();
+      expect(reverted.delivered_at).toBeNull();
+    });
+
+    test("blocks advancing fulfillment or setting tracking on unpaid orders", () => {
+      const pendingOrder = { ...paidOrder, status: "pending" };
+
+      expect(() =>
+        resolveAdminOrderUpdate(pendingOrder, {
+          fulfillment_status: "in_production",
+        }),
+      ).toThrow(ValidationError);
+
+      expect(() =>
+        resolveAdminOrderUpdate(pendingOrder, {
+          tracking_code: "BR123456789BR",
+        }),
+      ).toThrow(ValidationError);
+
+      const withNote = resolveAdminOrderUpdate(pendingOrder, {
+        internal_notes: "Cliente pediu para aguardar até sexta",
+      });
+      expect(withNote.internal_notes).toBe(
+        "Cliente pediu para aguardar até sexta",
+      );
+    });
+
+    test("blocks address edits after shipment and email edits on closed orders", () => {
+      expect(() =>
+        resolveAdminOrderUpdate(
+          { ...paidOrder, fulfillment_status: "shipped" },
+          {
+            shipping_address: {
+              ...paidOrder.shipping_address,
+              number: "2000",
+            },
+          },
+        ),
+      ).toThrow(ValidationError);
+
+      expect(() =>
+        resolveAdminOrderUpdate(
+          { ...paidOrder, status: "cancelled" },
+          { customer_email: "novo@example.com" },
+        ),
+      ).toThrow(ValidationError);
+    });
+
+    test("rejects unsafe tracking URLs and invalid addresses", () => {
+      expect(() => normalizeTrackingUrl("javascript:alert(1)")).toThrow(
+        ValidationError,
+      );
+      expect(() => normalizeTrackingUrl("not-a-url")).toThrow(ValidationError);
+      expect(normalizeTrackingUrl("  ")).toBeNull();
+
+      expect(() =>
+        validateShippingAddress({
+          ...paidOrder.shipping_address,
+          zip_code: "123",
+        }),
+      ).toThrow(ValidationError);
+      expect(() =>
+        validateShippingAddress({
+          ...paidOrder.shipping_address,
+          state: "XX",
+        }),
+      ).toThrow(ValidationError);
     });
   });
 });

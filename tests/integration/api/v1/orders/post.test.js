@@ -53,6 +53,12 @@ describe("POST /api/v1/orders", () => {
         id: responseBody.id,
         code: responseBody.code,
         status: "pending",
+        fulfillment_status: "awaiting_production",
+        tracking_code: null,
+        tracking_url: null,
+        carrier: null,
+        shipped_at: null,
+        delivered_at: null,
         items: [
           {
             slug: SLUG_DO_TABULEIRO,
@@ -121,7 +127,7 @@ describe("POST /api/v1/orders", () => {
         returnUrl: orderUrl,
         completionUrl: orderUrl,
         methods: ["PIX", "CARD", "BOLETO"],
-        card: { maxInstallments: 12 },
+        card: { maxInstallments: 12, passFeesToCustomer: true },
         metadata: { pedido: responseBody.code },
       });
 
@@ -208,7 +214,7 @@ describe("POST /api/v1/orders", () => {
 
       const response = await postOrder(
         orchestrator.buildOrderInput({
-          items: [{ slug: "kit-de-carrinhos", quantity: 1 }],
+          items: [{ slug: "tabuleiro-azul", quantity: 1 }],
         }),
       );
 

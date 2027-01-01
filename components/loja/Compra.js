@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import landing from "components/landing/landing.module.css";
@@ -15,13 +15,17 @@ import {
   produtoPorSlug,
 } from "components/loja/catalogo.js";
 import { LINK_SACOLA, linkDoProduto } from "components/loja/links.js";
-import CampoDoNome from "components/nome/CampoDoNome.js";
+import CampoDoNome, { RegrasDoNome } from "components/nome/CampoDoNome.js";
 import Medalhao from "components/nome/Medalhao.js";
 import { artigoDoNome } from "components/nome/artigo.js";
 import useNomeDaCrianca, {
   NOME_DE_EXEMPLO,
 } from "components/nome/useNomeDaCrianca.js";
 import AvisoDoApp from "components/loja/AvisoDoApp.js";
+import AvisoLojaPausada from "components/loja/AvisoLojaPausada.js";
+import useLojaPausada, {
+  ROTULO_VENDAS_PAUSADAS,
+} from "components/loja/useLojaPausada.js";
 
 function criarUnidade(tabuleiros, primeira = null) {
   return {
@@ -56,16 +60,48 @@ function artigoDaEntrada(entrada) {
   );
 }
 
-// A coluna da compra na página do produto: nome, preço, o aplicativo quando o
-// produto vem com ele, o nome da criança quando o produto aceita (inclusive
-// com múltiplos nomes para várias unidades ou combos), a quantidade e o botão.
-// O que ainda não está à venda fica sem compra: nos kits já exibe preço e
-// condições previstas da descrição, junto do aviso de breve lançamento.
-function Compra({ produto, compacto = false }) {
+function mensagemNoCarrinho({ quantidade, produto, peca }) {
+  if (!produto.aceitaNome) {
+    return `${quantidade} × ${produto.nome}.`;
+  }
+
+  return peca
+    ? `${quantidade} × ${produto.nome}, com o nome ${peca}.`
+    : `${quantidade} × ${produto.nome}, sem nome na peça.`;
+}
+
+function rotuloDoTabuleiro({
+  indiceUnidade,
+  totalUnidades,
+  indiceTabuleiro,
+  cor,
+  multiTabuleiro,
+  temCoresRepetidas,
+}) {
+  const partesRotulo = [];
+
+  if (totalUnidades > 1) {
+    partesRotulo.push(`Unidade ${indiceUnidade + 1}`);
+  }
+
+  if (cor && multiTabuleiro) {
+    partesRotulo.push(
+      temCoresRepetidas
+        ? `Tabuleiro ${indiceTabuleiro + 1} (${cor})`
+        : `Tabuleiro ${cor}`,
+    );
+  }
+
+  return partesRotulo.length > 0
+    ? `Nome — ${partesRotulo.join(" · ")}`
+    : "Nome da criança";
+}
+
+function useCompraDoProduto(produto) {
   const { nome, artigo, mudarNome, escolherArtigo } = useNomeDaCrianca();
   const adicionar = useSacola((estado) => estado.adicionar);
+  const { vendasPausadas } = useLojaPausada();
   const [quantidade, setQuantidade] = useState(1);
-  const [nomesDiferentes, setNomesDiferentes] = useState(false);
   const [unidades, setUnidades] = useState([]);
   const [idCombinacao, setIdCombinacao] = useState(
     produto.combinacoesTabuleiros?.[0]?.id ?? null,
@@ -79,50 +115,18 @@ function Compra({ produto, compacto = false }) {
       ? produto.tabuleiros
       : [null]);
   const multiTabuleiro = tabuleiros.length > 1;
-  const mostrarListaMultipla = multiTabuleiro || nomesDiferentes;
-  const mostrarPrecoEmBreve =
-    produto.emBreve && produto.colecao === KITS && Boolean(produto.preco);
+  const corTema = produto.cor?.nome?.toLowerCase() ?? "vermelho";
 
   function aoMudarQuantidade(novaQuantidade) {
     setQuantidade(novaQuantidade);
-    if (!multiTabuleiro && novaQuantidade <= 1) {
-      setNomesDiferentes(false);
-    }
-    if (nomesDiferentes) {
-      setUnidades((atuais) =>
-        sincronizarUnidades(atuais, novaQuantidade, tabuleiros, {
-          nome,
-          artigoEscolhido: nome ? artigo : null,
-        }),
-      );
-    }
-  }
-
-  function aoAlternarNomesDiferentes(ativo) {
-    if (ativo) {
-      const alvo = Math.max(quantidade, 2);
-      setNomesDiferentes(true);
-      setQuantidade(alvo);
-      setUnidades((atuais) =>
-        sincronizarUnidades(atuais, alvo, tabuleiros, {
-          nome,
-          artigoEscolhido: nome ? artigo : null,
-        }),
-      );
-      return;
-    }
-
-    setNomesDiferentes(false);
   }
 
   function atualizarEntrada(indiceUnidade, indiceTabuleiro, mudancas) {
     setUnidades((atuais) => {
-      const base = sincronizarUnidades(
-        atuais,
-        nomesDiferentes ? quantidade : 1,
-        tabuleiros,
-        { nome, artigoEscolhido: nome ? artigo : null },
-      );
+      const base = sincronizarUnidades(atuais, 1, tabuleiros, {
+        nome,
+        artigoEscolhido: nome ? artigo : null,
+      });
 
       return base.map((unidade, i) => {
         if (i !== indiceUnidade) return unidade;
@@ -137,17 +141,20 @@ function Compra({ produto, compacto = false }) {
   }
 
   function colocarNaSacola() {
+    if (vendasPausadas) return;
+
     if (!produto.aceitaNome) {
       adicionar({ slug: produto.slug, quantidade, nome: "", artigo: "" });
-      setColocado(`${quantidade} × ${produto.nome}.`);
+      setColocado(mensagemNoCarrinho({ quantidade, produto, peca: null }));
       setQuantidade(1);
       return;
     }
 
     if (multiTabuleiro) {
-      const lista = nomesDiferentes
-        ? sincronizarUnidades(unidades, quantidade, tabuleiros)
-        : sincronizarUnidades(unidades, 1, tabuleiros);
+      const lista = sincronizarUnidades(unidades, 1, tabuleiros, {
+        nome,
+        artigoEscolhido: nome ? artigo : null,
+      });
 
       const resumos = lista.map((unidade) => {
         const nomes = unidade.boards.map((board) => ({
@@ -157,7 +164,7 @@ function Compra({ produto, compacto = false }) {
 
         adicionar({
           slug: produto.slug,
-          quantidade: nomesDiferentes ? 1 : quantidade,
+          quantidade,
           nomes,
           combinacao: combinacaoAtiva?.id ?? null,
         });
@@ -167,44 +174,12 @@ function Compra({ produto, compacto = false }) {
             nomes,
             produto,
             combinacao: combinacaoAtiva?.id ?? null,
-          }) || "sem nome"
+          }) || "sem nome na peça"
         );
       });
 
       setColocado(`${quantidade} × ${produto.nome} (${resumos.join(" · ")}).`);
       setQuantidade(1);
-      setNomesDiferentes(false);
-      setUnidades([]);
-      return;
-    }
-
-    if (nomesDiferentes && quantidade > 1) {
-      const lista = sincronizarUnidades(unidades, quantidade, tabuleiros, {
-        nome,
-        artigoEscolhido: nome ? artigo : null,
-      });
-
-      const resumos = lista.map((unidade) => {
-        const [entrada] = unidade.boards;
-        const artigoUnidade =
-          entrada.nome === "" ? "" : artigoDaEntrada(entrada);
-
-        adicionar({
-          slug: produto.slug,
-          quantidade: 1,
-          nome: entrada.nome,
-          artigo: artigoUnidade,
-        });
-
-        return (
-          nomeNaPeca({ nome: entrada.nome, artigo: artigoUnidade }) ||
-          "sem nome"
-        );
-      });
-
-      setColocado(`${quantidade} × ${produto.nome} (${resumos.join(", ")}).`);
-      setQuantidade(1);
-      setNomesDiferentes(false);
       setUnidades([]);
       return;
     }
@@ -218,23 +193,318 @@ function Compra({ produto, compacto = false }) {
     const peca = nomeNaPeca(linha);
 
     adicionar(linha);
-    setColocado(
-      peca
-        ? `${quantidade} × ${produto.nome}, com o nome ${peca}.`
-        : `${quantidade} × ${produto.nome}.`,
-    );
+    setColocado(mensagemNoCarrinho({ quantidade, produto, peca }));
     setQuantidade(1);
   }
 
-  const unidadesAtivas = mostrarListaMultipla
-    ? sincronizarUnidades(
-        unidades,
-        nomesDiferentes ? quantidade : 1,
-        tabuleiros,
-        { nome, artigoEscolhido: nome ? artigo : null },
-      )
+  const unidadesAtivas = multiTabuleiro
+    ? sincronizarUnidades(unidades, 1, tabuleiros, {
+        nome,
+        artigoEscolhido: nome ? artigo : null,
+      })
     : [];
   const temCoresRepetidas = new Set(tabuleiros).size < tabuleiros.length;
+
+  return {
+    nome,
+    artigo,
+    mudarNome,
+    escolherArtigo,
+    quantidade,
+    aoMudarQuantidade,
+    combinacaoAtiva,
+    setIdCombinacao,
+    tabuleiros,
+    multiTabuleiro,
+    corTema,
+    unidadesAtivas,
+    temCoresRepetidas,
+    atualizarEntrada,
+    colocado,
+    colocarNaSacola,
+    vendasPausadas,
+  };
+}
+
+function CombinacaoSelector({ produto, combinacaoAtiva, aoSelecionar }) {
+  if (!Array.isArray(produto.combinacoesTabuleiros)) {
+    return null;
+  }
+
+  return (
+    <fieldset className={estilos.combinacaoGrupo}>
+      <legend className={estilos.combinacaoLegenda}>
+        Combinação dos tabuleiros do kit
+      </legend>
+      <div className={estilos.combinacaoOpcoes}>
+        {produto.combinacoesTabuleiros.map((opcao) => (
+          <label className={estilos.combinacaoOpcao} key={opcao.id}>
+            <input
+              type="radio"
+              name={`${produto.slug}-combinacao`}
+              value={opcao.id}
+              checked={combinacaoAtiva?.id === opcao.id}
+              onChange={() => aoSelecionar(opcao.id)}
+            />
+            <span>{opcao.rotulo}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function AcaoDeCompra({ estado, escuro = false }) {
+  return (
+    <div className={estilos.compraAcao}>
+      {estado.vendasPausadas && (
+        <AvisoLojaPausada
+          variante={escuro ? "escuro" : "claro"}
+          compacto
+          className={estilos.compraAviso}
+        />
+      )}
+      <div className={estilos.compraLinha}>
+        <Quantidade
+          valor={estado.quantidade}
+          aoMudar={estado.aoMudarQuantidade}
+          desabilitado={estado.vendasPausadas}
+        />
+        <button
+          className={landing.botao}
+          type="button"
+          disabled={estado.vendasPausadas}
+          onClick={estado.colocarNaSacola}
+        >
+          {estado.vendasPausadas
+            ? ROTULO_VENDAS_PAUSADAS
+            : "Colocar no carrinho"}
+        </button>
+      </div>
+
+      {/* a região existe desde o começo, para o leitor de tela anunciar o
+          que entra nela */}
+      <div role="status">
+        {estado.colocado && (
+          <div className={estilos.naSacola}>
+            <p>Está no carrinho: {estado.colocado}</p>
+            <Link href={LINK_SACOLA}>Ver o carrinho</Link>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ListaMultiTabuleiro({
+  estado,
+  empilhado = false,
+  classeGrade,
+  classeCartao,
+  classePrevia,
+  classeCampo,
+}) {
+  return (
+    <div className={classeGrade}>
+      {estado.unidadesAtivas.map((unidade, indiceUnidade) =>
+        unidade.boards.map((entrada, indiceTabuleiro) => {
+          const cor = estado.tabuleiros[indiceTabuleiro];
+          const rotulo = rotuloDoTabuleiro({
+            indiceUnidade,
+            totalUnidades: estado.unidadesAtivas.length,
+            indiceTabuleiro,
+            cor,
+            multiTabuleiro: estado.multiTabuleiro,
+            temCoresRepetidas: estado.temCoresRepetidas,
+          });
+          const artigoAtual = artigoDaEntrada(entrada);
+
+          return (
+            <div
+              className={classeCartao}
+              key={`${indiceUnidade}-${indiceTabuleiro}-${cor ?? ""}`}
+            >
+              <div className={classePrevia}>
+                <Medalhao
+                  nome={entrada.nome}
+                  artigo={artigoAtual}
+                  corTema={cor?.toLowerCase() ?? estado.corTema}
+                />
+              </div>
+              <div className={classeCampo}>
+                <CampoDoNome
+                  rotulo={rotulo}
+                  nome={entrada.nome}
+                  artigo={artigoAtual}
+                  mostrarRegras={false}
+                  empilhado={empilhado}
+                  aoMudar={(novoNome) =>
+                    estado.atualizarEntrada(indiceUnidade, indiceTabuleiro, {
+                      nome: novoNome,
+                      artigoEscolhido:
+                        novoNome === "" ? null : entrada.artigoEscolhido,
+                    })
+                  }
+                  aoEscolherArtigo={(novoArtigo) =>
+                    estado.atualizarEntrada(indiceUnidade, indiceTabuleiro, {
+                      artigoEscolhido: novoArtigo,
+                    })
+                  }
+                />
+              </div>
+            </div>
+          );
+        }),
+      )}
+    </div>
+  );
+}
+
+const ContextoDaCompra = createContext(null);
+
+function AreaDeCompra({ produto, children }) {
+  const estado = useCompraDoProduto(produto);
+
+  return (
+    <ContextoDaCompra.Provider value={estado}>
+      {children}
+    </ContextoDaCompra.Provider>
+  );
+}
+
+const NOTA_PADRAO_UNIDADE =
+  "Para presentear crianças diferentes ou combinar temas, coloque este no carrinho e adicione o próximo em seguida — todos vão juntos no mesmo pedido.";
+
+// Faixa em largura total da página do produto para personalizar e visualizar o
+// nome da criança com amplitude e leitura nítida no medalhão.
+function FaixaDosNomes({
+  produto,
+  id = "personalizar-nomes",
+  destinoCondicoes = null,
+  aoAbrirCondicoes = null,
+  titulo = "Quer o nome da criança na cidade?",
+  texto = "É opcional e não custa nada. Sem nome, a peça vem só com a marca Super Pista.",
+  nota = NOTA_PADRAO_UNIDADE,
+  classeSecao = "",
+  acaoRodape = null,
+  children = null,
+  depoisContainer = null,
+}) {
+  const estadoContexto = useContext(ContextoDaCompra);
+  const estadoInterno = useCompraDoProduto(produto);
+  const estado = estadoContexto ?? estadoInterno;
+
+  if (!produto.aceitaNome || produto.emBreve) {
+    return null;
+  }
+
+  const classesSecao = classeSecao
+    ? `${estilos.faixaNomes} ${classeSecao}`
+    : estilos.faixaNomes;
+
+  return (
+    <section
+      className={classesSecao}
+      id={id}
+      aria-labelledby="titulo-faixa-nomes"
+    >
+      <div className={landing.container}>
+        <div className={estilos.faixaNomesCabeca}>
+          <div>
+            <h2 className={estilos.faixaNomesTitulo} id="titulo-faixa-nomes">
+              {titulo}
+            </h2>
+            <p className={estilos.faixaNomesTexto}>{texto}</p>
+          </div>
+          {estado.multiTabuleiro && (
+            <CombinacaoSelector
+              produto={produto}
+              combinacaoAtiva={estado.combinacaoAtiva}
+              aoSelecionar={estado.setIdCombinacao}
+            />
+          )}
+        </div>
+
+        {estado.multiTabuleiro ? (
+          <ListaMultiTabuleiro
+            estado={estado}
+            empilhado
+            classeGrade={estilos.faixaNomesGrade}
+            classeCartao={estilos.faixaNomesCartao}
+            classePrevia={estilos.faixaNomesPrevia}
+            classeCampo={estilos.faixaNomesCampo}
+          />
+        ) : (
+          <div
+            className={`${estilos.faixaNomesCartao} ${estilos.faixaNomesCartaoUnico}`}
+          >
+            <div
+              className={`${estilos.faixaNomesPrevia} ${estilos.faixaNomesPreviaUnica}`}
+            >
+              <Medalhao
+                nome={estado.nome}
+                artigo={estado.artigo}
+                corTema={estado.corTema}
+              />
+            </div>
+            <div className={estilos.faixaNomesCampo}>
+              <CampoDoNome
+                nome={estado.nome}
+                artigo={estado.artigo}
+                mostrarRegras={false}
+                aoMudar={estado.mudarNome}
+                aoEscolherArtigo={estado.escolherArtigo}
+              />
+              {nota && <p className={estilos.faixaNomesNota}>{nota}</p>}
+            </div>
+          </div>
+        )}
+
+        <div className={estilos.faixaNomesRodape}>
+          <div className={estilos.faixaNomesRodapeRegras}>
+            <RegrasDoNome />
+            {destinoCondicoes && (
+              <div className={estilos.faixaNomesCondicoes}>
+                <a
+                  className={landing.botaoCondicoes}
+                  href={destinoCondicoes}
+                  onClick={() => aoAbrirCondicoes?.()}
+                >
+                  Veja as condições
+                </a>
+              </div>
+            )}
+          </div>
+          <div className={estilos.faixaNomesRodapeAcao}>
+            {acaoRodape ?? <AcaoDeCompra estado={estado} escuro />}
+          </div>
+        </div>
+
+        {children}
+      </div>
+
+      {depoisContainer}
+    </section>
+  );
+}
+
+// A coluna da compra na página do produto: nome, preço, o aplicativo quando o
+// produto vem com ele, a personalização (ou o atalho para a faixa dedicada) e o
+// botão de compra. O que ainda não está à venda fica sem compra e exibe o aviso
+// de breve lançamento.
+function Compra({
+  produto,
+  compacto = false,
+  destinoCondicoes = null,
+  ocultarPersonalizacao = false,
+}) {
+  const estadoContexto = useContext(ContextoDaCompra);
+  const estadoInterno = useCompraDoProduto(produto);
+  const estado = estadoContexto ?? estadoInterno;
+  const mostrarPrecoEmBreve =
+    produto.emBreve && produto.colecao === KITS && Boolean(produto.preco);
+  const mostrarPersonalizacaoAqui =
+    produto.aceitaNome && !produto.emBreve && !ocultarPersonalizacao;
 
   return (
     <div className={estilos.compra}>
@@ -274,10 +544,10 @@ function Compra({ produto, compacto = false }) {
           <span className={estilos.appDestaqueTexto}>
             <strong>Vem com o aplicativo de Realidade Aumentada</strong>
             <span>
-              Disponível no momento apenas para Android na Google Play Store
-              (versão para Apple em breve). Ative em até 2 aparelhos permanentes
-              com o código do pedido; funciona offline após ativado e outros
-              aparelhos Android podem testar grátis por 3 dias.
+              Ative em até 2 aparelhos permanentes com o código do pedido;
+              funciona offline após ativado e outros aparelhos compatíveis podem
+              testar grátis por 3 dias. Consulte as plataformas na descrição do
+              produto.
             </span>
             <span className={estilos.appDestaqueLink}>Ver como funciona</span>
           </span>
@@ -286,9 +556,24 @@ function Compra({ produto, compacto = false }) {
 
       {produto.comAplicativo && <AvisoDoApp variante="amarelo" compacto />}
 
-      {produto.aceitaNome && !produto.emBreve && (
+      {produto.aceitaNome && !produto.emBreve && ocultarPersonalizacao && (
+        <a className={estilos.atalhoNomes} href="#personalizar-nomes">
+          <span>
+            {estado.multiTabuleiro
+              ? "Personalizar nomes nos tabuleiros (grátis)"
+              : "Personalizar nome da criança (grátis)"}
+          </span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      )}
+
+      {mostrarPersonalizacaoAqui && (
         <div className={estilos.nomeCaixa}>
-          <div>
+          <div
+            className={
+              estado.multiTabuleiro ? estilos.nomeCaixaCabeca : undefined
+            }
+          >
             <h2 className={estilos.nomeCaixaTitulo}>
               Quer o nome da criança na cidade?
             </h2>
@@ -298,138 +583,65 @@ function Compra({ produto, compacto = false }) {
             </p>
           </div>
 
-          {Array.isArray(produto.combinacoesTabuleiros) && (
-            <fieldset className={estilos.combinacaoGrupo}>
-              <legend className={estilos.combinacaoLegenda}>
-                Combinação dos tabuleiros do kit
-              </legend>
-              <div className={estilos.combinacaoOpcoes}>
-                {produto.combinacoesTabuleiros.map((opcao) => (
-                  <label className={estilos.combinacaoOpcao} key={opcao.id}>
-                    <input
-                      type="radio"
-                      name={`${produto.slug}-combinacao`}
-                      value={opcao.id}
-                      checked={combinacaoAtiva?.id === opcao.id}
-                      onChange={() => setIdCombinacao(opcao.id)}
-                    />
-                    <span>{opcao.rotulo}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          )}
+          <CombinacaoSelector
+            produto={produto}
+            combinacaoAtiva={estado.combinacaoAtiva}
+            aoSelecionar={estado.setIdCombinacao}
+          />
 
-          {!mostrarListaMultipla ? (
+          {!estado.multiTabuleiro ? (
             <>
               <div className={estilos.nomeCampo}>
                 <CampoDoNome
-                  nome={nome}
-                  artigo={artigo}
-                  aoMudar={mudarNome}
-                  aoEscolherArtigo={escolherArtigo}
+                  nome={estado.nome}
+                  artigo={estado.artigo}
+                  aoMudar={estado.mudarNome}
+                  aoEscolherArtigo={estado.escolherArtigo}
                 />
               </div>
               <div className={estilos.nomePrevia}>
-                <Medalhao nome={nome} artigo={artigo} />
+                <Medalhao
+                  nome={estado.nome}
+                  artigo={estado.artigo}
+                  corTema={estado.corTema}
+                />
               </div>
             </>
           ) : (
-            <div className={estilos.nomeLista}>
-              {unidadesAtivas.map((unidade, indiceUnidade) =>
-                unidade.boards.map((entrada, indiceTabuleiro) => {
-                  const cor = tabuleiros[indiceTabuleiro];
-                  const partesRotulo = [];
-                  if (unidadesAtivas.length > 1) {
-                    partesRotulo.push(`Unidade ${indiceUnidade + 1}`);
-                  }
-                  if (cor && multiTabuleiro) {
-                    partesRotulo.push(
-                      temCoresRepetidas
-                        ? `Tabuleiro ${indiceTabuleiro + 1} (${cor})`
-                        : `Tabuleiro ${cor}`,
-                    );
-                  }
-                  const rotulo =
-                    partesRotulo.length > 0
-                      ? `Nome — ${partesRotulo.join(" · ")}`
-                      : "Nome da criança";
-                  const artigoAtual = artigoDaEntrada(entrada);
+            <>
+              <ListaMultiTabuleiro
+                estado={estado}
+                empilhado
+                classeGrade={estilos.nomeLista}
+                classeCartao={estilos.nomeUnidade}
+                classePrevia={estilos.nomeUnidadePrevia}
+                classeCampo={estilos.nomeUnidadeCampo}
+              />
+              <div className={estilos.nomeRegras}>
+                <RegrasDoNome />
+              </div>
+            </>
+          )}
 
-                  return (
-                    <div
-                      className={estilos.nomeUnidade}
-                      key={`${indiceUnidade}-${indiceTabuleiro}-${cor ?? ""}`}
-                    >
-                      <div className={estilos.nomeCampo}>
-                        <CampoDoNome
-                          rotulo={rotulo}
-                          nome={entrada.nome}
-                          artigo={artigoAtual}
-                          aoMudar={(novoNome) =>
-                            atualizarEntrada(indiceUnidade, indiceTabuleiro, {
-                              nome: novoNome,
-                              artigoEscolhido:
-                                novoNome === ""
-                                  ? null
-                                  : entrada.artigoEscolhido,
-                            })
-                          }
-                          aoEscolherArtigo={(novoArtigo) =>
-                            atualizarEntrada(indiceUnidade, indiceTabuleiro, {
-                              artigoEscolhido: novoArtigo,
-                            })
-                          }
-                        />
-                      </div>
-                      <div className={estilos.nomeUnidadePrevia}>
-                        <Medalhao nome={entrada.nome} artigo={artigoAtual} />
-                      </div>
-                    </div>
-                  );
-                }),
-              )}
+          {destinoCondicoes && (
+            <div className={estilos.condicoesAtalho}>
+              <a className={landing.botaoCondicoes} href={destinoCondicoes}>
+                Veja as condições
+              </a>
             </div>
           )}
 
-          <label className={estilos.nomeOpcao}>
-            <input
-              type="checkbox"
-              checked={nomesDiferentes}
-              onChange={(evento) =>
-                aoAlternarNomesDiferentes(evento.target.checked)
-              }
-            />
-            <span>Escolher nomes diferentes para cada unidade</span>
-          </label>
+          {!estado.multiTabuleiro && (
+            <p className={estilos.nomeCaixaNota}>
+              Para presentear crianças diferentes ou combinar temas, coloque
+              este no carrinho e adicione o próximo em seguida — todos vão
+              juntos no mesmo pedido.
+            </p>
+          )}
         </div>
       )}
 
-      {!produto.emBreve && (
-        <div className={estilos.compraAcao}>
-          <div className={estilos.compraLinha}>
-            <Quantidade valor={quantidade} aoMudar={aoMudarQuantidade} />
-            <button
-              className={landing.botao}
-              type="button"
-              onClick={colocarNaSacola}
-            >
-              Colocar no carrinho
-            </button>
-          </div>
-
-          {/* a região existe desde o começo, para o leitor de tela anunciar o
-              que entra nela */}
-          <div role="status">
-            {colocado && (
-              <div className={estilos.naSacola}>
-                <p>Está no carrinho: {colocado}</p>
-                <Link href={LINK_SACOLA}>Ver o carrinho</Link>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+      {!produto.emBreve && <AcaoDeCompra estado={estado} />}
 
       {produto.garantias && !compacto && (
         <ul className={`${estilos.garantias} ${landing.dado}`}>
@@ -506,5 +718,12 @@ function EmBreve({ produto }) {
   );
 }
 
-export { criarUnidade, sincronizarUnidades, artigoDaEntrada };
+export {
+  criarUnidade,
+  sincronizarUnidades,
+  artigoDaEntrada,
+  mensagemNoCarrinho,
+  AreaDeCompra,
+  FaixaDosNomes,
+};
 export default Compra;

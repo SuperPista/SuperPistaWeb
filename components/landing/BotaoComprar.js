@@ -9,12 +9,17 @@ export const LINK_CHECKOUT = "#comprar";
 // oferta, `destino` aponta para ela.
 function BotaoComprar({
   compacto = false,
+  className = "",
   destino = LINK_CHECKOUT,
   children = "Comprar agora",
 }) {
-  const classes = compacto
-    ? `${estilos.botao} ${estilos.botaoCompacto}`
-    : estilos.botao;
+  const classes = [
+    estilos.botao,
+    compacto ? estilos.botaoCompacto : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <a className={classes} href={destino}>

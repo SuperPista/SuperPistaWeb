@@ -1,42 +1,24 @@
-const { Client } = require("pg");
+const { withDatabaseClient } = require("./db.js");
 
-// Libera a página de vendas (/vendas) para uma conta: dá a ela a feature
-// `read:order:all`. O site não tem conta de administrador, então quem cuida da
-// loja ganha a permissão por aqui, uma conta de cada vez, pelo e-mail.
+// Libera o acesso ao painel administrativo (/admin) para uma conta. O site
+// não tem conta de administrador fixa em produção, então quem cuida da loja
+// ganha as features por aqui, uma conta de cada vez, pelo e-mail.
 //
 // A conta precisa estar ativada: a ativação troca a lista inteira de features
 // (models/activation.js) e apagaria a que fosse dada antes.
-const FEATURE = "read:order:all";
-
-function getSSLValues() {
-  if (process.env.POSTGRES_CA) {
-    return { ca: process.env.POSTGRES_CA };
-  }
-  return process.env.NODE_ENV === "production" ? true : false;
-}
-
-async function main() {
-  const email = process.argv[2];
-
+async function grantFeaturesToAccount({
+  email,
+  features,
+  commandName,
+  alreadyGrantedMessage,
+  grantedMessage,
+}) {
   if (!email) {
-    console.error(
-      "🔴 Informe o e-mail da conta: ... grant-orders-access.js <e-mail>",
-    );
+    console.error(`🔴 Informe o e-mail da conta: ... ${commandName} <e-mail>`);
     process.exit(1);
   }
 
-  const client = new Client({
-    host: process.env.POSTGRES_HOST,
-    port: process.env.POSTGRES_PORT,
-    user: process.env.POSTGRES_USER,
-    database: process.env.POSTGRES_DB,
-    password: process.env.POSTGRES_PASSWORD,
-    ssl: getSSLValues(),
-  });
-
-  try {
-    await client.connect();
-
+  await withDatabaseClient(async (client) => {
     const found = await client.query({
       text: "SELECT id, username, features FROM users WHERE LOWER(email) = LOWER($1) LIMIT 1;",
       values: [email],
@@ -57,25 +39,39 @@ async function main() {
       return;
     }
 
-    if (account.features.includes(FEATURE)) {
-      console.log(`🟢 A conta ${account.username} já vê as vendas.`);
+    const missingFeatures = features.filter(
+      (feature) => !account.features.includes(feature),
+    );
+
+    if (missingFeatures.length === 0) {
+      console.log(alreadyGrantedMessage(account.username));
       return;
     }
 
     await client.query({
-      text: "UPDATE users SET features = array_append(features, $2), updated_at = timezone('utc', now()) WHERE id = $1;",
-      values: [account.id, FEATURE],
+      text: "UPDATE users SET features = array_cat(features, $2), updated_at = timezone('utc', now()) WHERE id = $1;",
+      values: [account.id, missingFeatures],
     });
 
-    console.log(
-      `🟢 A conta ${account.username} agora vê as vendas em /vendas.`,
-    );
-  } finally {
-    await client.end();
-  }
+    console.log(grantedMessage(account.username));
+  });
 }
 
-main().catch((error) => {
-  console.error("🔴 Falha ao liberar as vendas:", error);
-  process.exit(1);
-});
+if (require.main === module) {
+  grantFeaturesToAccount({
+    email: process.argv[2],
+    features: ["read:order:all"],
+    commandName: "grant-orders-access.js",
+    alreadyGrantedMessage: (username) =>
+      `🟢 A conta ${username} já vê os pedidos em /conta.`,
+    grantedMessage: (username) =>
+      `🟢 A conta ${username} agora vê os pedidos em /conta.`,
+  }).catch((error) => {
+    console.error("🔴 Falha ao liberar os pedidos:", error);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  grantFeaturesToAccount,
+};

@@ -4,6 +4,11 @@ import emailValidation from "infra/emailValidation.js";
 import { NotFoundError, ValidationError } from "infra/errors.js";
 import activationCode from "models/activationCode.js";
 import {
+  ADMIN_UPDATABLE_FIELDS,
+  FULFILLMENT_STATUSES,
+  updateAdminDetailsById,
+} from "models/orderManagement.js";
+import {
   combinacaoDeTabuleiros,
   produtoPorSlug,
 } from "components/loja/catalogo.js";
@@ -23,6 +28,16 @@ const TRANSITIONS = {
   refunded: ["paid"],
   expired: ["pending"],
   cancelled: ["pending"],
+};
+
+const MANUAL_STATUSES = ["cancelled", "refunded"];
+
+const STATUS_LABELS = {
+  pending: "falta pagar",
+  paid: "pago",
+  expired: "prazo vencido",
+  cancelled: "cancelado",
+  refunded: "reembolsado",
 };
 
 // Bem mais do que uma sacola de verdade tem. Só barra o que não é sacola.
@@ -45,7 +60,7 @@ function newCode() {
 }
 
 function text(value) {
-  return typeof value === "string" ? value.trim() : "";
+  return typeof value === "string" ? value.trim().normalize("NFC") : "";
 }
 
 function digits(value) {
@@ -299,11 +314,18 @@ async function create(prepared, checkout) {
   });
 }
 
+function throwOrderNotFound() {
+  throw new NotFoundError({
+    message: "O pedido não foi encontrado.",
+    action: "Confira o link do pedido.",
+  });
+}
+
 async function findOneById(id) {
   // Um id fora do formato nem vai ao banco: o Postgres recusaria o UUID com
   // um erro, e a resposta certa é a de pedido que não existe.
   if (typeof id !== "string" || !UUID_REGEX.test(id)) {
-    throwNotFound();
+    throwOrderNotFound();
   }
 
   const results = await database.query({
@@ -321,23 +343,38 @@ async function findOneById(id) {
   });
 
   if (results.rowCount === 0) {
-    throwNotFound();
+    throwOrderNotFound();
   }
 
   const foundOrder = results.rows[0];
   foundOrder.activation_codes = await activationCode.findAllByOrderId(id);
 
   return foundOrder;
-
-  function throwNotFound() {
-    throw new NotFoundError({
-      message: "O pedido não foi encontrado.",
-      action: "Confira o link do pedido.",
-    });
-  }
 }
 
-// Todos os pedidos, do mais novo para o mais antigo, para a página de vendas.
+async function attachActivationCodes(orders) {
+  if (orders.length === 0) {
+    return orders;
+  }
+
+  const codes = await activationCode.findAllByOrderIds(orders.map((o) => o.id));
+  const codesByOrderId = new Map();
+
+  for (const code of codes) {
+    if (!codesByOrderId.has(code.order_id)) {
+      codesByOrderId.set(code.order_id, []);
+    }
+    codesByOrderId.get(code.order_id).push(code);
+  }
+
+  for (const item of orders) {
+    item.activation_codes = codesByOrderId.get(item.id) || [];
+  }
+
+  return orders;
+}
+
+// Todos os pedidos, do mais novo para o mais antigo, para o painel administrativo.
 // Sem paginação: a loja ainda vende pouco, e a lista inteira cabe numa tela.
 async function findAll() {
   const results = await database.query(`
@@ -349,27 +386,25 @@ async function findAll() {
       created_at DESC
   ;`);
 
-  const orders = results.rows;
+  return attachActivationCodes(results.rows);
+}
 
-  if (orders.length > 0) {
-    const codes = await activationCode.findAllByOrderIds(
-      orders.map((o) => o.id),
-    );
-    const codesByOrderId = new Map();
+async function findByStatus(status) {
+  const results = await database.query({
+    text: `
+      SELECT
+        *
+      FROM
+        orders
+      WHERE
+        status = $1
+      ORDER BY
+        created_at DESC
+    ;`,
+    values: [status],
+  });
 
-    for (const code of codes) {
-      if (!codesByOrderId.has(code.order_id)) {
-        codesByOrderId.set(code.order_id, []);
-      }
-      codesByOrderId.get(code.order_id).push(code);
-    }
-
-    for (const item of orders) {
-      item.activation_codes = codesByOrderId.get(item.id) || [];
-    }
-  }
-
-  return orders;
+  return attachActivationCodes(results.rows);
 }
 
 // Muda a situação do pedido só se ela permitir (TRANSITIONS). Assim o mesmo
@@ -402,6 +437,100 @@ async function transitionByCheckoutId(checkoutId, status) {
   return updated;
 }
 
+function invalidManualTransition(currentStatus, nextStatus) {
+  if (currentStatus === nextStatus) {
+    return new ValidationError({
+      message:
+        nextStatus === "cancelled"
+          ? "Este pedido já está cancelado."
+          : "Este pedido já está marcado como reembolsado.",
+      action: "Atualize a lista de pedidos para ver a situação atual.",
+    });
+  }
+
+  if (nextStatus === "cancelled" && currentStatus === "paid") {
+    return new ValidationError({
+      message:
+        "Um pedido já pago não pode ser cancelado; marque-o como reembolsado.",
+      action: "Use a opção de reembolso para bloquear o código de ativação.",
+    });
+  }
+
+  if (nextStatus === "refunded" && currentStatus === "pending") {
+    return new ValidationError({
+      message: "Só é possível marcar como reembolsado um pedido já pago.",
+      action: "Para pedidos que ainda aguardam pagamento, use cancelar.",
+    });
+  }
+
+  return new ValidationError({
+    message: `Não é possível mudar um pedido "${STATUS_LABELS[currentStatus] || currentStatus}" para "${STATUS_LABELS[nextStatus] || nextStatus}".`,
+    action: "Confira a situação atual do pedido e tente novamente.",
+  });
+}
+
+// Altera a situação manualmente pelo painel administrativo, sob trava no pedido
+// para não sobrescrever um pagamento confirmado no mesmo instante.
+async function updateStatusById(id, nextStatus) {
+  if (typeof id !== "string" || !UUID_REGEX.test(id)) {
+    throwOrderNotFound();
+  }
+
+  if (!MANUAL_STATUSES.includes(nextStatus)) {
+    throw new ValidationError({
+      message:
+        "A situação informada não é permitida para alteração administrativa.",
+      action: "Informe cancelled ou refunded.",
+    });
+  }
+
+  const { updated, previousStatus } = await database.transaction(
+    async (client) => {
+      const existing = await client.query({
+        text: "SELECT * FROM orders WHERE id = $1 FOR UPDATE;",
+        values: [id],
+      });
+
+      if (existing.rowCount === 0) {
+        throwOrderNotFound();
+      }
+
+      const currentOrder = existing.rows[0];
+
+      if (!TRANSITIONS[nextStatus].includes(currentOrder.status)) {
+        throw invalidManualTransition(currentOrder.status, nextStatus);
+      }
+
+      const result = await client.query({
+        text: `
+          UPDATE
+            orders
+          SET
+            status = $2::varchar,
+            updated_at = timezone('utc', now())
+          WHERE
+            id = $1
+          RETURNING
+            *
+        ;`,
+        values: [id, nextStatus],
+      });
+
+      return {
+        updated: result.rows[0],
+        previousStatus: currentOrder.status,
+      };
+    },
+  );
+
+  updated.activation_codes = await activationCode.findAllByOrderId(updated.id);
+
+  return {
+    order: updated,
+    previousStatus,
+  };
+}
+
 // O que a página do pedido mostra. A compra não pede conta, então quem tem o
 // link vê o pedido: por isso o id é um UUID, e e-mail, celular e CPF ficam de
 // fora. O link de pagamento só aparece enquanto falta pagar.
@@ -410,6 +539,12 @@ function toPublic(order) {
     id: order.id,
     code: order.code,
     status: order.status,
+    fulfillment_status: order.fulfillment_status || "awaiting_production",
+    tracking_code: order.tracking_code ?? null,
+    tracking_url: order.tracking_url ?? null,
+    carrier: order.carrier ?? null,
+    shipped_at: order.shipped_at ?? null,
+    delivered_at: order.delivered_at ?? null,
     items: order.items,
     subtotal: order.subtotal,
     shipping: order.shipping,
@@ -421,16 +556,33 @@ function toPublic(order) {
     paid_at: order.paid_at,
     created_at: order.created_at,
     activation_codes:
-      order.status === "paid" ? order.activation_codes || [] : [],
+      order.status === "paid"
+        ? (order.activation_codes || [])
+            .filter((item) => !item.revoked_at)
+            .map((item) => ({
+              id: item.id,
+              code: item.code,
+              board: item.board,
+              boards: item.boards,
+              order_id: item.order_id,
+              created_at: item.created_at,
+              devices_count: item.devices_count,
+            }))
+        : [],
   };
 }
 
 const order = {
+  FULFILLMENT_STATUSES,
+  ADMIN_UPDATABLE_FIELDS,
   prepare,
   create,
   findOneById,
   findAll,
+  findByStatus,
   transitionByCheckoutId,
+  updateStatusById,
+  updateAdminDetailsById,
   toPublic,
 };
 

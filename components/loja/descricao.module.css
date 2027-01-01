@@ -122,11 +122,12 @@
 }
 
 .figura figcaption {
-  padding-top: 10px;
+  padding-top: 12px;
   border-top: 2px solid var(--preto);
-  color: var(--cinza);
-  font-size: 0.9rem;
-  line-height: 1.45;
+  color: var(--preto);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .figura figcaption a {

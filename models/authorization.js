@@ -5,6 +5,7 @@ const availableFeatures = [
   "create:user",
   "read:user",
   "read:user:self",
+  "read:user:all",
   "update:user",
   "update:user:others",
   "delete:user",
@@ -27,6 +28,10 @@ const availableFeatures = [
 
   // ORDER
   "read:order:all",
+  "update:order:all",
+
+  // ACCESS
+  "manage:access:all",
 ];
 
 function can(user, feature, resource) {
@@ -88,6 +93,12 @@ function filterOutput(user, feature, resource) {
     }
   }
 
+  if (feature === "read:user:all") {
+    return Array.isArray(resource)
+      ? resource.map(formatAdminUser)
+      : formatAdminUser(resource);
+  }
+
   if (feature === "read:session") {
     if (user.id === resource.user_id) {
       return {
@@ -145,29 +156,66 @@ function filterOutput(user, feature, resource) {
   // mostra, o contato e o CPF de quem comprou, para entregar e emitir a nota.
   // O link de pagamento fica de fora: ele é de quem compra.
   if (feature === "read:order:all") {
-    return resource.map((order) => {
-      return {
-        id: order.id,
-        code: order.code,
-        status: order.status,
-        items: order.items,
-        subtotal: order.subtotal,
-        shipping: order.shipping,
-        total: order.total,
-        customer_name: order.customer_name,
-        customer_email: order.customer_email,
-        customer_phone: order.customer_phone,
-        customer_tax_id: order.customer_tax_id,
-        shipping_address: order.shipping_address,
-        abacatepay_checkout_id: order.abacatepay_checkout_id,
-        dev_mode: order.dev_mode,
-        paid_at: order.paid_at,
-        created_at: order.created_at,
-        updated_at: order.updated_at,
-        activation_codes: order.activation_codes || [],
-      };
-    });
+    return resource.map(formatAdminOrder);
   }
+
+  if (feature === "update:order:all") {
+    return Array.isArray(resource)
+      ? resource.map(formatAdminOrder)
+      : formatAdminOrder(resource);
+  }
+}
+
+function formatAdminUser(account) {
+  return {
+    id: account.id,
+    username: account.username,
+    email: account.email,
+    features: account.features || [],
+    status: account.status,
+    role: account.role,
+    active_sessions_count: account.active_sessions_count ?? 0,
+    orders_count: account.orders_count ?? 0,
+    paid_orders_count: account.paid_orders_count ?? 0,
+    activation_codes_count: account.activation_codes_count ?? 0,
+    orders: account.orders || [],
+    activation_codes: account.activation_codes || [],
+    privacy_accepted_at: account.privacy_accepted_at ?? null,
+    created_at: account.created_at,
+    updated_at: account.updated_at,
+  };
+}
+
+function formatAdminOrder(order) {
+  return {
+    id: order.id,
+    code: order.code,
+    status: order.status,
+    fulfillment_status: order.fulfillment_status || "awaiting_production",
+    tracking_code: order.tracking_code ?? null,
+    tracking_url: order.tracking_url ?? null,
+    carrier: order.carrier ?? null,
+    internal_notes: order.internal_notes ?? null,
+    shipped_at: order.shipped_at ?? null,
+    delivered_at: order.delivered_at ?? null,
+    activation_email_sent_at: order.activation_email_sent_at ?? null,
+    shipping_email_sent_at: order.shipping_email_sent_at ?? null,
+    items: order.items,
+    subtotal: order.subtotal,
+    shipping: order.shipping,
+    total: order.total,
+    customer_name: order.customer_name,
+    customer_email: order.customer_email,
+    customer_phone: order.customer_phone,
+    customer_tax_id: order.customer_tax_id,
+    shipping_address: order.shipping_address,
+    abacatepay_checkout_id: order.abacatepay_checkout_id,
+    dev_mode: order.dev_mode,
+    paid_at: order.paid_at,
+    created_at: order.created_at,
+    updated_at: order.updated_at,
+    activation_codes: order.activation_codes || [],
+  };
 }
 
 function validateUser(user) {

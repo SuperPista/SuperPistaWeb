@@ -1,6 +1,8 @@
 import { createRouter } from "next-connect";
 import controller from "infra/controller.js";
+import authorization from "models/authorization.js";
 import user from "models/user.js";
+import userAdmin from "models/userAdmin.js";
 import activation from "models/activation.js";
 import passwordReset from "models/passwordReset.js";
 import auditLog from "models/auditLog.js";
@@ -17,11 +19,25 @@ const DUPLICATE_EMAIL_MESSAGE = "O email informado já está sendo utilizado.";
 
 export default createRouter()
   .use(controller.injectAnonymousOrUser)
+  .get(controller.canRequest("read:user:all"), getHandler)
   .post(controller.canRequest("create:user"), postHandler)
   .handler(controller.errorHandlers);
 
+async function getHandler(request, response) {
+  const userTryingToGet = request.context.user;
+  const users = await userAdmin.listAll();
+  const secureOutputValues = authorization.filterOutput(
+    userTryingToGet,
+    "read:user:all",
+    users,
+  );
+
+  controller.setNoStoreHeaders(response);
+  return response.status(200).json(secureOutputValues);
+}
+
 async function postHandler(request, response) {
-  const userInputValues = request.body;
+  const userInputValues = request.body || {};
   const ip = controller.getClientIp(request);
 
   let newUser;
@@ -39,14 +55,15 @@ async function postHandler(request, response) {
   }
 
   const activationToken = await activation.create(newUser.id);
-  await activation.sendEmailToUser(newUser, activationToken);
-
-  await auditLog.record({
-    action: "user.created",
-    actorUserId: newUser.id,
-    targetUserId: newUser.id,
-    ip,
-  });
+  await Promise.all([
+    activation.sendEmailToUser(newUser, activationToken),
+    auditLog.record({
+      action: "user.created",
+      actorUserId: newUser.id,
+      targetUserId: newUser.id,
+      ip,
+    }),
+  ]);
 
   return response.status(201).json(GENERIC_SIGNUP_RESPONSE);
 }
@@ -58,14 +75,16 @@ async function postHandler(request, response) {
 async function handleDuplicateEmail(email, ip) {
   try {
     const existingUser = await user.findOneByEmail(email);
-    await passwordReset.sendAccessEmailToUser(existingUser, {
-      reason: "signup",
-    });
-    await auditLog.record({
-      action: "user.signup_duplicate_email",
-      targetUserId: existingUser.id,
-      ip,
-    });
+    await Promise.all([
+      passwordReset.sendAccessEmailToUser(existingUser, {
+        reason: "signup",
+      }),
+      auditLog.record({
+        action: "user.signup_duplicate_email",
+        targetUserId: existingUser.id,
+        ip,
+      }),
+    ]);
   } catch (error) {
     console.error({
       name: "DuplicateSignupEmailError",

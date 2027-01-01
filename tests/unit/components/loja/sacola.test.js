@@ -176,7 +176,7 @@ describe("components/loja/sacola.js", () => {
 
     test("ignores a product that is coming soon", () => {
       const resumo = resumirSacola([
-        { slug: "kit-de-carrinhos", quantidade: 1, nome: "", artigo: "" },
+        { slug: "tabuleiro-azul", quantidade: 1, nome: "", artigo: "" },
         { slug: SLUG_DO_TABULEIRO, quantidade: 1, nome: "", artigo: "" },
       ]);
 

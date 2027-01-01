@@ -7,6 +7,8 @@ import {
 } from "infra/errors.js";
 
 const MAX_DEVICES_PER_CODE = 2;
+const MAX_DEVICE_ID_LENGTH = 256;
+const VALID_BOARDS = ["vermelho", "amarelo", "verde", "azul"];
 
 // Letras e números sem confusão visual ou auditiva: sem 0, O, 1, I.
 const CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -126,8 +128,21 @@ async function findAllByOrderId(orderId) {
         ac.board,
         ac.boards,
         ac.order_id,
+        ac.revoked_at,
         ac.created_at,
-        count(acd.id)::int AS devices_count
+        count(acd.id)::int AS devices_count,
+        COALESCE(
+          json_agg(
+            json_build_object(
+              'id', acd.id,
+              'device_id', acd.device_id,
+              'user_id', acd.user_id,
+              'created_at', acd.created_at
+            )
+            ORDER BY acd.created_at ASC
+          ) FILTER (WHERE acd.id IS NOT NULL),
+          '[]'::json
+        ) AS devices
       FROM
         activation_codes ac
       LEFT JOIN
@@ -158,8 +173,21 @@ async function findAllByOrderIds(orderIds) {
         ac.board,
         ac.boards,
         ac.order_id,
+        ac.revoked_at,
         ac.created_at,
-        count(acd.id)::int AS devices_count
+        count(acd.id)::int AS devices_count,
+        COALESCE(
+          json_agg(
+            json_build_object(
+              'id', acd.id,
+              'device_id', acd.device_id,
+              'user_id', acd.user_id,
+              'created_at', acd.created_at
+            )
+            ORDER BY acd.created_at ASC
+          ) FILTER (WHERE acd.id IS NOT NULL),
+          '[]'::json
+        ) AS devices
       FROM
         activation_codes ac
       LEFT JOIN
@@ -196,13 +224,24 @@ async function findAllByCustomerEmail(email) {
         count(acd.id)::int AS devices_count
       FROM
         activation_codes ac
-      INNER JOIN
+      LEFT JOIN
         orders o ON o.id = ac.order_id
       LEFT JOIN
         activation_code_devices acd ON acd.code_id = ac.id
       WHERE
-        LOWER(o.customer_email) = LOWER($1)
-        AND o.status = 'paid'
+        ac.revoked_at IS NULL
+        AND (
+          (
+            ac.order_id IS NOT NULL
+            AND o.status = 'paid'
+            AND LOWER(o.customer_email) = LOWER($1)
+          )
+          OR (
+            ac.order_id IS NULL
+            AND ac.customer_email IS NOT NULL
+            AND LOWER(ac.customer_email) = LOWER($1)
+          )
+        )
       GROUP BY
         ac.id, o.code, o.status
       ORDER BY
@@ -239,6 +278,13 @@ async function activate({ code, deviceId, userId = null }) {
     });
   }
 
+  if (cleanDeviceId.length > MAX_DEVICE_ID_LENGTH) {
+    throw new ValidationError({
+      message: "O identificador do aparelho é inválido.",
+      action: "Atualize o aplicativo e tente novamente.",
+    });
+  }
+
   return database.transaction(async (client) => {
     // Serializa as ativações de um código para garantir o limite de aparelhos.
     const codeResult = await client.query({
@@ -261,6 +307,12 @@ async function activate({ code, deviceId, userId = null }) {
     }
 
     const activation = codeResult.rows[0];
+    if (activation.revoked_at) {
+      throw new ForbiddenError({
+        message: "Este código de ativação foi revogado.",
+        action: "Entre em contato com o suporte para mais informações.",
+      });
+    }
     if (activation.order_id && activation.order_status !== "paid") {
       throw new ForbiddenError({
         message: "Este código não tem um pedido com pagamento confirmado.",
@@ -308,7 +360,7 @@ async function activate({ code, deviceId, userId = null }) {
 async function findActiveBoardsByDevice(deviceId) {
   const cleanDeviceId = typeof deviceId === "string" ? deviceId.trim() : "";
 
-  if (!cleanDeviceId) {
+  if (!cleanDeviceId || cleanDeviceId.length > MAX_DEVICE_ID_LENGTH) {
     return [];
   }
 
@@ -324,6 +376,7 @@ async function findActiveBoardsByDevice(deviceId) {
       LEFT JOIN orders o ON o.id = ac.order_id
       WHERE
         acd.device_id = $1
+        AND ac.revoked_at IS NULL
         AND (ac.order_id IS NULL OR o.status = 'paid')
       ORDER BY
         unlocked.board ASC
@@ -336,7 +389,9 @@ async function findActiveBoardsByDevice(deviceId) {
 
 const activationCode = {
   BOARD_CONFIG,
+  VALID_BOARDS,
   MAX_DEVICES_PER_CODE,
+  newCodeString,
   boardsForItems,
   createForOrder,
   findAllByOrderId,

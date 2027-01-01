@@ -52,8 +52,7 @@ function MeusCodigos() {
         <p className={estilos.dica}>
           Quando você comprar na loja, um único código de ativação por pedido
           aparece aqui e libera todos os tabuleiros comprados nele. Cada código
-          pode ser usado em até 2 aparelhos Android diferentes (a versão para
-          Apple ainda não está disponível e chegará em breve).
+          pode ser usado em até 2 aparelhos compatíveis diferentes.
         </p>
       </div>
     );
@@ -66,16 +65,17 @@ function MeusCodigos() {
       <p className={estilos.explica}>
         Em novas compras, cada pedido recebe um código para liberar todos os
         tabuleiros comprados nele. Use os códigos abaixo no aplicativo Super
-        Pista (disponível para Android na Google Play Store; versão para Apple
-        em breve); cada um libera os tabuleiros indicados em até 2 aparelhos:
+        Pista; cada um libera os tabuleiros indicados em até 2 aparelhos:
       </p>
 
       <ul className={estilos.lista}>
         {ativacoes.map((item) => (
           <li key={item.id} className={estilos.itemCodigo}>
             <div>
-              <strong>{tabuleirosDoCodigo(item)}</strong> — Pedido{" "}
-              {item.order_code}
+              <strong>{tabuleirosDoCodigo(item)}</strong> —{" "}
+              {item.order_code
+                ? `Pedido ${item.order_code}`
+                : "Acesso liberado"}
               <br />
               <span className={estilos.dica}>
                 Aparelhos ativos: {item.devices_count} de 2

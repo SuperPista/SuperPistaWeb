@@ -10,7 +10,10 @@ async function buscarConta(caminho) {
 }
 
 function useConta() {
-  const { data, isValidating, mutate } = useSWR("/api/v1/user", buscarConta);
+  const { data, isValidating, mutate } = useSWR("/api/v1/user", buscarConta, {
+    revalidateOnFocus: false,
+    shouldRetryOnError: false,
+  });
 
   async function sair() {
     await pedir("/api/v1/sessions", { metodo: "DELETE" });

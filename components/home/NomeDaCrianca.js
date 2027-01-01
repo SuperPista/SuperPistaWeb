@@ -1,7 +1,9 @@
+import dynamic from "next/dynamic";
 import landing from "components/landing/landing.module.css";
 import estilos from "components/home/home.module.css";
 import VideoEmLoop from "components/midia/VideoEmLoop.js";
-import PopupDoNome from "components/home/PopupDoNome.js";
+
+const PopupDoNome = dynamic(() => import("components/home/PopupDoNome.js"));
 
 const VIDEOS = [
   {
@@ -29,7 +31,8 @@ function NomeDaCrianca({ previa = true }) {
           <h2 className={landing.h2}>Com o nome de quem vai brincar</h2>
           <p className={landing.corpoEscuro}>
             O nome ou apelido da criança sai numa das quatro peças, com letras
-            coloridas e sem custo a mais. Cabem até 10 letras, de A a Z.
+            coloridas e sem custo a mais. Cabem até 10 letras, de A a Z (com ou
+            sem acento).
           </p>
           <p className={landing.corpoEscuro}>
             Se preferir, o tabuleiro vem só com a marca Super Pista.

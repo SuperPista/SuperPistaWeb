@@ -5,8 +5,6 @@ import authorization from "models/authorization.js";
 import auditLog from "models/auditLog.js";
 import { ForbiddenError } from "infra/errors.js";
 
-const NO_STORE = "no-store, no-cache, max-age=0, must-revalidate";
-
 export default createRouter()
   .use(controller.injectAnonymousOrUser)
   // Exige sessão: aberta, a rota confirmava para qualquer anônimo se um
@@ -27,7 +25,7 @@ async function getHandler(request, response) {
     userFound,
   );
 
-  response.setHeader("Cache-Control", NO_STORE);
+  controller.setNoStoreHeaders(response);
   return response.status(200).json(secureOutputValues);
 }
 
@@ -61,7 +59,7 @@ async function patchHandler(request, response) {
     updatedUser,
   );
 
-  response.setHeader("Cache-Control", NO_STORE);
+  controller.setNoStoreHeaders(response);
   return response.status(200).json(secureOutputValues);
 }
 

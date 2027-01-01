@@ -13,12 +13,26 @@ export const ETAPAS_DO_PEDIDO = [
   "Entregue",
 ];
 
-// Em que etapa cada situação da API deixa o pedido. As etapas de produção e
-// entrega ainda não têm quem as marque no servidor.
-const ETAPA_DA_SITUACAO = {
-  pending: 0,
-  paid: 1,
+// Em que etapa cada situação da API deixa o pedido. Pedidos pagos avançam
+// conforme a etapa operacional controlada pelo painel administrativo.
+const ETAPA_DE_ENTREGA = {
+  awaiting_production: 1,
+  in_production: 2,
+  shipped: 3,
+  delivered: 4,
 };
+
+function etapaDoPedido(corpo) {
+  if (corpo.status === "pending") {
+    return 0;
+  }
+
+  if (corpo.status === "paid") {
+    return ETAPA_DE_ENTREGA[corpo.fulfillment_status] ?? 1;
+  }
+
+  return null;
+}
 
 // Enquanto falta pagar, a página pergunta de tempos em tempos, para o Pix pago
 // no celular aparecer aqui sem a pessoa recarregar.
@@ -57,7 +71,15 @@ export function pedidoDaApi(corpo) {
     id: corpo.id,
     codigo: corpo.code,
     situacao: corpo.status,
-    etapa: ETAPA_DA_SITUACAO[corpo.status] ?? null,
+    etapa: etapaDoPedido(corpo),
+    etapaProducao: corpo.fulfillment_status || "awaiting_production",
+    rastreio: {
+      codigo: corpo.tracking_code || "",
+      url: corpo.tracking_url || "",
+      transportadora: corpo.carrier || "",
+    },
+    enviadoEm: corpo.shipped_at || null,
+    entregueEm: corpo.delivered_at || null,
     deTeste: corpo.dev_mode,
     linkDePagamento: corpo.payment_url,
     feitoEm: corpo.created_at,
